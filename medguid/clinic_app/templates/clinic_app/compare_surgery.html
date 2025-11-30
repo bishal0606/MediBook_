@@ -1,0 +1,609 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare {{ surgery.name }} - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --primary-blue-lightest: #EFF6FF;
+            --secondary-green: #10B981;
+            --secondary-green-light: #34D399;
+            --secondary-green-dark: #059669;
+            --secondary-green-lightest: #ECFDF5;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.15);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --border-radius-xl: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header Section */
+        .header-section {
+            background: linear-gradient(135deg, var(--secondary-green) 0%, var(--secondary-green-dark) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius-xl);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-section {
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            color: white;
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .surgery-info {
+            font-size: 1.2rem;
+            opacity: 1;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue-light);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            background: var(--background);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .comparison-header {
+            background: linear-gradient(135deg, var(--light-background), #f1f5f9);
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .comparison-header .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-green), var(--secondary-green-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .comparison-header p {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .comparison-table {
+            overflow-x: auto;
+            position: relative;
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--light-background);
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        tbody tr {
+            transition: var(--transition);
+        }
+
+        tbody tr:hover {
+            background: var(--light-background);
+        }
+
+        .clinic-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .clinic-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-green), var(--secondary-green-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .clinic-details h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .clinic-details p {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            margin: 0;
+        }
+
+        .department-badge {
+            background: var(--secondary-green-lightest);
+            color: var(--secondary-green-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .contact-info {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+
+        .contact-info i {
+            width: 16px;
+            margin-right: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .price-cell {
+            position: relative;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .best-price {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
+            position: relative;
+            border: 2px solid var(--primary-blue);
+        }
+
+        .best-price::after {
+            content: "BEST PRICE";
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .best-price .price {
+            color: var(--primary-blue-dark);
+            font-weight: 700;
+        }
+
+        .best-price .clinic-info .clinic-avatar {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+        }
+
+        .best-price .department-badge {
+            background: var(--primary-blue);
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--background);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            color: var(--text-medium);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary-green), var(--secondary-green-light));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--secondary-green-dark), var(--secondary-green));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .back-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--secondary-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius-lg);
+            border: 2px solid var(--secondary-green);
+            background: var(--background);
+            box-shadow: var(--shadow);
+        }
+
+        .back-link a:hover {
+            background: var(--secondary-green);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header-section {
+                padding: 2rem 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .stats {
+                gap: 2rem;
+            }
+            
+            .comparison-header {
+                padding: 1.5rem;
+            }
+            
+            .comparison-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            th, td {
+                padding: 1rem;
+            }
+
+
+            table {
+                min-width: 500px;
+            }
+            
+            .clinic-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .clinic-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .comparison-section {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @media (max-width: 480px) {
+            table {
+                min-width: 400px;
+            }
+
+            th, td {
+                padding: 0.75rem 0.5rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    {% include 'components/navigation.html' %}
+    
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="header-content">
+                <!-- Back Button -->
+                <div class="back-section">
+                    <a href="{% url 'surgeries_list' %}" class="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Surgeries List
+                    </a>
+                </div>
+                
+                <h1>{{ surgery.name }}</h1>
+                <p class="surgery-info">Price comparison across {{ clinic_prices|length }} clinic{{ clinic_prices|pluralize }}</p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-number">{{ clinic_prices|length }}</span>
+                        <span class="stat-label">Clinics Available</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">₹{{ min_price }}</span>
+                        <span class="stat-label">Lowest Price</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">{{ surgery.department.name }}</span>
+                        <span class="stat-label">Department</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if clinic_prices %}
+        <!-- Comparison Table -->
+        <div class="comparison-section">
+            <div class="comparison-header">
+                <h2>
+                    <div class="icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    Price Comparison
+                </h2>
+                <p>Compare prices across all clinics offering {{ surgery.name }}</p>
+            </div>
+            
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Clinic</th>
+                            <th>Department</th>
+                            <th>Contact</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for clinic_price in clinic_prices %}
+                        <tr class="{% if clinic_price.price == min_price %}best-price{% endif %}">
+                            <td>
+                                <div class="clinic-info">
+                                    <div class="clinic-avatar">
+                                        {{ clinic_price.clinic_department.clinic.name|first|upper }}
+                                    </div>
+                                    <div class="clinic-details">
+                                        <h4>{{ clinic_price.clinic_department.clinic.name }}</h4>
+                                        <p>{{ clinic_price.clinic_department.clinic.address|truncatewords:8 }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="department-badge">{{ clinic_price.clinic_department.department.name }}</span>
+                            </td>
+                            <td>
+                                <div class="contact-info">
+                                    <div><i class="fas fa-phone"></i> {{ clinic_price.clinic_department.clinic.contact_number }}</div>
+                                    <div><i class="fas fa-envelope"></i> {{ clinic_price.clinic_department.clinic.email|default:"Not provided" }}</div>
+                                </div>
+                            </td>
+                            <td class="price-cell">
+                                <div class="price">₹{{ clinic_price.price }}</div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-procedures"></i>
+            </div>
+            <h3>No pricing data available</h3>
+            <p>This surgical procedure is not available in any clinic at the moment.</p>
+            <a href="{% url 'surgeries_list' %}" class="btn btn-primary">
+                <i class="fas fa-arrow-left"></i>
+                Back to Surgeries List
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Back Link -->
+        <div class="back-link">
+            <a href="{% url 'surgeries_list' %}">
+                <i class="fas fa-arrow-left"></i> Back to Surgeries List
+            </a>
+        </div>
+    </div>
+</body>
+</html>

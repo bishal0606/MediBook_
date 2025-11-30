@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Dashboard - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1976D2;
+            --primary-blue-light: #42A5F5;
+            --primary-blue-dark: #1565C0;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary-blue);
+        }
+
+        .logo i {
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-blue);
+            background-color: #EFF6FF;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Dashboard Header */
+        .dashboard-header {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .dashboard-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .dashboard-subtitle {
+            color: var(--text-medium);
+            font-size: 1rem;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Content Section */
+        .content-section {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            padding: 1.25rem;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--primary-blue);
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Clinic Overview Section */
+        .clinic-overview {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .clinic-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .clinic-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .clinic-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .clinic-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-medium);
+        }
+
+        .clinic-detail i {
+            color: var(--primary-blue);
+            width: 20px;
+        }
+
+        .departments {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .department-tag {
+            background: #EFF6FF;
+            color: var(--primary-blue);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--primary-blue-light);
+        }
+
+        /* Quick Access Cards */
+        .quick-access {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .quick-access {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .access-card {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .access-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-blue-light);
+        }
+
+        .access-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #EFF6FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+        }
+
+        .access-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .access-description {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stat-card {
+            background: var(--background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #EFF6FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 1.25rem;
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .stat-label {
+            color: var(--text-medium);
+            font-size: 0.85rem;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-medium);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-button:hover {
+            color: var(--primary-blue);
+        }
+
+        .tab-button.active {
+            color: var(--primary-blue);
+            border-bottom: 2px solid var(--primary-blue);
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            background: var(--light-background);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-medium);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover {
+            background: #F8FAFC;
+        }
+
+        /* Search and Filter */
+        .search-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        /* Messages/Alerts */
+        .messages-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-success {
+            background-color: #F0FDF4;
+            color: var(--success-color);
+            border-left: 3px solid var(--success-color);
+        }
+
+        .alert-error {
+            background-color: #FEF2F2;
+            color: var(--error-color);
+            border-left: 3px solid var(--error-color);
+        }
+
+        .alert-warning {
+            background-color: #FFFBEB;
+            color: var(--warning-color);
+            border-left: 3px solid var(--warning-color);
+        }
+
+        .alert-info {
+            background-color: #EFF6FF;
+            color: var(--primary-blue);
+            border-left: 3px solid var(--primary-blue);
+        }
+
+        .alert i {
+            font-size: 1rem;
+        }
+
+        .alert-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .container {
+                padding: 0 0.5rem;
+            }
+            
+            .dashboard-header {
+                padding: 1rem;
+            }
+            
+            .content-section {
+                padding: 1rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            
+            .search-filter {
+                flex-direction: column;
+            }
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="{% url 'index' %}" class="logo">
+                <i class="fas fa-stethoscope"></i>
+                <span>MediBook</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="{% url 'index' %}" class="nav-link">Home</a>
+                <a href="{% url 'find_doctors' %}" class="nav-link">Find Doctors</a>
+                <a href="{% url 'clinic_dashboard' %}" class="nav-link active">Dashboard</a>
+                <a href="{% url 'clinic_doctors' %}" class="nav-link">Doctors</a>
+                <a href="{% url 'clinic_surgeries' %}" class="nav-link">Surgeries</a>
+                <a href="{% url 'clinic_implants' %}" class="nav-link">Implants</a>
+                <a href="{% url 'clinic_bookings' %}" class="nav-link">Bookings</a>
+                <a href="{% url 'clinic_settings' %}" class="nav-link">Settings</a>
+            </nav>
+            
+            <div class="user-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'clinic_profile' %}" class="btn btn-outline">
+                        <i class="fas fa-user"></i>{{ user.username }}
+                    </a>
+                    <a href="{% url 'logout' %}" class="btn btn-primary">
+                        <i class="fas fa-sign-out-alt"></i>Logout
+                    </a>
+                {% else %}
+                    <a href="{% url 'login_selection' %}" class="btn btn-outline">
+                        <i class="fas fa-sign-in-alt"></i>Login
+                    </a>
+                    <a href="{% url 'signup_selection' %}" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i>Sign Up
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Messages Display -->
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {% if message.tags == 'success' %}
+                        <i class="fas fa-check-circle"></i>
+                    {% elif message.tags == 'error' %}
+                        <i class="fas fa-exclamation-circle"></i>
+                    {% elif message.tags == 'warning' %}
+                        <i class="fas fa-exclamation-triangle"></i>
+                    {% else %}
+                        <i class="fas fa-info-circle"></i>
+                    {% endif %}
+                    <span>{{ message }}</span>
+                    <button class="alert-close" onclick="this.parentElement.style.display='none'">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Dashboard Header -->
+        <section class="dashboard-header">
+            <h1 class="dashboard-title">Clinic Dashboard</h1>
+            <p class="dashboard-subtitle">Manage your clinic operations and resources</p>
+        </section>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Clinic Overview Section -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-hospital"></i> Clinic Overview</h2>
+                    </div>
+                    <div class="clinic-overview">
+                        <div class="clinic-info">
+                            <h3 class="clinic-name">{{ clinic.name }}</h3>
+                            <div class="clinic-details">
+                                <div class="clinic-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>{{ clinic.address }}</span>
+                                </div>
+                                <div class="clinic-detail">
+                                    <i class="fas fa-phone"></i>
+                                    <span>{{ clinic.phone }}</span>
+                                </div>
+                                <div class="clinic-detail">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>{{ clinic.email }}</span>
+                                </div>
+                                <div class="clinic-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>{{ clinic.working_hours }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: 0.75rem; color: var(--text-dark);">Departments</h4>
+                            <div class="departments">
+                                {% for department in clinic.departments.all %}
+                                    <span class="department-tag">{{ department.name }}</span>
+                                {% empty %}
+                                    <span class="department-tag">No departments available</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Access Section -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-tachometer-alt"></i> Quick Access</h2>
+                    </div>
+                    <div class="quick-access">
+                        <div class="access-card" onclick="showTab('doctors')">
+                            <div class="access-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h3 class="access-title">Doctors</h3>
+                            <p class="access-description">View and manage all doctors associated with your clinic</p>
+                        </div>
+                        <div class="access-card" onclick="showTab('surgeries')">
+                            <div class="access-icon">
+                                <i class="fas fa-procedures"></i>
+                            </div>
+                            <h3 class="access-title">Surgeries</h3>
+                            <p class="access-description">View, add, and edit surgeries offered at your clinic</p>
+                        </div>
+                        <div class="access-card" onclick="showTab('implants')">
+                            <div class="access-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h3 class="access-title">Implants</h3>
+                            <p class="access-description">Manage medical implants available at your clinic</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Stats Section -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-chart-bar"></i> Clinic Statistics</h2>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-value">{{ stats.total_doctors }}</div>
+                                <div class="stat-label">Doctors</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-procedures"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-value">{{ stats.total_surgeries }}</div>
+                                <div class="stat-label">Surgeries</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-value">{{ stats.total_implants }}</div>
+                                <div class="stat-label">Implants</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-value">{{ stats.total_bookings }}</div>
+                                <div class="stat-label">Bookings</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tab Navigation -->
+                <div class="tab-navigation">
+                    <button class="tab-button active" onclick="showTab('doctors')">Doctors</button>
+                    <button class="tab-button" onclick="showTab('surgeries')">Surgeries</button>
+                    <button class="tab-button" onclick="showTab('implants')">Implants</button>
+                </div>
+
+                <!-- Doctors Tab Content -->
+                <div id="doctors" class="tab-content active">
+                    <section class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title"><i class="fas fa-user-md"></i> Doctors</h2>
+                            <div class="section-actions">
+                                <a href="{% url 'add_doctor' %}" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Add New
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="search-filter">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="search-input" placeholder="Search doctors..." id="doctor-search">
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Department</th>
+                                        <th>Availability</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for doctor in doctors %}
+                                    <tr>
+                                        <td>Dr. {{ doctor.user.username }}</td>
+                                        <td>{{ doctor.department.name }}</td>
+                                        <td>{{ doctor.availability }}</td>
+                                        <td>
+                                            <a href="{% url 'edit_doctor' doctor.id %}" class="btn btn-outline btn-sm">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="4" style="text-align: center; color: var(--text-light);">
+                                            No doctors found. <a href="{% url 'add_doctor' %}">Add the first doctor</a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Surgeries Tab Content -->
+                <div id="surgeries" class="tab-content">
+                    <section class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title"><i class="fas fa-procedures"></i> Surgeries</h2>
+                            <div class="section-actions">
+                                <a href="{% url 'add_surgery' %}" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Add New
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="search-filter">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="search-input" placeholder="Search surgeries..." id="surgery-search">
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Department</th>
+                                        <th>Cost</th>
+                                        <th>Description</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for surgery in surgeries %}
+                                    <tr>
+                                        <td>{{ surgery.name }}</td>
+                                        <td>{{ surgery.department.name }}</td>
+                                        <td>${{ surgery.cost }}</td>
+                                        <td>{{ surgery.description|truncatewords:5 }}</td>
+                                        <td>
+                                            <a href="{% url 'compare_surgery' surgery.id %}" class="btn btn-outline btn-sm">
+                                                <i class="fas fa-exchange-alt"></i> Compare
+                                            </a>
+                                            <a href="{% url 'edit_surgery' surgery.id %}" class="btn btn-outline btn-sm">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; color: var(--text-light);">
+                                            No surgeries found. <a href="{% url 'add_surgery' %}">Add the first surgery</a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Implants Tab Content -->
+                <div id="implants" class="tab-content">
+                    <section class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title"><i class="fas fa-cogs"></i> Implants</h2>
+                            <div class="section-actions">
+                                <a href="{% url 'add_implant' %}" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Add New
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="search-filter">
+                            <div class="search-box">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" class="search-input" placeholder="Search implants..." id="implant-search">
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Department</th>
+                                        <th>Brand</th>
+                                        <th>Cost</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for implant in implants %}
+                                    <tr>
+                                        <td>{{ implant.name }}</td>
+                                        <td>{{ implant.department.name }}</td>
+                                        <td>{{ implant.brand }}</td>
+                                        <td>${{ implant.cost }}</td>
+                                        <td>
+                                            <a href="{% url 'compare_implant' implant.id %}" class="btn btn-outline btn-sm">
+                                                <i class="fas fa-exchange-alt"></i> Compare
+                                            </a>
+                                            <a href="{% url 'edit_implant' implant.id %}" class="btn btn-outline btn-sm">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; color: var(--text-light);">
+                                            No implants found. <a href="{% url 'add_implant' %}">Add the first implant</a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show the selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Update tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Find and activate the corresponding tab button
+            const activeButton = Array.from(tabButtons).find(button => 
+                button.textContent.toLowerCase().includes(tabName)
+            );
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+        }
+
+        // Add hover effects to interactive elements
+        document.querySelectorAll('.access-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.boxShadow = '0 10px 15px rgba(0, 0, 0, 0.1)';
+                this.style.borderColor = 'var(--primary-blue-light)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'var(--shadow)';
+                this.style.borderColor = 'var(--border-color)';
+            });
+        });
+
+        // Auto-hide messages after 5 seconds
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.display = 'none';
+            });
+        }, 5000);
+
+        // Search functionality
+        document.getElementById('doctor-search')?.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#doctors .data-table tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        document.getElementById('surgery-search')?.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#surgeries .data-table tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        document.getElementById('implant-search')?.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#implants .data-table tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

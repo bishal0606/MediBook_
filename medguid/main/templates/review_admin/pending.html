@@ -1,0 +1,431 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pending Reviews - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-dark: #1E40AF;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-lightest: #EFF6FF;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --border-color: #E2E8F0;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--light-background); 
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 2rem auto; 
+            padding: 0 1rem; 
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem 0;
+        }
+
+        .page-header h2 {
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--text-medium);
+            font-size: 1rem;
+        }
+
+        .btn { 
+            padding: 8px 16px; 
+            border-radius: var(--border-radius); 
+            border: 1px solid var(--border-color); 
+            background: var(--background); 
+            cursor: pointer; 
+            font-weight: 600; 
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary { 
+            background: var(--primary-blue); 
+            color: white; 
+            border: none; 
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .btn-danger { 
+            background: #EF4444; 
+            color: white; 
+            border: none; 
+        }
+
+        .btn-danger:hover {
+            background: #DC2626;
+        }
+
+        .card { 
+            background: var(--background); 
+            border: 1px solid var(--border-color); 
+            border-radius: var(--border-radius-lg); 
+            padding: 1.5rem; 
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header h3 {
+            color: var(--text-dark);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .badge {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+
+        .badge-success {
+            background: #10B981;
+        }
+
+        /* Rating Badge Styles */
+        .rating-badge {
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .rating-excellent {
+            color: #10B981;
+            background: #F0FDF4;
+        }
+
+        .rating-good {
+            color: #F59E0B;
+            background: #FFFBEB;
+        }
+
+        .rating-poor {
+            color: #EF4444;
+            background: #FEF2F2;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            min-width: 800px;
+        }
+
+        th, td { 
+            text-align: left; 
+            padding: 1rem; 
+            border-bottom: 1px solid var(--border-color); 
+        }
+
+        th { 
+            background: var(--light-background);
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        td {
+            font-size: 0.9rem;
+        }
+
+        .actions { 
+            display: flex; 
+            gap: 0.5rem; 
+            flex-wrap: wrap;
+        }
+
+        .actions form {
+            display: inline-block;
+        }
+
+        .actions .btn {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .empty { 
+            text-align: center; 
+            padding: 3rem; 
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .empty i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #10B981;
+        }
+
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 0.75rem;
+            }
+
+            .page-header {
+                padding: 1rem 0;
+            }
+
+            .page-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .card {
+                padding: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .table-container {
+                border: none;
+                border-radius: 0;
+            }
+
+            table {
+                min-width: 600px;
+            }
+
+            th, td {
+                padding: 0.75rem 0.5rem;
+                font-size: 0.85rem;
+            }
+
+            .actions {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+
+            .actions .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 8px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+
+            .card {
+                padding: 0.75rem;
+            }
+
+            .page-header h2 {
+                font-size: 1.25rem;
+            }
+
+            .btn {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+
+            table {
+                min-width: 500px;
+            }
+
+            th, td {
+                padding: 0.5rem 0.25rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Review Admin Navigation -->
+    {% include 'components/review_admin_navigation.html' %}
+    
+    <div class="container">
+        <div class="page-header">
+            <h2>Review Moderation Dashboard</h2>
+            <p>Manage and moderate patient reviews for doctors and clinics</p>
+        </div>
+
+        <!-- Doctor Reviews Section -->
+        <div class="card">
+            <div class="card-header">
+                <h3>
+                    <i class="fas fa-user-md" style="color: #2563EB;"></i>
+                    Doctor Reviews Pending Approval
+                    <span class="badge">
+                        {{ doctor_reviews|length }}
+                    </span>
+                </h3>
+            </div>
+            {% if doctor_reviews %}
+            <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Doctor</th>
+                        <th>Patient</th>
+                        <th>Anonymous</th>
+                        <th>Overall</th>
+                        <th>Experience</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in doctor_reviews %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>Dr. {{ r.doctor.username }}</td>
+                        <td>{% if r.is_anonymous %}Hidden{% else %}{{ r.patient.username }}{% endif %}</td>
+                        <td>{{ r.is_anonymous|yesno:"Yes,No" }}</td>
+                        <td>
+                                <span class="rating-badge rating-{% if r.overall >= 4 %}excellent{% elif r.overall >= 3 %}good{% else %}poor{% endif %}">
+                                {{ r.overall }}/5
+                            </span>
+                        </td>
+                        <td>{{ r.experience_text|truncatewords:12 }}</td>
+                        <td>{{ r.created_at|date:"M d, Y" }}</td>
+                        <td class="actions">
+                            <form method="post" action="{% url 'review_admin_approve' r.id %}">{% csrf_token %}
+                                <button class="btn btn-primary" type="submit"><i class="fas fa-check"></i> Approve</button>
+                            </form>
+                            <form method="post" action="{% url 'review_admin_reject' r.id %}" onsubmit="return confirm('Reject this doctor review?');">{% csrf_token %}
+                                <button class="btn" type="submit"><i class="fas fa-times"></i> Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+            {% else %}
+            <div class="empty"><i class="fas fa-check-circle"></i> No pending doctor reviews.</div>
+            {% endif %}
+        </div>
+
+        <!-- Clinic Reviews Section -->
+        <div class="card">
+            <div class="card-header">
+                <h3>
+                    <i class="fas fa-hospital" style="color: #10B981;"></i>
+                    Clinic Reviews Pending Approval
+                    <span class="badge badge-success">
+                        {{ clinic_reviews|length }}
+                    </span>
+                </h3>
+            </div>
+            {% if clinic_reviews %}
+            <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Clinic</th>
+                        <th>Patient</th>
+                        <th>Anonymous</th>
+                        <th>Overall</th>
+                        <th>Experience</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in clinic_reviews %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ r.clinic.name }}</td>
+                        <td>{% if r.is_anonymous %}Hidden{% else %}{{ r.patient.username }}{% endif %}</td>
+                        <td>{{ r.is_anonymous|yesno:"Yes,No" }}</td>
+                        <td>
+                                <span class="rating-badge rating-{% if r.overall >= 4 %}excellent{% elif r.overall >= 3 %}good{% else %}poor{% endif %}">
+                                {{ r.overall }}/5
+                            </span>
+                        </td>
+                        <td>{{ r.experience_text|truncatewords:12 }}</td>
+                        <td>{{ r.created_at|date:"M d, Y" }}</td>
+                        <td class="actions">
+                            <form method="post" action="{% url 'clinic_review_admin_approve' r.id %}">{% csrf_token %}
+                                <button class="btn btn-primary" type="submit"><i class="fas fa-check"></i> Approve</button>
+                            </form>
+                            <form method="post" action="{% url 'clinic_review_admin_reject' r.id %}" onsubmit="return confirm('Reject this clinic review?');">{% csrf_token %}
+                                <button class="btn" type="submit"><i class="fas fa-times"></i> Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+            {% else %}
+            <div class="empty"><i class="fas fa-check-circle"></i> No pending clinic reviews.</div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
+

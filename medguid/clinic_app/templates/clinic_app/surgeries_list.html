@@ -1,0 +1,603 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surgical Procedures - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --primary-blue-lightest: #EFF6FF;
+            --secondary-green: #10B981;
+            --secondary-green-light: #34D399;
+            --secondary-green-dark: #059669;
+            --secondary-green-lightest: #ECFDF5;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.15);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --border-radius-xl: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header Section */
+        .header-section {
+            background: linear-gradient(135deg, var(--secondary-green) 0%, var(--secondary-green-dark) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius-xl);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-section {
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            color: white;
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 1;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 500;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            display: block;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 1;
+            margin-top: 0.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        /* Filters Section */
+        .filters {
+            background: var(--background);
+            padding: 2rem;
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-header h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .filter-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-green), var(--secondary-green-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        select {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--background);
+            font-size: 1rem;
+            transition: var(--transition);
+            min-width: 200px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--secondary-green);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        /* Surgeries Grid */
+        .surgeries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .surgery-card {
+            background: var(--background);
+            border-radius: var(--border-radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surgery-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--secondary-green), var(--secondary-green-light));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .surgery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .surgery-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .surgery-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .surgery-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .department-badge {
+            background: var(--secondary-green-lightest);
+            color: var(--secondary-green-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .surgery-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--light-background);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .price-range {
+            background: linear-gradient(135deg, var(--primary-blue-lightest), #dbeafe);
+            color: var(--primary-blue-dark);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--primary-blue-light);
+        }
+
+        .price-range .price-label {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .price-range .price-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        .btn-compare {
+            background: linear-gradient(135deg, var(--secondary-green), var(--secondary-green-light));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-compare:hover {
+            background: linear-gradient(135deg, var(--secondary-green-dark), var(--secondary-green));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--background);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            color: var(--text-medium);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--secondary-green);
+            border: 2px solid var(--secondary-green);
+            width: auto;
+            padding: 0.75rem 2rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary-green);
+            color: white;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .back-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--secondary-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius-lg);
+            border: 2px solid var(--secondary-green);
+            background: var(--background);
+            box-shadow: var(--shadow);
+        }
+
+        .back-link a:hover {
+            background: var(--secondary-green);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header-section {
+                padding: 2rem 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .stats {
+                gap: 2rem;
+            }
+            
+            .surgeries-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .surgery-card {
+                padding: 1.5rem;
+            }
+            
+            .surgery-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            select {
+                min-width: auto;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    {% include 'components/navigation.html' %}
+    
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="header-content">
+                <!-- Back Button -->
+                <div class="back-section">
+                    <a href="{% url 'services_selection' %}" class="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Service Selection
+                    </a>
+                </div>
+                
+                <div class="header">
+                    <h1>Surgical Procedures</h1>
+                    <!-- <p>Compare surgery costs across all clinics and find the best value for your medical needs</p> -->
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-number">{{ surgeries|length }}</span>
+                        <span class="stat-label">Available Procedures</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">{% if surgeries %}{{ surgeries|length }}{% else %}0{% endif %}</span>
+                        <span class="stat-label">Departments</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Updated Pricing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-header">
+                <div class="filter-icon">
+                    <i class="fas fa-filter"></i>
+                </div>
+                <h3>Filter Options</h3>
+            </div>
+            <form method="GET" class="filter-group">
+                <label for="department">
+                    <i class="fas fa-hospital"></i>
+                    Filter by Department:
+                </label>
+                <select name="department" id="department" onchange="this.form.submit()">
+                    <option value="">All Departments</option>
+                    {% for dept in departments %}
+                        <option value="{{ dept.id }}" {% if selected_department == dept.id|stringformat:"i" %}selected{% endif %}>
+                            {{ dept.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+
+        <!-- Surgeries Grid -->
+        {% if surgeries %}
+        <div class="surgeries-grid">
+            {% for surgery in surgeries %}
+            <div class="surgery-card">
+                <div class="surgery-header">
+                    <h3 class="surgery-title">{{ surgery.name }}</h3>
+                    <span class="department-badge">{{ surgery.department }}</span>
+                </div>
+                
+                <div class="surgery-info">
+                    <div class="info-item">
+                        <div class="info-label">Available in</div>
+                        <div class="info-value">{{ surgery.available_in_clinics }} clinic{{ surgery.available_in_clinics|pluralize }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Price Range</div>
+                        <div class="info-value">₹{{ surgery.min_price }} - ₹{{ surgery.max_price }}</div>
+                    </div>
+                </div>
+
+                <div class="price-range">
+                    <div class="price-label">Best Price Available</div>
+                    <div class="price-value">₹{{ surgery.min_price }}</div>
+                </div>
+
+                <a href="{% url 'compare_surgery' surgery.id %}" class="btn btn-compare">
+                    <i class="fas fa-chart-bar"></i>
+                    Compare Prices
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-procedures"></i>
+            </div>
+            <h3>No surgeries found</h3>
+            <p>No surgical procedures are available for the selected department or criteria.</p>
+            <a href="{% url 'surgeries_list' %}" class="btn btn-outline">
+                <i class="fas fa-refresh"></i>
+                View All Surgeries
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Back Link -->
+        <div class="back-link">
+            <a href="{% url 'services_selection' %}">
+                <i class="fas fa-arrow-left"></i> Back to Services
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,253 @@
+{% extends 'superadmin_app/superadmin_base.html' %}
+
+{% block title %}Create Admin User - MediBook{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">
+                <i class="fas fa-user-plus text-primary"></i> Create New Admin User
+            </h1>
+            <a href="{% url 'admin_credentials_management' %}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Credentials
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-user-cog"></i> Admin User Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="username" name="username" 
+                                   placeholder="Enter unique username" required>
+                            <div class="form-text">This will be used for login authentication.</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="display_name" class="form-label">Display Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="display_name" name="display_name" 
+                                   placeholder="Enter full display name" required>
+                            <div class="form-text">This will be shown in the admin interface.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email" 
+                                   placeholder="Enter email address (optional)">
+                            <div class="form-text">Optional: for notifications and password resets.</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="role" class="form-label">Admin Role <span class="text-danger">*</span></label>
+                            <select class="form-select" id="role" name="role" required>
+                                <option value="">Select a role</option>
+                                {% for role in roles %}
+                                    <option value="{{ role.id }}">{{ role.get_name_display }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">Choose the appropriate role for this admin user.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" id="password" name="password" 
+                                   placeholder="Enter secure password" required>
+                            <div class="form-text">Minimum 8 characters with letters and numbers.</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="password_confirm" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" id="password_confirm" name="password_confirm" 
+                                   placeholder="Confirm password" required>
+                            <div class="form-text">Must match the password above.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="status" class="form-label">Status</label>
+                            <select class="form-select" id="status" name="status">
+                                {% for status_code, status_name in status_choices %}
+                                    <option value="{{ status_code }}" {% if status_code == 'active' %}selected{% endif %}>
+                                        {{ status_name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">Set the initial status for this admin user.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Create Admin User
+                        </button>
+                        <a href="{% url 'admin_credentials_management' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle text-info"></i> Role Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6 class="text-primary">Super Admin</h6>
+                    <p class="small text-muted">Full system access, can manage all other admins, create/delete accounts, and access all features.</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6 class="text-warning">Sub Admin</h6>
+                    <p class="small text-muted">Can manage most admin accounts except other Super Admins and Sub Admins. Has most administrative privileges.</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6 class="text-secondary">Manager Admin</h6>
+                    <p class="small text-muted">Manages doctors, patients, and appointments. Cannot manage other admin accounts.</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6 class="text-secondary">Clinic Admin</h6>
+                    <p class="small text-muted">Manages clinic information, departments, and clinic-related data. Limited to clinic operations.</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6 class="text-secondary">Review Admin</h6>
+                    <p class="small text-muted">Moderates and approves patient reviews. Focused on review management only.</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6 class="text-secondary">Marketing Admin</h6>
+                    <p class="small text-muted">Manages marketing campaigns, discounts, and promotional content. Limited to marketing features.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-shield-alt text-success"></i> Security Guidelines
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled small">
+                    <li><i class="fas fa-check text-success"></i> Use strong, unique passwords</li>
+                    <li><i class="fas fa-check text-success"></i> Regular password updates</li>
+                    <li><i class="fas fa-check text-success"></i> Monitor admin activity</li>
+                    <li><i class="fas fa-check text-success"></i> Deactivate unused accounts</li>
+                    <li><i class="fas fa-check text-success"></i> Review audit logs regularly</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Password strength validation
+    document.getElementById('password').addEventListener('input', function() {
+        const password = this.value;
+        const strength = validatePasswordStrength(password);
+        
+        // Remove existing feedback
+        const existingFeedback = document.querySelector('.password-feedback');
+        if (existingFeedback) {
+            existingFeedback.remove();
+        }
+        
+        if (password.length > 0) {
+            const feedback = document.createElement('div');
+            feedback.className = 'password-feedback mt-1';
+            
+            if (strength.isValid) {
+                feedback.innerHTML = '<small class="text-success"><i class="fas fa-check"></i> Password strength: Good</small>';
+            } else {
+                feedback.innerHTML = '<small class="text-danger"><i class="fas fa-times"></i> Password must be at least 8 characters with letters and numbers</small>';
+            }
+            
+            this.parentNode.appendChild(feedback);
+        }
+    });
+    
+    // Confirm password validation
+    document.getElementById('password_confirm').addEventListener('input', function() {
+        const password = document.getElementById('password').value;
+        const confirmPassword = this.value;
+        
+        // Remove existing feedback
+        const existingFeedback = document.querySelector('.confirm-feedback');
+        if (existingFeedback) {
+            existingFeedback.remove();
+        }
+        
+        if (confirmPassword.length > 0) {
+            const feedback = document.createElement('div');
+            feedback.className = 'confirm-feedback mt-1';
+            
+            if (password === confirmPassword) {
+                feedback.innerHTML = '<small class="text-success"><i class="fas fa-check"></i> Passwords match</small>';
+            } else {
+                feedback.innerHTML = '<small class="text-danger"><i class="fas fa-times"></i> Passwords do not match</small>';
+            }
+            
+            this.parentNode.appendChild(feedback);
+        }
+    });
+    
+    // Form validation
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('password_confirm').value;
+        
+        if (!validatePasswordStrength(password).isValid) {
+            e.preventDefault();
+            alert('Password must be at least 8 characters long and contain both letters and numbers.');
+            return;
+        }
+        
+        if (password !== confirmPassword) {
+            e.preventDefault();
+            alert('Passwords do not match.');
+            return;
+        }
+    });
+    
+    function validatePasswordStrength(password) {
+        const minLength = 8;
+        const hasLetter = /[a-zA-Z]/.test(password);
+        const hasNumber = /\d/.test(password);
+        
+        return {
+            isValid: password.length >= minLength && hasLetter && hasNumber,
+            length: password.length >= minLength,
+            hasLetter: hasLetter,
+            hasNumber: hasNumber
+        };
+    }
+</script>
+{% endblock %}

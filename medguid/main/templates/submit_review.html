@@ -1,0 +1,775 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Review - MediBook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Back Button Styles */
+        .back-button-container {
+            max-width: 1200px;
+            margin: 1rem auto 0;
+            padding: 0 2rem;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            transition: var(--transition);
+            background: var(--background);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .back-button:hover {
+            color: var(--primary-blue);
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+            transform: translateX(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .back-button i {
+            font-size: 0.9rem;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        .page-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Doctor Card */
+        .doctor-card {
+            background: var(--background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .doctor-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid var(--primary-blue);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .doctor-photo-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary-blue), #60A5FA);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            border: 3px solid var(--primary-blue);
+        }
+
+        .doctor-info {
+            flex: 1;
+        }
+
+        .doctor-info h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .doctor-info p {
+            color: var(--text-medium);
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .doctor-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .doctor-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #EFF6FF;
+            color: var(--primary-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .doctor-badge i {
+            font-size: 0.8rem;
+        }
+
+        /* Review Form */
+        .review-form {
+            background: var(--background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .required {
+            color: var(--error-color);
+        }
+
+        .form-help {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        /* Star Ratings */
+        .rating-section {
+            margin-bottom: 2.5rem;
+            background: var(--light-background);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+        }
+
+        .rating-category {
+            margin-bottom: 1.5rem;
+        }
+
+        .rating-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .rating-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .star {
+            font-size: 2rem;
+            color: #E2E8F0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .star:hover {
+            color: #FBBF24;
+            transform: scale(1.1);
+        }
+
+        .star.selected {
+            color: #F59E0B;
+        }
+
+        /* Form Inputs */
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--background);
+        }
+
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.5;
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--light-background);
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-blue);
+            background-color: #F0F9FF;
+        }
+
+        .file-upload-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .file-upload-text {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .file-upload-subtext {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .file-name {
+            color: var(--success-color);
+            font-weight: 500;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--light-background);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 1.25rem;
+            height: 1.25rem;
+            accent-color: var(--primary-blue);
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-link {
+            color: #CBD5E1;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .copyright {
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .back-button-container {
+                padding: 0 1rem;
+                margin: 0.75rem auto 0;
+            }
+            
+            .back-button {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+            
+            .page-title {
+                font-size: 1.75rem;
+            }
+            
+            .doctor-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+            
+            .doctor-meta {
+                justify-content: center;
+            }
+            
+            .review-form {
+                padding: 1.5rem;
+            }
+            
+            .footer-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .back-button-container {
+                padding: 0 0.75rem;
+                margin: 0.5rem auto 0;
+            }
+            
+            .back-button {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.85rem;
+            }
+            
+            .back-button span {
+                display: none;
+            }
+            
+            .back-button::after {
+                content: "Back";
+                margin-left: 0.25rem;
+            }
+            
+            .container {
+                padding: 0 0.75rem;
+                margin: 0.75rem auto;
+            }
+            
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .doctor-card {
+                padding: 1.5rem;
+            }
+            
+            .doctor-photo, .doctor-photo-placeholder {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .review-form {
+                padding: 1rem;
+            }
+            
+            .stars {
+                gap: 0.25rem;
+            }
+            
+            .star {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    {% include 'components/navigation.html' %}
+
+    <!-- Back Button -->
+    <div class="back-button-container">
+        <a href="{% url 'doctor_profile' doctor.id %}" class="back-button">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back to Dr. {{ doctor.username }}'s Profile</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-header">
+            <h1 class="page-title">Share Your Experience</h1>
+            <p class="page-subtitle">Your feedback helps us improve our services and assists other patients in making informed decisions about their healthcare.</p>
+        </div>
+
+        <!-- Doctor Information -->
+        <div class="doctor-card">
+            {% if doctor.photo %}
+                <img src="{{ doctor.photo.url }}" alt="Dr. {{ doctor.username }}" class="doctor-photo">
+            {% else %}
+                <div class="doctor-photo-placeholder">
+                    <i class="fas fa-user-md"></i>
+                </div>
+            {% endif %}
+            <div class="doctor-info">
+                <h2>Dr. {{ doctor.username }}</h2>
+                <p>{{ doctor.department.name }} Specialist</p>
+                <div class="doctor-meta">
+                    <span class="doctor-badge">
+                        <i class="fas fa-star"></i> {{ doctor.qualification }}
+                    </span>
+                    <span class="doctor-badge">
+                        <i class="fas fa-briefcase"></i> {{ doctor.experience }}+ years experience
+                    </span>
+                    <span class="doctor-badge">
+                        <i class="fas fa-map-marker-alt"></i> {{ doctor.clinic_name }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Form -->
+        <div class="review-form">
+            <h2 class="form-title">Submit Your Review</h2>
+            
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- Rating Section -->
+                <div class="rating-section">
+                    <h3 class="form-label">Rate your experience <span class="required">*</span></h3>
+                    <p class="form-help">Click on the stars to rate each category from 1 (Poor) to 5 (Excellent)</p>
+                    
+                    {% for category in rating_categories %}
+                    <div class="rating-category">
+                        <h4 class="rating-title">{{ category }}</h4>
+                        <div class="stars">
+                            {% for i in '12345' %}
+                            <i class="star fas fa-star" data-rating="{{ i }}" data-category="{{ category }}"></i>
+                            {% endfor %}
+                        </div>
+                        <input type="hidden" name="{{ category|lower|cut:' ' }}" id="{{ category|lower|cut:' ' }}-rating" required>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Prescription Proof -->
+                <div class="form-group">
+                    <label class="form-label" for="prescriptionProof">Upload Prescription Proof (Optional)</label>
+                    <p class="form-help">Upload a copy of your prescription to verify your visit</p>
+                    <div class="file-upload" id="fileUploadWrapper">
+                        <div class="file-upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p class="file-upload-text">Click to upload or drag and drop</p>
+                        <p class="file-upload-subtext">PDF, PNG, JPG (max. 5MB)</p>
+                        <p class="file-name" id="fileName"></p>
+                    </div>
+                    <input type="file" name="prescription_proof" id="prescriptionProof" accept=".pdf,.jpg,.jpeg,.png" class="file-input">
+                </div>
+
+                <!-- Reason for No Prescription -->
+                <div class="form-group">
+                    <label class="form-label" for="reasonText">Reason for no prescription (if applicable)</label>
+                    <textarea name="reason_text" id="reasonText" placeholder="Please explain why you don't have a prescription (e.g., consultation only, follow-up visit, etc.)"></textarea>
+                </div>
+
+                <!-- Experience Details -->
+                <div class="form-group">
+                    <label class="form-label" for="experienceText">Your Experience <span class="required">*</span></label>
+                    <p class="form-help">Please describe your experience in detail. What did you appreciate? What could be improved?</p>
+                    <textarea name="experience_text" id="experienceText" placeholder="Share your experience with the doctor's consultation, bedside manner, wait times, and overall service..." required></textarea>
+                </div>
+
+                <!-- Testimonial -->
+                <div class="form-group">
+                    <label class="form-label" for="testimonial">Testimonial (Optional)</label>
+                    <p class="form-help">A short summary that will be displayed publicly</p>
+                    <input type="text" name="testimonial" id="testimonial" placeholder="e.g., 'Very professional and caring doctor with excellent diagnostic skills'">
+                </div>
+
+                <!-- Anonymous Option -->
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" name="anonymous" id="anonymousCheck">
+                        <label for="anonymousCheck">Post my review anonymously</label>
+                    </div>
+                    <p class="form-help">Your name will not be displayed with this review</p>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Review
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="{% url 'index' %}" class="footer-link">Home</a>
+                <a href="{% url 'find_doctors' %}" class="footer-link">Find Doctors</a>
+                <a href="#" class="footer-link">About Us</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+            <div class="copyright">
+                &copy; 2025 MediBook. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Star Rating Functionality
+            const starContainers = document.querySelectorAll('.stars');
+            
+            starContainers.forEach(container => {
+                const stars = container.querySelectorAll('.star');
+                const category = stars[0].getAttribute('data-category');
+                const inputField = document.getElementById(`${category.toLowerCase().replace(/ /g, '')}-rating`);
+
+                stars.forEach(star => {
+                    // Handle star click
+                    star.addEventListener('click', () => {
+                        const rating = star.getAttribute('data-rating');
+                        inputField.value = rating;
+                        updateStarSelection(container, rating);
+                    });
+
+                    // Handle hover to show potential rating
+                    star.addEventListener('mouseenter', () => {
+                        const rating = star.getAttribute('data-rating');
+                        highlightStars(stars, rating);
+                    });
+                });
+                
+                // Reset to saved rating on mouse leave
+                container.addEventListener('mouseleave', () => {
+                    updateStarSelection(container, inputField.value);
+                });
+            });
+
+            function updateStarSelection(container, rating) {
+                const stars = container.querySelectorAll('.star');
+                stars.forEach((s, index) => {
+                    s.classList.toggle('selected', index < rating);
+                    s.classList.remove('active');
+                });
+            }
+
+            function highlightStars(stars, rating) {
+                stars.forEach((s, index) => {
+                    s.classList.toggle('active', index < rating);
+                });
+            }
+
+            // File Upload Functionality
+            const fileUploadWrapper = document.getElementById('fileUploadWrapper');
+            const fileInput = document.getElementById('prescriptionProof');
+            const fileNameDisplay = document.getElementById('fileName');
+            
+            fileUploadWrapper.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', () => {
+                if (fileInput.files.length > 0) {
+                    fileNameDisplay.textContent = `Selected: ${fileInput.files[0].name}`;
+                    fileUploadWrapper.style.borderColor = 'var(--success-color)';
+                    fileUploadWrapper.style.backgroundColor = '#F0FDF4';
+                } else {
+                    fileNameDisplay.textContent = '';
+                    fileUploadWrapper.style.borderColor = 'var(--border-color)';
+                    fileUploadWrapper.style.backgroundColor = '';
+                }
+            });
+
+            // Drag and drop functionality
+            fileUploadWrapper.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileUploadWrapper.style.borderColor = 'var(--primary-blue)';
+                fileUploadWrapper.style.backgroundColor = '#EFF6FF';
+            });
+
+            fileUploadWrapper.addEventListener('dragleave', () => {
+                if (!fileInput.files.length) {
+                    fileUploadWrapper.style.borderColor = 'var(--border-color)';
+                    fileUploadWrapper.style.backgroundColor = '';
+                }
+            });
+
+            fileUploadWrapper.addEventListener('drop', (e) => {
+                e.preventDefault();
+                
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    const event = new Event('change');
+                    fileInput.dispatchEvent(event);
+                }
+            });
+        });
+
+        // Live Navigation - Update active states based on current page
+        function updateActiveNavigation() {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+            
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && currentPath.includes(href.replace('/', ''))) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // Initialize navigation on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateActiveNavigation();
+        });
+
+        // Update navigation on page changes
+        window.addEventListener('popstate', function() {
+            updateActiveNavigation();
+        });
+    </script>
+</body>
+</html>

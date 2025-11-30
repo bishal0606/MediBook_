@@ -1,0 +1,60 @@
+MediBook Setup Instructions
+===========================
+
+Follow these steps to set up the project on a new machine.
+
+1. Unzip the Project
+--------------------
+Extract the `MediBook.zip` file to your desired location.
+
+2. Create Virtual Environment
+-----------------------------
+Open your terminal or command prompt and navigate to the `MediBook` folder.
+
+   Windows:
+   python -m venv venv
+
+   macOS / Linux:
+   python3 -m venv venv
+
+3. Activate Virtual Environment
+-------------------------------
+   Windows:
+   .\venv\Scripts\activate
+
+   macOS / Linux:
+   source venv/bin/activate
+
+4. Install Requirements
+-----------------------
+   pip install -r requirements.txt
+
+5. Configure Environment Variables (.env)
+-----------------------------------------
+   IMPORTANT: A `.env` file has already been created for you in the `MediBook` main folder.
+   
+   a. Open the `.env` file and update the database credentials (DB_USER, DB_PASSWORD) to match your MySQL setup.
+   
+   c. (Optional) Twilio Configuration:
+      The file contains dummy Twilio credentials. If you do not have a Twilio account, you can leave these as they are. The system is configured to print OTPs to the console for testing purposes if valid credentials are not provided.
+
+6. Run Migrations
+-----------------
+   Navigate to the inner `medguid` directory:
+   cd medguid
+
+   Run the following commands to create the database tables:
+   python manage.py makemigrations
+   python manage.py migrate
+
+7. Create Superuser (Admin)
+---------------------------
+   python manage.py createsuperuser
+
+   Follow the prompts to set a username and password.
+
+8. Run the Server
+-----------------
+   python manage.py runserver
+
+   Access the site at: http://127.0.0.1:8000/

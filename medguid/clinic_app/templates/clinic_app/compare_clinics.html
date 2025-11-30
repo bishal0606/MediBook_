@@ -1,0 +1,916 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Clinics - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --primary-blue-lightest: #EFF6FF;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        /* Navigation */
+        .header {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary-blue);
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-blue);
+            background-color: #EFF6FF;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Back Button */
+        .back-section {
+            margin-bottom: 2rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            background: var(--background);
+            border: 1px solid var(--border-color);
+        }
+
+        .back-btn:hover {
+            color: var(--primary-blue);
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 3rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-text {
+            flex: 1;
+            text-align: center;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-actions {
+                justify-content: center;
+            }
+        }
+
+        /* Comparison Grid */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .clinic-slot {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        .clinic-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 600px;
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .clinic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Rating Display */
+        .clinic-rating {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 0.2rem;
+        }
+
+        .rating-stars i {
+            color: #F59E0B;
+            font-size: 1rem;
+        }
+
+        .rating-text {
+            color: var(--text-medium);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* No Services Message */
+        .no-services {
+            color: var(--text-light);
+            font-style: italic;
+            text-align: center;
+            padding: 1rem;
+            background: var(--light-background);
+            border-radius: var(--border-radius);
+        }
+
+        /* Review Boxes */
+        .clinic-reviews {
+            margin: 1rem 0;
+        }
+
+        .review-box {
+            background: var(--light-background);
+            border-radius: var(--border-radius);
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-left: 3px solid;
+        }
+
+        .best-review {
+            border-left-color: var(--success-color);
+        }
+
+        .worst-review {
+            border-left-color: var(--warning-color);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-header i {
+            font-size: 0.9rem;
+        }
+
+        .best-review .review-header i {
+            color: var(--success-color);
+        }
+
+        .worst-review .review-header i {
+            color: var(--warning-color);
+        }
+
+        .review-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .review-rating {
+            display: flex;
+            gap: 0.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-rating i {
+            color: #F59E0B;
+            font-size: 0.8rem;
+        }
+
+        .review-text {
+            font-size: 0.8rem;
+            color: var(--text-medium);
+            line-height: 1.4;
+        }
+
+        .clinic-card-header {
+            padding: 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-bottom: 1px solid var(--border-color);
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .clinic-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--background);
+            box-shadow: var(--shadow);
+        }
+
+        .clinic-photo-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--background);
+            box-shadow: var(--shadow);
+        }
+
+        .clinic-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .clinic-location {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .clinic-contact {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        .clinic-stats {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: var(--text-medium);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .stat-value {
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .clinic-services {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--light-background);
+        }
+
+        .services-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .service-list {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            background: var(--background);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+        }
+
+        .service-name {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .service-price {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+
+        .clinic-actions {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--background);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        /* Add Clinic Section */
+        .add-clinic-section {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            border: 2px dashed var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .add-clinic-section:hover {
+            border-color: var(--primary-blue);
+            background: #EFF6FF;
+        }
+
+        .add-clinic-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .add-clinic-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .add-clinic-subtext {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    {% include 'components/navigation.html' %}
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Back Button -->
+        <div class="back-section">
+            <a href="{% url 'find_clinics' %}" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Find Clinics
+            </a>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1 class="page-title">Compare Clinics</h1>
+                    <p class="page-subtitle">Compare clinics side by side to make the best choice for your healthcare needs</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" onclick="goBackToFindClinics()">
+                        <i class="fas fa-arrow-left"></i> Back to Find Clinics
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Grid -->
+        <div class="comparison-grid">
+            <!-- Clinic 1 -->
+            <div class="clinic-slot">
+                {% if clinics.0 and clinics.0 is not None %}
+                    <div class="clinic-card" onclick="goToClinicProfile({{ clinics.0.id }})" style="cursor: pointer;">
+                        <div class="clinic-card-header">
+                            {% if clinics.0.photo %}
+                                <img src="{{ clinics.0.photo.url }}" alt="{{ clinics.0.name }}" class="clinic-photo">
+                            {% else %}
+                                <div class="clinic-photo-placeholder">
+                                    <i class="fas fa-hospital"></i>
+                                </div>
+                            {% endif %}
+                            <h3 class="clinic-name">{{ clinics.0.name }}</h3>
+                            <p class="clinic-location">{{ clinics.0.address }}</p>
+                            <p class="clinic-contact">{{ clinics.0.contact_number }}</p>
+                            
+                            <!-- Rating Display -->
+                            <div class="clinic-rating">
+                                <div class="rating-stars">
+                                    {% for i in "12345" %}
+                                        {% if forloop.counter <= clinics.0.average_rating_int %}
+                                            <i class="fas fa-star"></i>
+                                        {% else %}
+                                            <i class="far fa-star"></i>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                                <span class="rating-text">{{ clinics.0.average_rating }} ({{ clinics.0.review_count_value }} reviews)</span>
+                            </div>
+                        </div>
+                        <div class="clinic-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Doctors</span>
+                                <span class="stat-value">{{ clinics.0.doctor_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Departments</span>
+                                <span class="stat-value">{{ clinics.0.department_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Surgeries</span>
+                                <span class="stat-value">{{ clinics.0.surgery_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Implants</span>
+                                <span class="stat-value">{{ clinics.0.implant_count }}</span>
+                            </div>
+                        </div>
+                        <div class="clinic-services">
+                            <div class="services-title">Top Services</div>
+                            <div class="service-list">
+                                {% if clinics.0.surgeries %}
+                                    {% for surgery in clinics.0.surgeries|slice:":3" %}
+                                        <div class="service-item">
+                                            <span class="service-name">{{ surgery.name }}</span>
+                                            <span class="service-price">₹{{ surgery.price }}</span>
+                                        </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="no-services">Not added any services</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Reviews Section -->
+                        {% if clinics.0.best_review or clinics.0.worst_review %}
+                            <div class="clinic-reviews">
+                                {% if clinics.0.best_review %}
+                                    <div class="review-box best-review">
+                                        <div class="review-header">
+                                            <i class="fas fa-star"></i>
+                                            <span class="review-label">Best Review</span>
+                                        </div>
+                                        <div class="review-content">
+                                            <div class="review-rating">
+                                                {% for i in "12345" %}
+                                                    {% if forloop.counter <= clinics.0.best_review.overall %}
+                                                        <i class="fas fa-star"></i>
+                                                    {% else %}
+                                                        <i class="far fa-star"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                            <p class="review-text">{{ clinics.0.best_review.experience_text|truncatewords:20 }}</p>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                                
+                                {% if clinics.0.worst_review and clinics.0.worst_review != clinics.0.best_review %}
+                                    <div class="review-box worst-review">
+                                        <div class="review-header">
+                                            <i class="fas fa-star-half-alt"></i>
+                                            <span class="review-label">Worst Review</span>
+                                        </div>
+                                        <div class="review-content">
+                                            <div class="review-rating">
+                                                {% for i in "12345" %}
+                                                    {% if forloop.counter <= clinics.0.worst_review.overall %}
+                                                        <i class="fas fa-star"></i>
+                                                    {% else %}
+                                                        <i class="far fa-star"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                            <p class="review-text">{{ clinics.0.worst_review.experience_text|truncatewords:20 }}</p>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                        <div class="clinic-actions">
+                            <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); goToClinicProfile({{ clinics.0.id }})">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="add-clinic-section" onclick="addClinic(0)">
+                        <div class="add-clinic-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="add-clinic-text">Add Clinic</div>
+                        <div class="add-clinic-subtext">Click to select</div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Clinic 2 -->
+            <div class="clinic-slot">
+                {% if clinics.1 and clinics.1 is not None %}
+                    <div class="clinic-card" onclick="goToClinicProfile({{ clinics.1.id }})" style="cursor: pointer;">
+                        <div class="clinic-card-header">
+                            {% if clinics.1.photo %}
+                                <img src="{{ clinics.1.photo.url }}" alt="{{ clinics.1.name }}" class="clinic-photo">
+                            {% else %}
+                                <div class="clinic-photo-placeholder">
+                                    <i class="fas fa-hospital"></i>
+                                </div>
+                            {% endif %}
+                            <h3 class="clinic-name">{{ clinics.1.name }}</h3>
+                            <p class="clinic-location">{{ clinics.1.address }}</p>
+                            <p class="clinic-contact">{{ clinics.1.contact_number }}</p>
+                        </div>
+                        <div class="clinic-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Doctors</span>
+                                <span class="stat-value">{{ clinics.1.doctor_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Departments</span>
+                                <span class="stat-value">{{ clinics.1.department_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Surgeries</span>
+                                <span class="stat-value">{{ clinics.1.surgery_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Implants</span>
+                                <span class="stat-value">{{ clinics.1.implant_count }}</span>
+                            </div>
+                        </div>
+                        <div class="clinic-services">
+                            <div class="services-title">Top Services</div>
+                            <div class="service-list">
+                                {% for surgery in clinics.1.surgeries|slice:":3" %}
+                                    <div class="service-item">
+                                        <span class="service-name">{{ surgery.name }}</span>
+                                        <span class="service-price">₹{{ surgery.price }}</span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="clinic-actions">
+                            <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); goToClinicProfile({{ clinics.1.id }})">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="add-clinic-section" onclick="addClinic(1)">
+                        <div class="add-clinic-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="add-clinic-text">Add Clinic</div>
+                        <div class="add-clinic-subtext">Click to select</div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Clinic 3 -->
+            <div class="clinic-slot">
+                {% if clinics.2 and clinics.2 is not None %}
+                    <div class="clinic-card" onclick="goToClinicProfile({{ clinics.2.id }})" style="cursor: pointer;">
+                        <div class="clinic-card-header">
+                            {% if clinics.2.photo %}
+                                <img src="{{ clinics.2.photo.url }}" alt="{{ clinics.2.name }}" class="clinic-photo">
+                            {% else %}
+                                <div class="clinic-photo-placeholder">
+                                    <i class="fas fa-hospital"></i>
+                                </div>
+                            {% endif %}
+                            <h3 class="clinic-name">{{ clinics.2.name }}</h3>
+                            <p class="clinic-location">{{ clinics.2.address }}</p>
+                            <p class="clinic-contact">{{ clinics.2.contact_number }}</p>
+                        </div>
+                        <div class="clinic-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Doctors</span>
+                                <span class="stat-value">{{ clinics.2.doctor_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Departments</span>
+                                <span class="stat-value">{{ clinics.2.department_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Surgeries</span>
+                                <span class="stat-value">{{ clinics.2.surgery_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Implants</span>
+                                <span class="stat-value">{{ clinics.2.implant_count }}</span>
+                            </div>
+                        </div>
+                        <div class="clinic-services">
+                            <div class="services-title">Top Services</div>
+                            <div class="service-list">
+                                {% for surgery in clinics.2.surgeries|slice:":3" %}
+                                    <div class="service-item">
+                                        <span class="service-name">{{ surgery.name }}</span>
+                                        <span class="service-price">₹{{ surgery.price }}</span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="clinic-actions">
+                            <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); goToClinicProfile({{ clinics.2.id }})">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="add-clinic-section" onclick="addClinic(2)">
+                        <div class="add-clinic-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="add-clinic-text">Add Clinic</div>
+                        <div class="add-clinic-subtext">Click to select</div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Clinic 4 -->
+            <div class="clinic-slot">
+                {% if clinics.3 and clinics.3 is not None %}
+                    <div class="clinic-card" onclick="goToClinicProfile({{ clinics.3.id }})" style="cursor: pointer;">
+                        <div class="clinic-card-header">
+                            {% if clinics.3.photo %}
+                                <img src="{{ clinics.3.photo.url }}" alt="{{ clinics.3.name }}" class="clinic-photo">
+                            {% else %}
+                                <div class="clinic-photo-placeholder">
+                                    <i class="fas fa-hospital"></i>
+                                </div>
+                            {% endif %}
+                            <h3 class="clinic-name">{{ clinics.3.name }}</h3>
+                            <p class="clinic-location">{{ clinics.3.address }}</p>
+                            <p class="clinic-contact">{{ clinics.3.contact_number }}</p>
+                        </div>
+                        <div class="clinic-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Doctors</span>
+                                <span class="stat-value">{{ clinics.3.doctor_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Departments</span>
+                                <span class="stat-value">{{ clinics.3.department_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Surgeries</span>
+                                <span class="stat-value">{{ clinics.3.surgery_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Implants</span>
+                                <span class="stat-value">{{ clinics.3.implant_count }}</span>
+                            </div>
+                        </div>
+                        <div class="clinic-services">
+                            <div class="services-title">Top Services</div>
+                            <div class="service-list">
+                                {% for surgery in clinics.3.surgeries|slice:":3" %}
+                                    <div class="service-item">
+                                        <span class="service-name">{{ surgery.name }}</span>
+                                        <span class="service-price">₹{{ surgery.price }}</span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="clinic-actions">
+                            <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); goToClinicProfile({{ clinics.3.id }})">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="add-clinic-section" onclick="addClinic(3)">
+                        <div class="add-clinic-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="add-clinic-text">Add Clinic</div>
+                        <div class="add-clinic-subtext">Click to select</div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Go to clinic profile
+        function goToClinicProfile(clinicId) {
+            window.location.href = `/clinic/profile/${clinicId}/`;
+        }
+
+        // Clear selections immediately when compare page loads
+        function clearSelectionsImmediately() {
+            sessionStorage.removeItem('selectedClinics');
+        }
+
+        // Clear selections immediately when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Clear selections immediately when compare page loads
+            clearSelectionsImmediately();
+        });
+
+        // Add clinic to comparison
+        function addClinic(position) {
+            // Redirect to find clinics page to select a clinic
+            window.location.href = `/clinic/find-clinics/?add_to_compare=${position}`;
+        }
+
+        // Go back to find clinics with cleared selections
+        function goBackToFindClinics() {
+            window.location.href = `/clinic/find-clinics/?from_compare=true`;
+        }
+    </script>
+</body>
+</html>

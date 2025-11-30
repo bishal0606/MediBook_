@@ -1,0 +1,889 @@
+{% load static %}
+<!-- Standardized Navigation Component -->
+<header class="header">
+    <div class="header-container">
+        <a href="{% url 'index' %}" class="logo">
+            <i class="fas fa-stethoscope"></i>
+            <span>MediBook</span>
+        </a>
+        
+        <!-- Mobile Navigation Toggle -->
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <nav class="nav-links">
+            {% if request.resolver_match.url_name == 'index' %}
+                <a href="{% url 'index' %}" class="nav-link active">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'find_doctors' %}" class="nav-link">Find Doctors</a>
+                <a href="{% url 'find_clinics' %}" class="nav-link">Find Clinics</a>
+                <a href="{% url 'services_selection' %}" class="nav-link">Compare Services</a>
+                <a href="#testimonials" class="nav-link">Reviews</a>
+                <a href="{% url 'feedback' %}" class="nav-link">Feedback</a>
+            {% elif request.resolver_match.url_name == 'login_selection' %}
+                <a href="{% url 'index' %}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'login_selection' %}" class="nav-link active">
+                    <i class="fas fa-sign-in-alt"></i> Login Portal
+                </a>
+            {% elif request.resolver_match.url_name == 'signup_selection' %}
+                <a href="{% url 'index' %}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'signup_selection' %}" class="nav-link active">
+                    <i class="fas fa-user-plus"></i> Join Us
+                </a>
+            {% elif request.resolver_match.url_name == 'patient_signup' %}
+                <a href="{% url 'index' %}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'signup_selection' %}" class="nav-link">
+                    <i class="fas fa-user-plus"></i> Join Us
+                </a>
+                <a href="{% url 'patient_signup' %}" class="nav-link active">
+                    <i class="fas fa-user-injured"></i> Patient Signup
+                </a>
+            {% elif request.resolver_match.url_name == 'doctor_signup' %}
+                <a href="{% url 'index' %}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'signup_selection' %}" class="nav-link">
+                    <i class="fas fa-user-plus"></i> Join Us
+                </a>
+                <a href="{% url 'doctor_signup' %}" class="nav-link active">
+                    <i class="fas fa-user-md"></i> Doctor Signup
+                </a>
+            {% elif request.resolver_match.url_name == 'patient_login' %}
+                <a href="{% url 'index' %}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'login_selection' %}" class="nav-link">
+                    <i class="fas fa-sign-in-alt"></i> Login Portal
+                </a>
+                <a href="{% url 'patient_login' %}" class="nav-link active">
+                    <i class="fas fa-user-injured"></i> Patient Login
+                </a>
+            {% elif request.resolver_match.url_name == 'doctor_login' %}
+                <a href="{% url 'index' %}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'login_selection' %}" class="nav-link">
+                    <i class="fas fa-sign-in-alt"></i> Login Portal
+                </a>
+                <a href="{% url 'doctor_login' %}" class="nav-link active">
+                    <i class="fas fa-user-md"></i> Doctor Login
+                </a>
+            {% elif request.resolver_match.url_name == 'manager_login' %}
+                <a href="{% url 'index' %}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'login_selection' %}" class="nav-link">
+                    <i class="fas fa-sign-in-alt"></i> Login Portal
+                </a>
+                <a href="{% url 'manager_login' %}" class="nav-link active">
+                    <i class="fas fa-briefcase"></i> Manager Login
+                </a>
+            {% elif request.resolver_match.url_name == 'clinic_admin_login' %}
+                <a href="{% url 'index' %}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'login_selection' %}" class="nav-link">
+                    <i class="fas fa-sign-in-alt"></i> Login Portal
+                </a>
+                <a href="{% url 'clinic_admin_login' %}" class="nav-link active">
+                    <i class="fas fa-clinic-medical"></i> Clinic Admin
+                </a>
+            {% elif request.resolver_match.url_name == 'global_admin_login' %}
+                <a href="{% url 'index' %}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'login_selection' %}" class="nav-link">
+                    <i class="fas fa-sign-in-alt"></i> Login Portal
+                </a>
+                <a href="{% url 'global_admin_login' %}" class="nav-link active">
+                    <i class="fas fa-globe"></i> Global Admin
+                </a>
+            {% elif request.resolver_match.url_name == 'review_admin_login' %}
+                <a href="{% url 'index' %}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'login_selection' %}" class="nav-link">
+                    <i class="fas fa-sign-in-alt"></i> Login Portal
+                </a>
+                <a href="{% url 'review_admin_login' %}" class="nav-link active">
+                    <i class="fas fa-shield-alt"></i> Review Admin
+                </a>
+            {% elif request.resolver_match.url_name == 'services_selection' %}
+                <a href="{% url 'index' %}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'find_doctors' %}" class="nav-link">
+                    <i class="fas fa-search"></i> Find Doctors
+                </a>
+                <a href="{% url 'services_selection' %}" class="nav-link active">
+                    <i class="fas fa-balance-scale"></i> Compare Services
+                </a>
+                <a href="{% url 'feedback' %}" class="nav-link">
+                    <i class="fas fa-comments"></i> Feedback
+                </a>
+            {% elif request.resolver_match.url_name == 'feedback' %}
+                <a href="{% url 'index' %}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'find_doctors' %}" class="nav-link">
+                    <i class="fas fa-search"></i> Find Doctors
+                </a>
+                <a href="{% url 'find_clinics' %}" class="nav-link">
+                    <i class="fas fa-hospital"></i> Find Clinics
+                </a>
+                <a href="{% url 'services_selection' %}" class="nav-link">
+                    <i class="fas fa-balance-scale"></i> Compare Services
+                </a>
+                <a href="{% url 'feedback' %}" class="nav-link active">
+                    <i class="fas fa-comments"></i> Feedback
+                </a>
+            {% else %}
+                <a href="{% url 'index' %}" class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'find_doctors' %}" class="nav-link {% if request.resolver_match.url_name == 'find_doctors' %}active{% endif %}">
+                    <i class="fas fa-search"></i> Find Doctors
+                </a>
+                <a href="{% url 'find_clinics' %}" class="nav-link {% if request.resolver_match.url_name == 'find_clinics' %}active{% endif %}">
+                    <i class="fas fa-hospital"></i> Find Clinics
+                </a>
+                <a href="{% url 'services_selection' %}" class="nav-link {% if request.resolver_match.url_name == 'services_selection' %}active{% endif %}">
+                    <i class="fas fa-balance-scale"></i> Compare Services
+                </a>
+                {% if request.resolver_match.url_name == 'compare_doctors' %}
+                    <a href="{% url 'compare_doctors' %}" class="nav-link active">
+                        <i class="fas fa-balance-scale"></i> Compare
+                    </a>
+                {% endif %}
+            {% endif %}
+        </nav>
+        
+        <div class="user-actions">
+            {% if request.user.is_authenticated and request.user.doctor_profile %}
+                <a href="{% url 'doctor_dashboard' %}" class="btn btn-outline">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-primary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            {% elif request.user.is_authenticated and request.user.patient_profile %}
+                <a href="{% url 'patient_dashboard' %}" class="btn btn-outline">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-primary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            {% elif request.session.manager_id %}
+                <a href="{% url 'manager_dashboard' %}" class="btn btn-outline">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-primary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            {% else %}
+                <a href="{% url 'login_selection' %}" class="btn btn-outline">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                <a href="{% url 'signup_selection' %}" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<!-- Back Button Component -->
+{% if show_back_button %}
+<div class="back-button-container">
+    <a href="{{ back_url }}" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        <span>{{ back_text|default:"Back" }}</span>
+    </a>
+</div>
+{% endif %}
+
+<style>
+:root {
+    --primary-blue: #2563EB;
+    --primary-blue-dark: #1E40AF;
+    --primary-blue-light: #3B82F6;
+    --primary-blue-lightest: #EFF6FF;
+    --background: #FFFFFF;
+    --light-background: #F8FAFC;
+    --text-dark: #1E293B;
+    --text-medium: #475569;
+    --text-light: #64748B;
+    --border-color: #E2E8F0;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+}
+
+/* Standardized Navigation Styles */
+.header {
+    background: var(--background);
+    box-shadow: var(--shadow);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    height: 70px; /* Fixed height to prevent content overlap */
+    margin: 0;
+    padding: 0;
+}
+
+/* Add body padding to prevent content overlap */
+body {
+    padding-top: 70px !important;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+    overflow-x: hidden;
+}
+
+/* Fix text contrast on blue backgrounds */
+.login-header, .form-header, .header-blue {
+    color: white !important;
+}
+
+.login-header h1, .login-header h2, .login-header h3, 
+.login-header p, .form-header h1, .form-header h2, 
+.form-header h3, .form-header p {
+    color: white !important;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px; /* Match header height */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--primary-blue);
+}
+
+.logo i {
+    font-size: 24px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.nav-link {
+    color: var(--text-medium);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-blue);
+    background-color: var(--primary-blue-lightest);
+    transform: translateY(-1px);
+}
+
+.user-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    min-width: fit-content;
+}
+
+.btn-primary {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-blue-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary-blue);
+    border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover {
+    background: var(--primary-blue-lightest);
+    border-color: var(--primary-blue);
+    transform: translateY(-1px);
+}
+
+/* Back Button Styles */
+.back-button-container {
+    max-width: 1200px;
+    margin: 80px auto 0; /* Account for fixed header */
+    padding: 1rem;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-medium);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: var(--transition);
+    background: var(--light-background);
+    border: 1px solid var(--border-color);
+}
+
+.back-button:hover {
+    color: var(--primary-blue);
+    background: var(--primary-blue-lightest);
+    border-color: var(--primary-blue);
+    transform: translateX(-2px);
+}
+
+/* Mobile Navigation Toggle Button */
+.mobile-nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+    position: relative;
+}
+
+.mobile-nav-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--text-dark);
+    margin: 2px 0;
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+
+.mobile-nav-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.mobile-nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-nav-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .mobile-nav-toggle {
+        display: flex;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+    
+    .header-container {
+        padding: 0 1rem;
+        justify-content: space-between;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+    
+    .user-actions {
+        gap: 0.5rem;
+    }
+    
+    .btn {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+    
+    /* Fix mobile body and html */
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+    }
+    
+    body {
+        padding-top: 70px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-container {
+        padding: 0 0.75rem;
+    }
+    
+    .user-actions {
+        gap: 0.25rem;
+    }
+    
+    .btn {
+        font-size: 0.75rem;
+        padding: 5px 10px;
+    }
+    
+    .mobile-nav-menu {
+        width: 280px;
+        left: -280px;
+    }
+    
+    .back-button-container {
+        margin-top: 1rem;
+    }
+}
+
+/* Mobile Navigation Menu */
+.mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.mobile-nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-nav-menu {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 300px;
+    height: 100%;
+    background: var(--background);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.mobile-nav-menu.active {
+    left: 0;
+}
+
+.mobile-nav-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.mobile-nav-logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--primary-blue);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mobile-nav-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-medium);
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+.mobile-nav-links {
+    padding: 1rem 0;
+    flex-grow: 1;
+}
+
+.mobile-nav-link {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+    background: var(--primary-blue-lightest);
+    color: var(--primary-blue);
+    padding-left: 2rem;
+}
+
+.mobile-nav-link i {
+    width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.mobile-nav-actions {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.mobile-nav-actions .btn {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+}
+
+.mobile-nav-actions .btn:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+    .mobile-nav-menu {
+        width: 280px;
+        left: -280px;
+    }
+}
+
+@media (max-width: 360px) {
+    .mobile-nav-menu {
+        width: 260px;
+        left: -260px;
+    }
+}
+</style>
+
+<!-- Mobile Navigation Menu -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+<div class="mobile-nav-menu" id="mobileNavMenu">
+    <div class="mobile-nav-header">
+        <a href="{% url 'index' %}" class="mobile-nav-logo">
+            <i class="fas fa-stethoscope"></i>
+            <span>MediBook</span>
+        </a>
+        <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close navigation">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <div class="mobile-nav-links">
+        {% if request.resolver_match.url_name == 'index' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link active">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'find_doctors' %}" class="mobile-nav-link">
+                <i class="fas fa-search"></i> Find Doctors
+            </a>
+            <a href="{% url 'find_clinics' %}" class="mobile-nav-link">
+                <i class="fas fa-hospital"></i> Find Clinics
+            </a>
+            <a href="{% url 'services_selection' %}" class="mobile-nav-link">
+                <i class="fas fa-balance-scale"></i> Compare Services
+            </a>
+            <a href="#testimonials" class="mobile-nav-link">
+                <i class="fas fa-star"></i> Reviews
+            </a>
+            <a href="{% url 'feedback' %}" class="mobile-nav-link">
+                <i class="fas fa-comments"></i> Feedback
+            </a>
+        {% elif request.resolver_match.url_name == 'login_selection' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'login_selection' %}" class="mobile-nav-link active">
+                <i class="fas fa-sign-in-alt"></i> Login Portal
+            </a>
+        {% elif request.resolver_match.url_name == 'signup_selection' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'signup_selection' %}" class="mobile-nav-link active">
+                <i class="fas fa-user-plus"></i> Join Us
+            </a>
+        {% elif request.resolver_match.url_name == 'patient_signup' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'signup_selection' %}" class="mobile-nav-link">
+                <i class="fas fa-user-plus"></i> Join Us
+            </a>
+            <a href="{% url 'patient_signup' %}" class="mobile-nav-link active">
+                <i class="fas fa-user-injured"></i> Patient Signup
+            </a>
+        {% elif request.resolver_match.url_name == 'doctor_signup' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'signup_selection' %}" class="mobile-nav-link">
+                <i class="fas fa-user-plus"></i> Join Us
+            </a>
+            <a href="{% url 'doctor_signup' %}" class="mobile-nav-link active">
+                <i class="fas fa-user-md"></i> Doctor Signup
+            </a>
+        {% elif request.resolver_match.url_name == 'patient_login' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'login_selection' %}" class="mobile-nav-link">
+                <i class="fas fa-sign-in-alt"></i> Login Portal
+            </a>
+            <a href="{% url 'patient_login' %}" class="mobile-nav-link active">
+                <i class="fas fa-user-injured"></i> Patient Login
+            </a>
+        {% elif request.resolver_match.url_name == 'doctor_login' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'login_selection' %}" class="mobile-nav-link">
+                <i class="fas fa-sign-in-alt"></i> Login Portal
+            </a>
+            <a href="{% url 'doctor_login' %}" class="mobile-nav-link active">
+                <i class="fas fa-user-md"></i> Doctor Login
+            </a>
+        {% elif request.resolver_match.url_name == 'manager_login' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'login_selection' %}" class="mobile-nav-link">
+                <i class="fas fa-sign-in-alt"></i> Login Portal
+            </a>
+            <a href="{% url 'manager_login' %}" class="mobile-nav-link active">
+                <i class="fas fa-briefcase"></i> Manager Login
+            </a>
+        {% elif request.resolver_match.url_name == 'clinic_admin_login' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'login_selection' %}" class="mobile-nav-link">
+                <i class="fas fa-sign-in-alt"></i> Login Portal
+            </a>
+            <a href="{% url 'clinic_admin_login' %}" class="mobile-nav-link active">
+                <i class="fas fa-clinic-medical"></i> Clinic Admin
+            </a>
+        {% elif request.resolver_match.url_name == 'global_admin_login' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'login_selection' %}" class="mobile-nav-link">
+                <i class="fas fa-sign-in-alt"></i> Login Portal
+            </a>
+            <a href="{% url 'global_admin_login' %}" class="mobile-nav-link active">
+                <i class="fas fa-globe"></i> Global Admin
+            </a>
+        {% elif request.resolver_match.url_name == 'review_admin_login' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'login_selection' %}" class="mobile-nav-link">
+                <i class="fas fa-sign-in-alt"></i> Login Portal
+            </a>
+            <a href="{% url 'review_admin_login' %}" class="mobile-nav-link active">
+                <i class="fas fa-shield-alt"></i> Review Admin
+            </a>
+        {% elif request.resolver_match.url_name == 'services_selection' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'find_doctors' %}" class="mobile-nav-link">
+                <i class="fas fa-search"></i> Find Doctors
+            </a>
+            <a href="{% url 'services_selection' %}" class="mobile-nav-link active">
+                <i class="fas fa-balance-scale"></i> Compare Services
+            </a>
+            <a href="{% url 'feedback' %}" class="mobile-nav-link">
+                <i class="fas fa-comments"></i> Feedback
+            </a>
+        {% elif request.resolver_match.url_name == 'feedback' %}
+            <a href="{% url 'index' %}" class="mobile-nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'find_doctors' %}" class="mobile-nav-link">
+                <i class="fas fa-search"></i> Find Doctors
+            </a>
+            <a href="{% url 'find_clinics' %}" class="mobile-nav-link">
+                <i class="fas fa-hospital"></i> Find Clinics
+            </a>
+            <a href="{% url 'services_selection' %}" class="mobile-nav-link">
+                <i class="fas fa-balance-scale"></i> Compare Services
+            </a>
+            <a href="{% url 'feedback' %}" class="mobile-nav-link active">
+                <i class="fas fa-comments"></i> Feedback
+            </a>
+        {% else %}
+            <a href="{% url 'index' %}" class="mobile-nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="{% url 'find_doctors' %}" class="mobile-nav-link {% if request.resolver_match.url_name == 'find_doctors' %}active{% endif %}">
+                <i class="fas fa-search"></i> Find Doctors
+            </a>
+            <a href="{% url 'find_clinics' %}" class="mobile-nav-link {% if request.resolver_match.url_name == 'find_clinics' %}active{% endif %}">
+                <i class="fas fa-hospital"></i> Find Clinics
+            </a>
+            <a href="{% url 'services_selection' %}" class="mobile-nav-link {% if request.resolver_match.url_name == 'services_selection' %}active{% endif %}">
+                <i class="fas fa-balance-scale"></i> Compare Services
+            </a>
+            {% if request.resolver_match.url_name == 'compare_doctors' %}
+                <a href="{% url 'compare_doctors' %}" class="mobile-nav-link active">
+                    <i class="fas fa-balance-scale"></i> Compare
+                </a>
+            {% endif %}
+        {% endif %}
+    </div>
+    
+    <div class="mobile-nav-actions">
+        {% if request.user.is_authenticated and request.user.doctor_profile %}
+            <a href="{% url 'doctor_dashboard' %}" class="btn btn-outline">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="{% url 'logout' %}" class="btn btn-primary">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        {% elif request.user.is_authenticated and request.user.patient_profile %}
+            <a href="{% url 'patient_dashboard' %}" class="btn btn-outline">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="{% url 'logout' %}" class="btn btn-primary">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        {% elif request.session.manager_id %}
+            <a href="{% url 'manager_dashboard' %}" class="btn btn-outline">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="{% url 'logout' %}" class="btn btn-primary">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        {% else %}
+            <a href="{% url 'login_selection' %}" class="btn btn-outline">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <a href="{% url 'signup_selection' %}" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Sign Up
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileNavToggle = document.getElementById('mobileNavToggle');
+    const mobileNavMenu = document.getElementById('mobileNavMenu');
+    const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function openMobileNav() {
+        mobileNavToggle.classList.add('active');
+        mobileNavMenu.classList.add('active');
+        mobileNavOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileNav() {
+        mobileNavToggle.classList.remove('active');
+        mobileNavMenu.classList.remove('active');
+        mobileNavOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Toggle mobile navigation
+    mobileNavToggle.addEventListener('click', openMobileNav);
+    
+    // Close mobile navigation
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    mobileNavOverlay.addEventListener('click', closeMobileNav);
+
+    // Close mobile navigation when clicking on a link
+    mobileNavLinks.forEach(link => {
+        link.addEventListener('click', closeMobileNav);
+    });
+
+    // Close mobile navigation on escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mobileNavMenu.classList.contains('active')) {
+            closeMobileNav();
+        }
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768 && mobileNavMenu.classList.contains('active')) {
+            closeMobileNav();
+        }
+    });
+});
+</script>

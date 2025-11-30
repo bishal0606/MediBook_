@@ -1,0 +1,162 @@
+{% extends 'superadmin_app/superadmin_base.html' %}
+
+{% block title %}Edit Admin User - MediBook{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">
+                <i class="fas fa-user-edit text-primary"></i> Edit Admin User
+            </h1>
+            <a href="{% url 'admin_credentials_management' %}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Credentials
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-user-cog"></i> Edit {{ admin_user.display_name }}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="display_name" class="form-label">Display Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="display_name" name="display_name" 
+                                   value="{{ admin_user.display_name }}" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email" 
+                                   value="{{ admin_user.email|default:'' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="role" class="form-label">Admin Role <span class="text-danger">*</span></label>
+                            <select class="form-select" id="role" name="role" required>
+                                {% for role in roles %}
+                                    <option value="{{ role.id }}" {% if admin_user.role.id == role.id %}selected{% endif %}>
+                                        {{ role.get_name_display }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="status" class="form-label">Status</label>
+                            <select class="form-select" id="status" name="status">
+                                {% for status_code, status_name in status_choices %}
+                                    <option value="{{ status_code }}" {% if admin_user.status == status_code %}selected{% endif %}>
+                                        {{ status_name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Update Admin User
+                        </button>
+                        <a href="{% url 'admin_credentials_management' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle text-info"></i> Admin Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Username:</strong><br>
+                    <code>{{ admin_user.username }}</code>
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Created:</strong><br>
+                    <small class="text-muted">{{ admin_user.created_at|date:"M d, Y H:i" }}</small>
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Last Login:</strong><br>
+                    {% if admin_user.last_login %}
+                        <small class="text-muted">{{ admin_user.last_login|date:"M d, Y H:i" }}</small>
+                    {% else %}
+                        <small class="text-muted">Never</small>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Login Attempts:</strong><br>
+                    <span class="badge badge-{% if admin_user.login_attempts > 3 %}danger{% elif admin_user.login_attempts > 0 %}warning{% else %}success{% endif %}">
+                        {{ admin_user.login_attempts }}
+                    </span>
+                </div>
+                
+                {% if admin_user.is_locked %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-lock"></i> Account is currently locked
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-tools text-warning"></i> Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'change_admin_password' admin_user.id %}" class="btn btn-outline-warning btn-sm">
+                        <i class="fas fa-key"></i> Change Password
+                    </a>
+                    
+                    {% if admin_user.is_locked %}
+                        <button class="btn btn-outline-success btn-sm" onclick="unlockAccount()">
+                            <i class="fas fa-unlock"></i> Unlock Account
+                        </button>
+                    {% endif %}
+                    
+                    <a href="{% url 'delete_admin_user' admin_user.id %}" class="btn btn-outline-danger btn-sm btn-delete">
+                        <i class="fas fa-trash"></i> Delete Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function unlockAccount() {
+        if (confirm('Are you sure you want to unlock this account?')) {
+            // This would need to be implemented as a separate view
+            alert('Account unlock functionality would be implemented here');
+        }
+    }
+    }
+</script>
+{% endblock %}

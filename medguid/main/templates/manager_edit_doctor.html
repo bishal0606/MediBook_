@@ -1,0 +1,765 @@
+<!-- main/templates/manager_edit_doctor.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Doctor - MediBook Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-dark: #1E40AF;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --success-color: #10B981;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary-blue);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #047857;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .edit-form {
+            background: var(--background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-background);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--light-background);
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border-color);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--light-background);
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-blue);
+            background: #EFF6FF;
+        }
+
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .current-file {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+
+        .current-file a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .current-file a:hover {
+            text-decoration: underline;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .messages {
+            margin-bottom: 1.5rem;
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+        }
+
+        .message.error {
+            background: #FEF2F2;
+            color: var(--error-color);
+            border: 1px solid #FECACA;
+        }
+
+        .message.success {
+            background: #F0FDF4;
+            color: var(--success-color);
+            border: 1px solid #BBF7D0;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .status-approved {
+            background: #D1FAE5;
+            color: var(--success-color);
+        }
+
+        .status-pending {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+
+        .status-rejected {
+            background: #FEE2E2;
+            color: var(--error-color);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Manager Navigation -->
+    {% include 'components/manager_navigation.html' %}
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-edit"></i> Edit Doctor: Dr. {{ doctor.username }}
+            </h1>
+            <div class="status-badge status-{{ doctor.status|default:'pending'|lower }}">
+                <i class="fas fa-circle"></i>
+                Current Status: {{ doctor.status|default:"Pending"|title }}
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Edit Form -->
+        <form method="POST" enctype="multipart/form-data" class="edit-form">
+            {% csrf_token %}
+            
+            <div class="form-grid">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-user"></i> Personal Information
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="username">Full Name *</label>
+                        <input type="text" id="username" name="username" value="{{ doctor.username }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" value="{{ doctor.phone }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" value="{{ doctor.email }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address">{{ doctor.address }}</textarea>
+                    </div>
+                    
+                    <!-- Location Fields -->
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <select id="state" name="state">
+                            <option value="">Select State</option>
+                            <option value="Andhra Pradesh" {% if doctor.state == 'Andhra Pradesh' %}selected{% endif %}>Andhra Pradesh</option>
+                            <option value="Arunachal Pradesh" {% if doctor.state == 'Arunachal Pradesh' %}selected{% endif %}>Arunachal Pradesh</option>
+                            <option value="Assam" {% if doctor.state == 'Assam' %}selected{% endif %}>Assam</option>
+                            <option value="Bihar" {% if doctor.state == 'Bihar' %}selected{% endif %}>Bihar</option>
+                            <option value="Chhattisgarh" {% if doctor.state == 'Chhattisgarh' %}selected{% endif %}>Chhattisgarh</option>
+                            <option value="Goa" {% if doctor.state == 'Goa' %}selected{% endif %}>Goa</option>
+                            <option value="Gujarat" {% if doctor.state == 'Gujarat' %}selected{% endif %}>Gujarat</option>
+                            <option value="Haryana" {% if doctor.state == 'Haryana' %}selected{% endif %}>Haryana</option>
+                            <option value="Himachal Pradesh" {% if doctor.state == 'Himachal Pradesh' %}selected{% endif %}>Himachal Pradesh</option>
+                            <option value="Jharkhand" {% if doctor.state == 'Jharkhand' %}selected{% endif %}>Jharkhand</option>
+                            <option value="Karnataka" {% if doctor.state == 'Karnataka' %}selected{% endif %}>Karnataka</option>
+                            <option value="Kerala" {% if doctor.state == 'Kerala' %}selected{% endif %}>Kerala</option>
+                            <option value="Madhya Pradesh" {% if doctor.state == 'Madhya Pradesh' %}selected{% endif %}>Madhya Pradesh</option>
+                            <option value="Maharashtra" {% if doctor.state == 'Maharashtra' %}selected{% endif %}>Maharashtra</option>
+                            <option value="Manipur" {% if doctor.state == 'Manipur' %}selected{% endif %}>Manipur</option>
+                            <option value="Meghalaya" {% if doctor.state == 'Meghalaya' %}selected{% endif %}>Meghalaya</option>
+                            <option value="Mizoram" {% if doctor.state == 'Mizoram' %}selected{% endif %}>Mizoram</option>
+                            <option value="Nagaland" {% if doctor.state == 'Nagaland' %}selected{% endif %}>Nagaland</option>
+                            <option value="Odisha" {% if doctor.state == 'Odisha' %}selected{% endif %}>Odisha</option>
+                            <option value="Punjab" {% if doctor.state == 'Punjab' %}selected{% endif %}>Punjab</option>
+                            <option value="Rajasthan" {% if doctor.state == 'Rajasthan' %}selected{% endif %}>Rajasthan</option>
+                            <option value="Sikkim" {% if doctor.state == 'Sikkim' %}selected{% endif %}>Sikkim</option>
+                            <option value="Tamil Nadu" {% if doctor.state == 'Tamil Nadu' %}selected{% endif %}>Tamil Nadu</option>
+                            <option value="Telangana" {% if doctor.state == 'Telangana' %}selected{% endif %}>Telangana</option>
+                            <option value="Tripura" {% if doctor.state == 'Tripura' %}selected{% endif %}>Tripura</option>
+                            <option value="Uttar Pradesh" {% if doctor.state == 'Uttar Pradesh' %}selected{% endif %}>Uttar Pradesh</option>
+                            <option value="Uttarakhand" {% if doctor.state == 'Uttarakhand' %}selected{% endif %}>Uttarakhand</option>
+                            <option value="West Bengal" {% if doctor.state == 'West Bengal' %}selected{% endif %}>West Bengal</option>
+                            <option value="Delhi" {% if doctor.state == 'Delhi' %}selected{% endif %}>Delhi</option>
+                            <option value="Chandigarh" {% if doctor.state == 'Chandigarh' %}selected{% endif %}>Chandigarh</option>
+                            <option value="Puducherry" {% if doctor.state == 'Puducherry' %}selected{% endif %}>Puducherry</option>
+                            <option value="Jammu and Kashmir" {% if doctor.state == 'Jammu and Kashmir' %}selected{% endif %}>Jammu and Kashmir</option>
+                            <option value="Ladakh" {% if doctor.state == 'Ladakh' %}selected{% endif %}>Ladakh</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="district">District</label>
+                        <input type="text" id="district" name="district" value="{{ doctor.district|default:'' }}" placeholder="Enter district">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="map-location">Location on Map</label>
+                        <div style="margin-bottom: 10px;">
+                            <button type="button" id="getLocationBtn" style="background: #2563EB; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; margin-right: 10px;">
+                                <i class="fas fa-location-arrow"></i> Get My Location
+                            </button>
+                            <button type="button" id="resetMapBtn" style="background: #6c757d; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px;">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                        <div id="doctor-map" style="height: 300px; width: 100%; border-radius: 8px; border: 1px solid #E2E8F0; margin-bottom: 10px;"></div>
+                        <input type="hidden" id="latitude" name="latitude" value="{{ doctor.latitude|default:'' }}">
+                        <input type="hidden" id="longitude" name="longitude" value="{{ doctor.longitude|default:'' }}">
+                        <p style="font-size: 0.875rem; color: #64748B; margin-top: 0.5rem;">Click on the map to set the doctor's location</p>
+                    </div>
+                </div>
+
+                <!-- Professional Information -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-briefcase-medical"></i> Professional Information
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="qualification">Qualification *</label>
+                        <input type="text" id="qualification" name="qualification" value="{{ doctor.qualification }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="specialization">Specialization</label>
+                        <select id="specialization" name="specialization">
+                            <option value="">Select Specialization</option>
+                            {% for spec in specializations %}
+                                <option value="{{ spec.id }}" {% if doctor.specialization and doctor.specialization.id == spec.id %}selected{% endif %}>
+                                    {{ spec.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" name="department">
+                            <option value="">Select Department</option>
+                            {% for dept in departments %}
+                                <option value="{{ dept.id }}" {% if doctor.department and doctor.department.id == dept.id %}selected{% endif %}>
+                                    {{ dept.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience">Experience (Years)</label>
+                        <input type="number" id="experience" name="experience" value="{{ doctor.experience|default:0 }}" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fees">Consultation Fee (₹)</label>
+                        <input type="number" id="fees" name="fees" value="{{ doctor.fees|default:0 }}" step="0.01" min="0">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clinic Information -->
+            <div class="form-section">
+                <h3 class="section-title">
+                    <i class="fas fa-hospital"></i> Clinic Information
+                </h3>
+                
+                <div class="form-group">
+                    <label for="clinic_address">Primary Clinic Address</label>
+                    <textarea id="clinic_address" name="clinic_address">{{ doctor.clinic_address|default:'' }}</textarea>
+                </div>
+            </div>
+
+            <!-- Account & Status -->
+            <div class="form-grid">
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-shield-alt"></i> Account Settings
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="password">Reset Password</label>
+                        <input type="password" id="password" name="password" placeholder="Leave blank to keep current password">
+                        <small style="color: var(--text-medium); font-size: 0.8rem;">
+                            Only enter if you want to change the password
+                        </small>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-cog"></i> Status & Approval
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="status">Account Status</label>
+                        <select id="status" name="status" required>
+                            <option value="pending" {% if doctor.status == 'pending' %}selected{% endif %}>Pending</option>
+                            <option value="approved" {% if doctor.status == 'approved' %}selected{% endif %}>Approved</option>
+                            <option value="rejected" {% if doctor.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                            <option value="suspended" {% if doctor.status == 'suspended' %}selected{% endif %}>Suspended</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Uploads -->
+            <div class="form-grid">
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-camera"></i> Profile Photo
+                    </h3>
+                    
+                    <div class="file-upload" onclick="document.getElementById('photo').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload new profile photo</p>
+                        <small>Recommended: Square image, max 2MB</small>
+                        <input type="file" id="photo" name="photo" accept="image/*" class="file-input">
+                    </div>
+                    
+                    {% if doctor.photo %}
+                    <div class="current-file">
+                        Current: <a href="{{ doctor.photo.url }}" target="_blank">View Current Photo</a>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-file-certificate"></i> Degree Proof
+                    </h3>
+                    
+                    <div class="file-upload" onclick="document.getElementById('degree_proof').click()">
+                        <i class="fas fa-file-upload"></i>
+                        <p>Click to upload new degree proof</p>
+                        <small>PDF, JPG, PNG (max 5MB)</small>
+                        <input type="file" id="degree_proof" name="degree_proof" accept=".pdf,.jpg,.jpeg,.png" class="file-input">
+                    </div>
+                    
+                    {% if doctor.degree_proof %}
+                    <div class="current-file">
+                        Current: <a href="{{ doctor.degree_proof.url }}" target="_blank">View Current Document</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <a href="{% url 'manager_doctor_details' doctor.id %}" class="btn btn-outline">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_MAPS_API_KEY }}&libraries=places&callback=initMap" async defer></script>
+    <script>
+        let doctorMap;
+        let doctorMarker;
+        let currentLat = {% if doctor.latitude %}{{ doctor.latitude }}{% else %}null{% endif %};
+        let currentLng = {% if doctor.longitude %}{{ doctor.longitude }}{% else %}null{% endif %};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // File input display
+            const fileInputs = document.querySelectorAll('.file-input');
+            fileInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    if (this.files && this.files[0]) {
+                        const fileName = this.files[0].name;
+                        const uploadArea = this.closest('.file-upload');
+                        const existingText = uploadArea.querySelector('p');
+                        existingText.textContent = `Selected: ${fileName}`;
+                        uploadArea.style.borderColor = 'var(--success-color)';
+                        uploadArea.style.background = '#F0FDF4';
+                    }
+                });
+            });
+
+            // Form validation
+            const form = document.querySelector('form');
+            form.addEventListener('submit', function(e) {
+                const requiredFields = form.querySelectorAll('[required]');
+                let valid = true;
+
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        valid = false;
+                        field.style.borderColor = 'var(--error-color)';
+                    } else {
+                        field.style.borderColor = '';
+                    }
+                });
+
+                if (!valid) {
+                    e.preventDefault();
+                    alert('Please fill in all required fields.');
+                }
+            });
+
+            // Get location button
+            document.getElementById('getLocationBtn').addEventListener('click', function() {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        
+                        doctorMap.setCenter({ lat: lat, lng: lng });
+                        doctorMap.setZoom(15);
+                        
+                        if (doctorMarker) {
+                            doctorMarker.setPosition({ lat: lat, lng: lng });
+                        } else {
+                            doctorMarker = new google.maps.Marker({
+                                position: { lat: lat, lng: lng },
+                                map: doctorMap,
+                                draggable: true,
+                                title: 'Doctor Location'
+                            });
+                        }
+                        
+                        document.getElementById('latitude').value = lat;
+                        document.getElementById('longitude').value = lng;
+                    });
+                }
+            });
+
+            // Reset map button
+            document.getElementById('resetMapBtn').addEventListener('click', function() {
+                const defaultLat = 20.5937; // India center
+                const defaultLng = 78.9629;
+                
+                doctorMap.setCenter({ lat: defaultLat, lng: defaultLng });
+                doctorMap.setZoom(10);
+                
+                if (doctorMarker) {
+                    doctorMarker.setPosition({ lat: defaultLat, lng: defaultLng });
+                }
+                
+                document.getElementById('latitude').value = '';
+                document.getElementById('longitude').value = '';
+            });
+        });
+
+        // Initialize map when Google Maps API is loaded
+        function initMap() {
+            try {
+                initializeMap();
+            } catch (error) {
+                console.error('Error initializing map:', error);
+                showMapError('Failed to initialize map. Please check your internet connection.');
+            }
+        }
+        
+        // Show map error message
+        function showMapError(message) {
+            const mapElement = document.getElementById('doctor-map');
+            if (mapElement) {
+                mapElement.innerHTML = `
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; background: #f8f9fa; border: 2px dashed #dee2e6; border-radius: 8px;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: #dc3545; margin-bottom: 1rem;"></i>
+                        <h4 style="color: #495057; margin-bottom: 0.5rem;">Map Loading Error</h4>
+                        <p style="color: #6c757d; text-align: center; margin: 0;">${message}</p>
+                        <button onclick="location.reload()" style="margin-top: 1rem; padding: 0.5rem 1rem; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                            Refresh Page
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function initializeMap() {
+            const mapElement = document.getElementById('doctor-map');
+            if (!mapElement) return;
+
+            const defaultLat = currentLat || 20.5937; // India center
+            const defaultLng = currentLng || 78.9629;
+
+            doctorMap = new google.maps.Map(mapElement, {
+                center: { lat: defaultLat, lng: defaultLng },
+                zoom: currentLat && currentLng ? 15 : 10,
+                mapTypeId: 'roadmap'
+            });
+
+            // Add marker if coordinates exist
+            if (currentLat && currentLng) {
+                doctorMarker = new google.maps.Marker({
+                    position: { lat: currentLat, lng: currentLng },
+                    map: doctorMap,
+                    draggable: true,
+                    title: 'Doctor Location'
+                });
+
+                // Update coordinates when marker is dragged
+                doctorMarker.addListener('dragend', function() {
+                    const position = doctorMarker.getPosition();
+                    document.getElementById('latitude').value = position.lat();
+                    document.getElementById('longitude').value = position.lng();
+                });
+            }
+
+            // Add click listener to map
+            doctorMap.addListener('click', function(event) {
+                const lat = event.latLng.lat();
+                const lng = event.latLng.lng();
+                
+                if (doctorMarker) {
+                    doctorMarker.setPosition({ lat: lat, lng: lng });
+                } else {
+                    doctorMarker = new google.maps.Marker({
+                        position: { lat: lat, lng: lng },
+                        map: doctorMap,
+                        draggable: true,
+                        title: 'Doctor Location'
+                    });
+
+                    doctorMarker.addListener('dragend', function() {
+                        const position = doctorMarker.getPosition();
+                        document.getElementById('latitude').value = position.lat();
+                        document.getElementById('longitude').value = position.lng();
+                    });
+                }
+
+                document.getElementById('latitude').value = lat;
+                document.getElementById('longitude').value = lng;
+            });
+        }
+    </script>
+</body>
+</html>

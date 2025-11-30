@@ -1,0 +1,341 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Portal - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --primary-blue-lightest: #EFF6FF;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-blue-light));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        footer {
+            margin-top: 50px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    {% include 'components/navigation.html' %}
+    
+    <div class="container" style="padding: 2rem 1rem;">
+        <header class="text-center mb-5">
+            <h1 style="color: var(--primary-blue); font-size: 2.5rem; margin-bottom: 1rem;">
+                <i class="fas fa-sign-in-alt"></i> Login Portal
+            </h1>
+            <p class="subtitle" style="font-size: 1.2rem; color: var(--text-medium); max-width: 600px; margin: 0 auto;">
+                Please select your role to access the appropriate login page
+            </p>
+        </header>
+        
+        <div class="cards-grid">
+            <!-- Patient Login Card -->
+            <a href="{% url 'patient_login' %}" class="card">
+                <div class="card-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 class="card-title">Patient Login</h3>
+                <p class="card-description">Access your personal health records and appointment details</p>
+            </a>
+            
+            <!-- Doctor Login Card -->
+            <a href="{% url 'doctor_login' %}" class="card">
+                <div class="card-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3 class="card-title">Doctor Login</h3>
+                <p class="card-description">Manage patient records, appointments, and medical notes</p>
+            </a>
+            
+            <!-- Clinic Login Card -->
+            <a href="{% url 'clinic_admin_login' %}" class="card">
+    <div class="card-icon">
+        <i class="fas fa-clinic-medical"></i>
+    </div>
+    <h3 class="card-title">Clinic Admin Login</h3>
+    <p class="card-description">Access clinic management system and staff portal</p>
+</a>
+            
+            
+            
+            <!-- Manager Login Card -->
+            <a href="{% url 'manager_login' %}" class="card">
+                <div class="card-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3 class="card-title">Manager Login</h3>
+                <p class="card-description">Manage patients and Doctors </p>
+            </a>
+
+            <!-- Reviews Admin Login Card -->
+            <a href="{% url 'review_admin_login' %}" class="card">
+                <div class="card-icon">
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <h3 class="card-title">Reviews Admin</h3>
+                <p class="card-description">Verify and moderate patient reviews</p>
+            </a>
+
+            
+            <!-- Site Maintainer Login Card -->
+            <a href="{% url 'global_admin_login' %}" class="card">
+                <div class="card-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h3 class="card-title">Global Admin</h3>
+                <p class="card-description">System maintenance and technical administration</p>
+            </a>
+            
+            <!-- Marketing Admin Login Card -->
+            <a href="{% url 'marketing_admin_login' %}" class="card">
+                <div class="card-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <h3 class="card-title">Marketing Admin</h3>
+                <p class="card-description">Manage offers, discounts, and promotional campaigns</p>
+            </a>
+            <!-- Sub Admin Login Card -->
+            <a href="{% url 'sub_admin_login' %}" class="card">
+                <div class="card-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h3 class="card-title">Sub Admin</h3>
+                <p class="card-description">Admin management with restricted permissions</p>
+            </a>
+            <!-- Super Admin Login Card -->
+            <a href="{% url 'super_admin_login' %}" class="card">
+                <div class="card-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="card-title">Super Admin</h3>
+                <p class="card-description">Centralized admin management and system control</p>
+            </a>
+            
+        </div>
+            
+        
+        <footer class="text-center mt-5">
+            <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                MediBook &copy; 2025 | Secure Access System
+            </p>
+            <div>
+                <a href="{% url 'index' %}" class="btn btn-outline">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.onkeydown = function(e) {
+        if (e.keyCode == 123) { // F12
+        return false;
+        }
+        if (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) { // Ctrl+Shift+I or Ctrl+Shift+J
+        return false;
+        }
+        if (e.ctrlKey && e.keyCode == 85) { // Ctrl+U
+        return false;
+        }
+        };
+        // Add subtle animation to cards on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach((card, index) => {
+                // Set initial state for animation
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                // Animate cards with a slight delay between each
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+            
+            // Add click effect to cards
+            cards.forEach(card => {
+                card.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                
+                card.addEventListener('mouseup', function() {
+                    this.style.transform = '';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

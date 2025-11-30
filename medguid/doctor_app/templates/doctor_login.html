@@ -1,0 +1,463 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Login - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-background);
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+        
+        .login-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 70px);
+            padding: 2rem 1rem;
+        }
+
+        .login-container {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--border-color);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .login-header h1 {
+            color: white;
+            font-weight: 600;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .login-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+        }
+        
+        .login-body {
+            padding: 25px;
+        }
+        
+        .tab-container {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #757575;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: var(--primary-blue);
+            border-bottom: 3px solid var(--primary-blue);
+        }
+        
+        .form-container {
+            display: none;
+        }
+        
+        .form-container.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #424242;
+        }
+        
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--background);
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background-color: #e3f2fd;
+            color: var(--primary-blue);
+            margin-top: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #bbdefb;
+        }
+        
+        .otp-timer {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        .resend-otp {
+            color: var(--primary-blue);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        .resend-otp.disabled {
+            color: #bdbdbd;
+            cursor: not-allowed;
+        }
+        
+        .messages {
+            margin-top: 20px;
+        }
+        
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .message.error {
+            background-color: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #f44336;
+        }
+        
+        .message.success {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .message.info {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #757575;
+        }
+        
+        .signup-link a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .doctor-features {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e3f2fd;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1565c0;
+        }
+        
+        .doctor-features ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .doctor-features li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .doctor-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                border-radius: 10px;
+            }
+            
+            .login-header {
+                padding: 20px;
+            }
+            
+            .login-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    {% include 'components/navigation.html' %}
+    
+    <div class="login-wrapper">
+        <div class="login-container">
+        <div class="login-header">
+            <h1>Doctor Login</h1>
+            <p>Access your Medibook professional account</p>
+        </div>
+        
+        <div class="login-body">
+            <div class="tab-container">
+                <div class="tab active" data-tab="otp">OTP Login</div>
+                <div class="tab" data-tab="password">Password Login</div>
+            </div>
+            
+            <!-- Messages Display -->
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {% if message.tags %}{{ message.tags }}{% else %}info{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <!-- OTP Login Form -->
+            <div class="form-container active" id="otp-form">
+                <!-- Send OTP Form - ALWAYS SUBMITS TO BACKEND -->
+                <form method="POST" id="otp-send-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="send_otp">
+                    
+                    <div class="form-group">
+                        <label for="otp-email">Email Address</label>
+                        <input type="email" id="otp-email" name="identifier" value="{{ identifier|default:'' }}" placeholder="Enter your registered email" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Send OTP</button>
+                </form>
+                
+                <!-- OTP Verification Form - SHOWN AFTER OTP SENT -->
+                {% if identifier %}
+                <div class="otp-timer">
+                    OTP sent! You can resend in <span id="countdown">60</span> seconds
+                </div>
+                
+                <form method="POST" id="otp-verify-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="login">
+                    <input type="hidden" name="identifier" value="{{ identifier }}">
+                    
+                    <div class="form-group">
+                        <label for="otp-code">Enter OTP</label>
+                        <input type="text" id="otp-code" name="otp" placeholder="Enter 6-digit OTP" required maxlength="6">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Verify & Login</button>
+                    <button type="button" class="btn btn-secondary" id="resend-otp" onclick="resendOTP()">Resend OTP</button>
+                </form>
+                {% endif %}
+            </div>
+            
+            <!-- Password Login Form -->
+            <div class="form-container" id="password-form">
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="password_login">
+                    
+                    <div class="form-group">
+                        <label for="password-email">Email Address</label>
+                        <input type="email" id="password-email" name="identifier" value="{{ identifier|default:'' }}" placeholder="Enter your registered email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Login with Password</button>
+                </form>
+            </div>
+            
+            <div class="doctor-features">
+                <p><strong>Doctor Portal Features:</strong></p>
+                <ul>
+                    <li>Manage your appointment schedule</li>
+                    <li>Access patient medical records</li>
+                    <li>View and respond to patient reviews</li>
+                    <li>Update your profile and availability</li>
+                </ul>
+            </div>
+            
+            <div class="signup-link">
+                Not registered as a doctor? <a href="{% url 'signup_selection' %}">Apply here</a>
+            </div>
+            
+            <div class="back-button-container" style="text-align: center; margin-top: 1.5rem;">
+                <a href="{% url 'login_selection' %}" class="btn-outline" style="display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; color: var(--primary-blue); border: 1px solid var(--border-color); padding: 0.5rem 1rem; border-radius: var(--border-radius); text-decoration: none; font-weight: 500; transition: var(--transition);">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Login Selection</span>
+                </a>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all forms
+                document.querySelectorAll('.form-container').forEach(form => {
+                    form.classList.remove('active');
+                });
+                
+                // Show the corresponding form
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-form`).classList.add('active');
+            });
+        });
+        
+        // Auto-start countdown if OTP was sent
+        window.addEventListener('DOMContentLoaded', function() {
+            const identifier = "{{ identifier|default:'' }}";
+            if (identifier) {
+                // If identifier is present, start countdown
+                startCountdown();
+                
+                // Sync email between forms
+                document.getElementById('password-email').value = identifier;
+            }
+            
+            // Sync email between forms when user types
+            document.getElementById('otp-email').addEventListener('input', function() {
+                document.getElementById('password-email').value = this.value;
+            });
+            
+            document.getElementById('password-email').addEventListener('input', function() {
+                document.getElementById('otp-email').value = this.value;
+            });
+        });
+        
+        // Countdown timer variables
+        let countdown;
+        let countdownValue = 60;
+        
+        function startCountdown() {
+            // Show OTP verification section
+            document.querySelector('.otp-timer').style.display = 'block';
+            document.getElementById('otp-verify-form').style.display = 'block';
+            document.getElementById('resend-otp').classList.add('disabled');
+            
+            // Reset countdown value
+            countdownValue = 60;
+            document.getElementById('countdown').textContent = countdownValue;
+            
+            // Start countdown
+            clearInterval(countdown);
+            countdown = setInterval(function() {
+                countdownValue--;
+                document.getElementById('countdown').textContent = countdownValue;
+                
+                if (countdownValue <= 0) {
+                    clearInterval(countdown);
+                    document.getElementById('resend-otp').classList.remove('disabled');
+                }
+            }, 1000);
+        }
+        
+        function resendOTP() {
+            const resendBtn = document.getElementById('resend-otp');
+            if (resendBtn.classList.contains('disabled')) return;
+            
+            // Submit the OTP send form again
+            document.getElementById('otp-send-form').submit();
+        }
+        
+        // Auto-hide messages after 5 seconds
+        setTimeout(function() {
+            const messages = document.querySelectorAll('.message');
+            messages.forEach(message => {
+                message.style.display = 'none';
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

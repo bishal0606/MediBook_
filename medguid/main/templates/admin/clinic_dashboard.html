@@ -1,0 +1,140 @@
+{% extends "admin/base_admin.html" %}
+
+{% block content %}
+<div id="dashboard-page" class="page-content active">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="{% url 'clinic_admin_dashboard' %}">Dashboard</a>
+        <span class="separator">/</span>
+        <span>Clinics</span>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1 class="page-title">Clinic Management</h1>
+        <a href="{% url 'add_clinic' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add New Clinic
+        </a>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="search-filter">
+        <form method="GET" action="{% url 'clinic_admin_dashboard' %}">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" name="q" placeholder="Search clinics..." value="{{ search_query }}">
+            </div>
+            <select class="filter-select" name="department">
+                <option value="">All Departments</option>
+                {% for department in departments %}
+                <option value="{{ department.id }}" {% if selected_department == department.id|stringformat:"s" %}selected{% endif %}>
+                    {{ department.name }}
+                </option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Apply Filters</button>
+        </form>
+    </div>
+
+    <!-- Clinics Grid -->
+    <div class="clinics-grid" id="clinics-container">
+        {% for clinic in clinics %}
+        <div class="clinic-card">
+            <div class="clinic-header">
+                <div>
+                    <h3 class="clinic-name">{{ clinic.name }}</h3>
+                    <div class="clinic-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ clinic.address }}
+                    </div>
+                </div>
+                <div class="clinic-actions">
+                    <a href="{% url 'edit_clinic' clinic.id %}" class="btn btn-outline btn-sm">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    <button class="btn btn-danger btn-sm" onclick="showDeleteModal({{ clinic.id }}, '{{ clinic.name }}')">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+            <div class="clinic-details">
+                <div class="clinic-detail">
+                    <i class="fas fa-phone"></i>
+                    <span>{{ clinic.phone }}</span>
+                </div>
+                <div class="clinic-detail">
+                    <i class="fas fa-envelope"></i>
+                    <span>{{ clinic.email }}</span>
+                </div>
+            </div>
+            <div class="departments">
+                {% for department in clinic.departments.all %}
+                <span class="department-tag">{{ department.name }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="fas fa-hospital"></i>
+            <h3>No Clinics Found</h3>
+            <p>Get started by adding your first clinic.</p>
+            <a href="{% url 'add_clinic' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add New Clinic
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal" id="delete-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Delete Clinic</h2>
+            <button class="modal-close" onclick="closeModal('delete-modal')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p class="modal-text" id="delete-modal-text">
+                Are you sure you want to delete this clinic? This action cannot be undone.
+            </p>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal('delete-modal')">
+                    Cancel
+                </button>
+                <form id="delete-form" method="POST" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showDeleteModal(clinicId, clinicName) {
+    document.getElementById('delete-modal-text').textContent = 
+        `Are you sure you want to delete "${clinicName}"? This action cannot be undone.`;
+    
+    // Set up the delete form action
+    const form = document.getElementById('delete-form');
+    form.action = `/admin/clinics/${clinicId}/delete/`;
+    
+    document.getElementById('delete-modal').classList.add('active');
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('active');
+}
+
+// Close modal when clicking outside
+document.getElementById('delete-modal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeModal('delete-modal');
+    }
+});
+</script>
+{% endblock %}

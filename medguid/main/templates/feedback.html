@@ -1,0 +1,910 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Feedback - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--light-background);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .filters-section {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            display: none; /* Hidden by default */
+        }
+
+        /* Sidebar Filter System */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: var(--background);
+            box-shadow: var(--shadow-xl);
+            transition: var(--transition);
+            z-index: 1001;
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--light-background);
+        }
+
+        .sidebar-header h3 {
+            margin: 0;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+        }
+
+        .close-sidebar {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text-medium);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .close-sidebar:hover {
+            background: var(--light-background);
+            color: var(--text-dark);
+        }
+
+        .filter-section {
+            padding: 1.5rem;
+        }
+
+        .filter-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .filter-select {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            background: var(--background);
+            transition: var(--transition);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Mobile Filter System */
+        .mobile-filter-toggle {
+            display: none;
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .filter-toggle-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 20px 8px;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: var(--shadow-xl);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .filter-toggle-btn:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-2px);
+        }
+
+        .filter-count {
+            background: var(--error-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .feedback-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .feedback-card {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .feedback-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .doctor-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 3px solid var(--primary-blue);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+        }
+
+        .doctor-photo-placeholder {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--light-background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            border: 3px solid var(--primary-blue);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+        }
+
+        .feedback-content {
+            flex: 1;
+        }
+
+        .doctor-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .doctor-details h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .doctor-details p {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .rating-summary {
+            margin-bottom: 1rem;
+        }
+
+        .overall-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--light-background);
+            padding: 0.75rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .rating-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .stars i {
+            font-size: 1rem;
+            color: #E2E8F0;
+            transition: var(--transition);
+        }
+
+        .stars i.filled {
+            color: #F59E0B;
+        }
+
+        .rating-value {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+        }
+
+        .review-count {
+            color: var(--text-medium);
+            font-size: 0.85rem;
+        }
+
+        .feedback-experiences {
+            margin-bottom: 1rem;
+        }
+
+        .experience-item {
+            margin-bottom: 0.75rem;
+            padding: 0.75rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid;
+        }
+
+        .experience-item.best {
+            background: #F0FDF4;
+            border-left-color: #10B981;
+        }
+
+        .experience-item.worst {
+            background: #FEF2F2;
+            border-left-color: #EF4444;
+        }
+
+        .experience-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .experience-item.best .experience-label {
+            color: #059669;
+        }
+
+        .experience-item.worst .experience-label {
+            color: #DC2626;
+        }
+
+        .experience-text {
+            color: var(--text-dark);
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .feedback-text {
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin-bottom: 0.75rem;
+        }
+
+        .feedback-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .patient-name {
+            font-weight: 500;
+        }
+
+        .feedback-date {
+            color: var(--text-light);
+        }
+
+        .feedback-actions {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .more-feedback-btn {
+            background: #8B5CF6;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .more-feedback-btn:hover {
+            background: #7C3AED;
+            transform: translateY(-1px);
+        }
+
+        .no-feedback {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .no-feedback i {
+            font-size: 3rem;
+            color: var(--border-color);
+            margin-bottom: 1rem;
+        }
+
+        .no-feedback h3 {
+            color: var(--text-medium);
+            margin-bottom: 0.5rem;
+        }
+
+        .no-feedback p {
+            color: var(--text-light);
+        }
+
+        .stats-summary {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Mobile Filter System */
+            .mobile-filter-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .sidebar.active {
+                right: 0;
+            }
+
+            .feedback-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .doctor-info {
+                justify-content: center;
+            }
+
+            .doctor-photo,
+            .doctor-photo-placeholder {
+                margin: 0 auto;
+                display: block;
+            }
+
+            .rating-badges {
+                justify-content: center;
+            }
+
+            .feedback-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% include 'components/navigation.html' %}
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Patient Feedback</h1>
+            <p class="page-subtitle">Read authentic reviews and experiences from patients who have visited our doctors</p>
+        </div>
+
+        <!-- Stats Summary -->
+        <div class="stats-summary">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">{{ unique_doctors_count }}</span>
+                    <span class="stat-label">Doctors with Reviews</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">{{ departments.count }}</span>
+                    <span class="stat-label">Departments</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">{{ clinics.count }}</span>
+                    <span class="stat-label">Clinics</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+            <form method="GET" id="filterForm">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label class="filter-label" for="department">Department</label>
+                        <select name="department" id="department" class="filter-select">
+                            <option value="">All Departments</option>
+                            {% for dept in departments %}
+                                <option value="{{ dept.id }}" {% if selected_department == dept.id|stringformat:"s" %}selected{% endif %}>
+                                    {{ dept.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label" for="clinic">Clinic</label>
+                        <select name="clinic" id="clinic" class="filter-select">
+                            <option value="">All Clinics</option>
+                            {% for clinic in clinics %}
+                                <option value="{{ clinic.id }}" {% if selected_clinic == clinic.id|stringformat:"s" %}selected{% endif %}>
+                                    {{ clinic.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label" for="sort">Sort By</label>
+                        <select name="sort" id="sort" class="filter-select">
+                            <option value="best" {% if selected_sort == 'best' %}selected{% endif %}>Best Reviews</option>
+                            <option value="worst" {% if selected_sort == 'worst' %}selected{% endif %}>Worst Reviews</option>
+                            <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest First</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <a href="{% url 'feedback' %}" class="btn btn-outline">
+                        <i class="fas fa-times"></i> Remove Filters
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Feedback Grid -->
+        <div class="feedback-grid">
+            {% if doctor_data %}
+                {% for data in doctor_data %}
+                <div class="feedback-card">
+                    {% if data.doctor.photo %}
+                        <img src="{{ data.doctor.photo.url }}" alt="Dr. {{ data.doctor.username }}" class="doctor-photo">
+                    {% else %}
+                        <div class="doctor-photo-placeholder">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="feedback-content">
+                        <div class="doctor-info">
+                            <div class="doctor-details">
+                                <h3><a href="{% url 'doctor_profile' data.doctor.id %}" style="color: var(--text-dark); text-decoration: none;">Dr. {{ data.doctor.username }}</a></h3>
+                                <p>{{ data.doctor.specialization.name }} • {{ data.doctor.department.name }}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="rating-summary">
+                            <div class="overall-rating">
+                                <span class="rating-label">Overall Rating:</span>
+                                <div class="stars">
+                                    {% for i in "12345"|make_list %}
+                                        <i class="fas fa-star {% if forloop.counter <= data.avg_overall %}filled{% endif %}"></i>
+                                    {% endfor %}
+                                </div>
+                                <span class="rating-value">{{ data.avg_overall }}/5</span>
+                                <span class="review-count">({{ data.review_count }} reviews)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="feedback-experiences">
+                            {% if data.best_review %}
+                            <div class="experience-item best">
+                                <div class="experience-label">
+                                    <i class="fas fa-thumbs-up"></i>
+                                    <span>Best Experience</span>
+                                </div>
+                                <div class="experience-text">
+                                    "{{ data.best_review.experience_text|truncatewords:30 }}"
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if data.worst_review and data.worst_review.id != data.best_review.id %}
+                            <div class="experience-item worst">
+                                <div class="experience-label">
+                                    <i class="fas fa-thumbs-down"></i>
+                                    <span>Areas for Improvement</span>
+                                </div>
+                                <div class="experience-text">
+                                    "{{ data.worst_review.experience_text|truncatewords:30 }}"
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="feedback-actions">
+                            <a href="{% url 'doctor_all_reviews' data.doctor.id %}" class="more-feedback-btn">
+                                <i class="fas fa-comments"></i> More Feedback
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-feedback">
+                    <i class="fas fa-comment-slash"></i>
+                    <h3>No feedback found</h3>
+                    <p>No reviews match your current filters. Try adjusting your search criteria.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Filters</h3>
+                <button class="close-sidebar" id="closeSidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="filter-section">
+                <form method="GET" id="sidebarFilterForm">
+                    <div class="filter-group">
+                        <h3 class="filter-title">
+                            <i class="fas fa-building"></i> Department
+                        </h3>
+                        <select name="department" id="sidebarDepartment" class="filter-select">
+                            <option value="">All Departments</option>
+                            {% for dept in departments %}
+                                <option value="{{ dept.id }}" {% if selected_department == dept.id|stringformat:"s" %}selected{% endif %}>
+                                    {{ dept.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3 class="filter-title">
+                            <i class="fas fa-hospital"></i> Clinic
+                        </h3>
+                        <select name="clinic" id="sidebarClinic" class="filter-select">
+                            <option value="">All Clinics</option>
+                            {% for clinic in clinics %}
+                                <option value="{{ clinic.id }}" {% if selected_clinic == clinic.id|stringformat:"s" %}selected{% endif %}>
+                                    {{ clinic.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3 class="filter-title">
+                            <i class="fas fa-sort"></i> Sort By
+                        </h3>
+                        <select name="sort" id="sidebarSort" class="filter-select">
+                            <option value="best" {% if selected_sort == 'best' %}selected{% endif %}>Best Reviews</option>
+                            <option value="worst" {% if selected_sort == 'worst' %}selected{% endif %}>Worst Reviews</option>
+                            <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest First</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Apply Filters
+                        </button>
+                        <a href="{% url 'feedback' %}" class="btn btn-outline">
+                            <i class="fas fa-times"></i> Clear All
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Mobile Filter Button -->
+        <div class="mobile-filter-toggle" id="mobileFilterToggle">
+            <button class="filter-toggle-btn">
+                <i class="fas fa-filter"></i>
+                <span>Filters</span>
+                <span class="filter-count" id="filterCount">0</span>
+            </button>
+        </div>
+
+    <script>
+        // Auto-submit form when filters change
+        document.getElementById('filterForm').addEventListener('change', function() {
+            this.submit();
+        });
+
+        // Sidebar toggle functions
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            if (sidebar && overlay) {
+                if (sidebar.classList.contains('active')) {
+                    // Close sidebar
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                } else {
+                    // Open sidebar
+                    sidebar.classList.add('active');
+                    overlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            if (sidebar && overlay) {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Mobile filter system
+        function setupMobileFilters() {
+            const mobileFilterToggle = document.getElementById('mobileFilterToggle');
+            const filterCount = document.getElementById('filterCount');
+            const closeBtn = document.getElementById('closeSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            if (mobileFilterToggle) {
+                mobileFilterToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleSidebar();
+                });
+            }
+            
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeSidebar);
+            }
+            
+            if (overlay) {
+                overlay.addEventListener('click', closeSidebar);
+            }
+
+            // Update filter count
+            function updateFilterCount() {
+                const form = document.getElementById('sidebarFilterForm');
+                const formData = new FormData(form);
+                let activeFilters = 0;
+                
+                for (let [key, value] of formData.entries()) {
+                    if (value && value !== '') {
+                        activeFilters++;
+                    }
+                }
+                
+                if (filterCount) {
+                    filterCount.textContent = activeFilters;
+                    filterCount.style.display = activeFilters > 0 ? 'flex' : 'none';
+                }
+            }
+
+            // Update count on page load and form changes
+            updateFilterCount();
+            document.getElementById('sidebarFilterForm').addEventListener('change', updateFilterCount);
+        }
+
+        // Initialize mobile filters when DOM is loaded
+        document.addEventListener('DOMContentLoaded', setupMobileFilters);
+    </script>
+</body>
+</html>
+

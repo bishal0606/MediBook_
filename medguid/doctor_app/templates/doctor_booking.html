@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --gold: #FFD700;
+            --gold-light: #FFF9C4;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary-blue);
+        }
+
+        .logo i {
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-blue);
+            background-color: #EFF6FF;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Booking Steps */
+        .booking-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-background);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .step.active .step-circle {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+        }
+
+        .step.completed .step-circle {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .step.active .step-label {
+            color: var(--primary-blue);
+        }
+
+        .step.completed .step-label {
+            color: var(--success-color);
+        }
+
+        .steps-connector {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background-color: var(--border-color);
+            z-index: 1;
+        }
+
+        /* Booking Container */
+        .booking-container {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .booking-header {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 768px) {
+            .booking-header {
+                flex-direction: column;
+            }
+        }
+
+        .doctor-image {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 2px solid var(--primary-blue);
+            flex-shrink: 0;
+        }
+
+        .doctor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .doctor-image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-blue), #60A5FA);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .doctor-info {
+            flex: 1;
+        }
+
+        .doctor-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .doctor-specialty {
+            color: var(--primary-blue);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-qualification {
+            color: var(--text-medium);
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-fee {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Calendar Styles */
+        .calendar-container {
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-month {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .calendar-nav-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-background);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calendar-nav-btn:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .calendar-weekday {
+            text-align: center;
+            font-weight: 500;
+            color: var(--text-medium);
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background-color: var(--border-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .calendar-day {
+            background-color: var(--background);
+            padding: 0.75rem 0;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .calendar-day:hover {
+            background-color: var(--light-background);
+        }
+
+        .calendar-day.available {
+            color: var(--success-color);
+            font-weight: 500;
+        }
+
+        .calendar-day.selected {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .calendar-day.disabled {
+            color: var(--text-light);
+            background-color: #F1F5F9;
+            cursor: not-allowed;
+        }
+
+        /* Clinic Selection */
+        .clinic-selection {
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .clinic-selection.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .clinic-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .clinic-item {
+            padding: 1.25rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .clinic-item:hover {
+            border-color: var(--primary-blue);
+            background-color: #EFF6FF;
+        }
+
+        .clinic-item.selected {
+            border-color: var(--primary-blue);
+            background-color: #EFF6FF;
+        }
+
+        .clinic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .clinic-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .clinic-address {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .clinic-timings {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .timing-slot {
+            padding: 0.5rem 1rem;
+            background: var(--light-background);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+
+        .timing-slot.available {
+            background: #E6F7F0;
+            color: var(--success-color);
+            font-weight: 500;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: none;
+        }
+
+        .payment-methods.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-option {
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary-blue);
+            background-color: #EFF6FF;
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary-blue);
+        }
+
+        .payment-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .payment-description {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        /* Booking Summary */
+        .booking-summary {
+            background: var(--light-background);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .summary-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .summary-label {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .summary-value {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Success Page */
+        .success-container {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: var(--success-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .success-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .success-message {
+            color: var(--text-medium);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .booking-id {
+            background: var(--light-background);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+
+        .booking-id-label {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-id-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .booking-details {
+            background: var(--background);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: var(--shadow);
+        }
+
+        .details-title {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 480px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .detail-label {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .detail-value {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn-large {
+            padding: 12px 24px;
+            font-size: 1rem;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #0DA271;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .container {
+                padding: 0 0.5rem;
+            }
+            
+            .booking-container {
+                padding: 1.5rem;
+            }
+            
+            .calendar-day {
+                padding: 0.5rem 0;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .action-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="{% url 'index' %}" class="logo">
+                <i class="fas fa-stethoscope"></i>
+                <span>MediBook</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="{% url 'index' %}" class="nav-link">Home</a>
+                <a href="{% url 'find_doctors' %}" class="nav-link">Find Doctors</a>
+                <a href="{% url 'patient_dashboard' %}" class="nav-link active">Dashboard</a>
+            </nav>
+            
+            <div class="user-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'patient_dashboard' %}" class="btn btn-outline">
+                        <i class="fas fa-user"></i>My Profile
+                    </a>
+                    <a href="{% url 'logout' %}" class="btn btn-primary">
+                        <i class="fas fa-sign-out-alt"></i>Logout
+                    </a>
+                {% else %}
+                    <a href="{% url 'login_selection' %}" class="btn btn-outline">
+                        <i class="fas fa-sign-in-alt"></i>Login
+                    </a>
+                    <a href="{% url 'signup_selection' %}" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i>Sign Up
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Booking Steps -->
+        <div class="booking-steps">
+            <div class="steps-connector"></div>
+            <div class="step active" id="step-date">
+                <div class="step-circle">1</div>
+                <div class="step-label">Select Date</div>
+            </div>
+            <div class="step" id="step-clinic">
+                <div class="step-circle">2</div>
+                <div class="step-label">Select Clinic</div>
+            </div>
+            <div class="step" id="step-payment">
+                <div class="step-circle">3</div>
+                <div class="step-label">Payment</div>
+            </div>
+            <div class="step" id="step-confirm">
+                <div class="step-circle">4</div>
+                <div class="step-label">Confirmation</div>
+            </div>
+        </div>
+
+        <!-- Date Selection Page -->
+        <div class="booking-container" id="date-selection-page">
+            <div class="booking-header">
+                <div class="doctor-image">
+                    {% if doctor.photo %}
+                        <img src="{{ doctor.photo.url }}" alt="Dr. {{ doctor.username }}">
+                    {% else %}
+                        <div class="doctor-image-placeholder">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="doctor-info">
+                    <h2 class="doctor-name">Dr. {{ doctor.username }}</h2>
+                    <p class="doctor-specialty">{{ doctor.specialization.name }}</p>
+                    <p class="doctor-qualification">{{ doctor.qualification }}</p>
+                    <p class="doctor-fee">Consultation Fee: ₹{{ doctor.fees }}</p>
+                </div>
+            </div>
+
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <div class="calendar-month" id="current-month">June 2023</div>
+                    <div class="calendar-nav">
+                        <button class="calendar-nav-btn" id="prev-month">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="calendar-nav-btn" id="next-month">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <div class="calendar-weekday">Sun</div>
+                    <div class="calendar-weekday">Mon</div>
+                    <div class="calendar-weekday">Tue</div>
+                    <div class="calendar-weekday">Wed</div>
+                    <div class="calendar-weekday">Thu</div>
+                    <div class="calendar-weekday">Fri</div>
+                    <div class="calendar-weekday">Sat</div>
+                </div>
+
+                <div class="calendar-days" id="calendar-days">
+                    <!-- Calendar days will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="clinic-selection" id="clinic-selection">
+                <h3 style="margin-bottom: 1rem;">Available Clinics on <span id="selected-date-text"></span></h3>
+                <div class="clinic-list" id="clinic-list">
+                    <!-- Clinic list will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-outline btn-large" id="back-to-doctors">
+                    <i class="fas fa-arrow-left"></i> Back to Doctor Profile
+                </button>
+                <button class="btn btn-primary btn-large" id="continue-to-payment" disabled>
+                    Continue to Payment <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Payment Page -->
+        <div class="booking-container" id="payment-page" style="display: none;">
+            <h2 style="margin-bottom: 1.5rem;">Payment Method</h2>
+            
+            <div class="booking-summary">
+                <h3 class="summary-title">Booking Summary</h3>
+                <div class="summary-details">
+                    <div class="summary-item">
+                        <span class="summary-label">Doctor</span>
+                        <span class="summary-value">Dr. {{ doctor.username }}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Date</span>
+                        <span class="summary-value" id="summary-date"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Clinic</span>
+                        <span class="summary-value" id="summary-clinic"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Time</span>
+                        <span class="summary-value" id="summary-time"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Consultation Fee</span>
+                        <span class="summary-value">₹{{ doctor.fees }}</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Booking Fee</span>
+                        <span class="summary-value">₹50</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Total Amount</span>
+                        <span class="summary-value">₹{{ doctor.fees|add:50 }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-methods active">
+                <h3 style="margin-bottom: 1rem;">Select Payment Method</h3>
+                <div class="payment-options">
+                    <div class="payment-option" data-method="card">
+                        <div class="payment-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="payment-name">Credit/Debit Card</div>
+                        <div class="payment-description">Pay with your card</div>
+                    </div>
+                    <div class="payment-option" data-method="upi">
+                        <div class="payment-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-name">UPI</div>
+                        <div class="payment-description">Pay using UPI apps</div>
+                    </div>
+                    <div class="payment-option" data-method="netbanking">
+                        <div class="payment-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="payment-name">Net Banking</div>
+                        <div class="payment-description">Pay via net banking</div>
+                    </div>
+                    <div class="payment-option" data-method="cash">
+                        <div class="payment-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="payment-name">Cash</div>
+                        <div class="payment-description">Pay at clinic</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-outline btn-large" id="back-to-clinic">
+                    <i class="fas fa-arrow-left"></i> Back to Clinic Selection
+                </button>
+                <button class="btn btn-primary btn-large" id="confirm-payment" disabled>
+                    Confirm Payment <i class="fas fa-check"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Success Page -->
+        <div class="booking-container" id="success-page" style="display: none;">
+            <div class="success-container">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h1 class="success-title">Appointment Booked Successfully!</h1>
+                <p class="success-message">
+                    Your appointment has been confirmed. You will receive a confirmation email shortly.
+                    Please arrive at the clinic 10 minutes before your scheduled time.
+                </p>
+
+                <div class="booking-id">
+                    <div class="booking-id-label">Booking ID</div>
+                    <div class="booking-id-value" id="booking-id">MB-{{ doctor.id }}-{{ "now"|date:"YmdHis" }}</div>
+                </div>
+
+                <div class="booking-details">
+                    <h3 class="details-title">Appointment Details</h3>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Patient Name</span>
+                            <span class="detail-value">{{ user.first_name }} {{ user.last_name }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Doctor</span>
+                            <span class="detail-value">Dr. {{ doctor.username }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Specialization</span>
+                            <span class="detail-value">{{ doctor.specialization.name }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Date</span>
+                            <span class="detail-value" id="success-date"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Time</span>
+                            <span class="detail-value" id="success-time"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Clinic</span>
+                            <span class="detail-value" id="success-clinic"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Address</span>
+                            <span class="detail-value" id="success-address"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Consultation Fee</span>
+                            <span class="detail-value">₹{{ doctor.fees }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-outline btn-large" id="download-slip">
+                        <i class="fas fa-download"></i> Download Booking Slip
+                    </button>
+                    <button class="btn btn-primary btn-large" id="back-to-dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Sample data - In a real application, this would come from your Django backend
+        const availableDates = [
+            '2023-06-15', '2023-06-16', '2023-06-18', '2023-06-20', 
+            '2023-06-22', '2023-06-25', '2023-06-27', '2023-06-29'
+        ];
+
+        const clinics = [
+            {
+                id: 1,
+                name: 'MediCare Central Hospital',
+                address: '123 Health Street, Medical District, City',
+                timings: ['09:00 AM - 11:00 AM', '02:00 PM - 04:00 PM']
+            },
+            {
+                id: 2,
+                name: 'City Health Clinic',
+                address: '456 Wellness Avenue, Downtown, City',
+                timings: ['10:00 AM - 12:00 PM', '05:00 PM - 07:00 PM']
+            },
+            {
+                id: 3,
+                name: 'Community Medical Center',
+                address: '789 Care Boulevard, Suburbia, City',
+                timings: ['08:00 AM - 10:00 AM', '04:00 PM - 06:00 PM']
+            }
+        ];
+
+        // State management
+        let currentDate = new Date();
+        let selectedDate = null;
+        let selectedClinic = null;
+        let selectedTime = null;
+        let selectedPaymentMethod = null;
+
+        // DOM Elements
+        const currentMonthElement = document.getElementById('current-month');
+        const calendarDaysElement = document.getElementById('calendar-days');
+        const prevMonthButton = document.getElementById('prev-month');
+        const nextMonthButton = document.getElementById('next-month');
+        const clinicSelectionElement = document.getElementById('clinic-selection');
+        const selectedDateTextElement = document.getElementById('selected-date-text');
+        const clinicListElement = document.getElementById('clinic-list');
+        const continueToPaymentButton = document.getElementById('continue-to-payment');
+        const backToDoctorsButton = document.getElementById('back-to-doctors');
+        const dateSelectionPage = document.getElementById('date-selection-page');
+        const paymentPage = document.getElementById('payment-page');
+        const successPage = document.getElementById('success-page');
+        const backToClinicButton = document.getElementById('back-to-clinic');
+        const confirmPaymentButton = document.getElementById('confirm-payment');
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const summaryDateElement = document.getElementById('summary-date');
+        const summaryClinicElement = document.getElementById('summary-clinic');
+        const summaryTimeElement = document.getElementById('summary-time');
+        const successDateElement = document.getElementById('success-date');
+        const successTimeElement = document.getElementById('success-time');
+        const successClinicElement = document.getElementById('success-clinic');
+        const successAddressElement = document.getElementById('success-address');
+        const downloadSlipButton = document.getElementById('download-slip');
+        const backToDashboardButton = document.getElementById('back-to-dashboard');
+
+        // Step elements
+        const stepDate = document.getElementById('step-date');
+        const stepClinic = document.getElementById('step-clinic');
+        const stepPayment = document.getElementById('step-payment');
+        const stepConfirm = document.getElementById('step-confirm');
+
+        // Initialize calendar
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            // Update month display
+            currentMonthElement.textContent = currentDate.toLocaleDateString('en-US', { 
+                month: 'long', 
+                year: 'numeric' 
+            });
+            
+            // Clear previous calendar days
+            calendarDaysElement.innerHTML = '';
+            
+            // Get first day of month and last day of month
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            
+            // Get day of week for first day (0 = Sunday, 6 = Saturday)
+            const firstDayIndex = firstDay.getDay();
+            
+            // Get last date of previous month
+            const prevLastDay = new Date(year, month, 0).getDate();
+            
+            // Add days from previous month
+            for (let i = firstDayIndex; i > 0; i--) {
+                const day = prevLastDay - i + 1;
+                const dateString = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day disabled';
+                dayElement.textContent = day;
+                calendarDaysElement.appendChild(dayElement);
+            }
+            
+            // Add days of current month
+            for (let i = 1; i <= lastDay.getDate(); i++) {
+                const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = i;
+                dayElement.dataset.date = dateString;
+                
+                // Check if date is available
+                if (availableDates.includes(dateString)) {
+                    dayElement.classList.add('available');
+                } else {
+                    dayElement.classList.add('disabled');
+                }
+                
+                // Check if date is selected
+                if (selectedDate === dateString) {
+                    dayElement.classList.add('selected');
+                }
+                
+                calendarDaysElement.appendChild(dayElement);
+            }
+            
+            // Calculate how many days from next month to show
+            const totalDaysShown = firstDayIndex + lastDay.getDate();
+            const nextDays = 42 - totalDaysShown; // 6 rows of 7 days = 42
+            
+            // Add days from next month
+            for (let i = 1; i <= nextDays; i++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day disabled';
+                dayElement.textContent = i;
+                calendarDaysElement.appendChild(dayElement);
+            }
+            
+            // Add event listeners to available days
+            document.querySelectorAll('.calendar-day.available').forEach(day => {
+                day.addEventListener('click', handleDateSelection);
+            });
+        }
+
+        // Handle date selection
+        function handleDateSelection(e) {
+            const selectedDay = e.target;
+            const date = selectedDay.dataset.date;
+            
+            // Remove previous selection
+            document.querySelectorAll('.calendar-day.selected').forEach(day => {
+                day.classList.remove('selected');
+            });
+            
+            // Set new selection
+            selectedDay.classList.add('selected');
+            selectedDate = date;
+            
+            // Format date for display
+            const dateObj = new Date(date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            // Show clinic selection
+            selectedDateTextElement.textContent = formattedDate;
+            clinicSelectionElement.classList.add('active');
+            
+            // Render clinics
+            renderClinics();
+            
+            // Enable continue button
+            continueToPaymentButton.disabled = false;
+        }
+
+        // Render clinics for selected date
+        function renderClinics() {
+            clinicListElement.innerHTML = '';
+            
+            clinics.forEach(clinic => {
+                const clinicElement = document.createElement('div');
+                clinicElement.className = 'clinic-item';
+                clinicElement.dataset.clinicId = clinic.id;
+                
+                clinicElement.innerHTML = `
+                    <div class="clinic-header">
+                        <div>
+                            <div class="clinic-name">${clinic.name}</div>
+                            <div class="clinic-address">${clinic.address}</div>
+                        </div>
+                    </div>
+                    <div class="clinic-timings">
+                        ${clinic.timings.map(time => 
+                            `<div class="timing-slot available" data-time="${time}">${time}</div>`
+                        ).join('')}
+                    </div>
+                `;
+                
+                clinicListElement.appendChild(clinicElement);
+                
+                // Add event listeners to clinic items and timing slots
+                clinicElement.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('timing-slot')) {
+                        handleClinicSelection(clinic, e.target.dataset.time);
+                    } else if (e.target.closest('.clinic-item')) {
+                        // If clicked on clinic item but not on a timing slot, select first available time
+                        handleClinicSelection(clinic, clinic.timings[0]);
+                    }
+                });
+            });
+        }
+
+        // Handle clinic selection
+        function handleClinicSelection(clinic, time) {
+            selectedClinic = clinic;
+            selectedTime = time;
+            
+            // Remove previous selection
+            document.querySelectorAll('.clinic-item.selected').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Remove previous timing selection
+            document.querySelectorAll('.timing-slot.selected').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            
+            // Set new selection
+            const clinicElement = document.querySelector(`[data-clinic-id="${clinic.id}"]`);
+            clinicElement.classList.add('selected');
+            
+            const timeElement = clinicElement.querySelector(`[data-time="${time}"]`);
+            timeElement.classList.add('selected');
+        }
+
+        // Navigate to payment page
+        function navigateToPayment() {
+            if (!selectedDate || !selectedClinic || !selectedTime) {
+                alert('Please select a date, clinic, and time before proceeding.');
+                return;
+            }
+            
+            // Update step indicators
+            stepDate.classList.remove('active');
+            stepDate.classList.add('completed');
+            stepClinic.classList.add('active');
+            
+            // Update summary
+            const dateObj = new Date(selectedDate);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            summaryDateElement.textContent = formattedDate;
+            summaryClinicElement.textContent = selectedClinic.name;
+            summaryTimeElement.textContent = selectedTime;
+            
+            // Show payment page
+            dateSelectionPage.style.display = 'none';
+            paymentPage.style.display = 'block';
+        }
+
+        // Navigate back to clinic selection
+        function navigateBackToClinic() {
+            // Update step indicators
+            stepDate.classList.add('active');
+            stepDate.classList.remove('completed');
+            stepClinic.classList.remove('active');
+            
+            // Show date selection page
+            paymentPage.style.display = 'none';
+            dateSelectionPage.style.display = 'block';
+        }
+
+        // Handle payment method selection
+        function handlePaymentMethodSelection(e) {
+            const method = e.currentTarget.dataset.method;
+            selectedPaymentMethod = method;
+            
+            // Remove previous selection
+            document.querySelectorAll('.payment-option.selected').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Set new selection
+            e.currentTarget.classList.add('selected');
+            
+            // Enable confirm button
+            confirmPaymentButton.disabled = false;
+        }
+
+        // Confirm payment and navigate to success page
+        function confirmPayment() {
+            if (!selectedPaymentMethod) {
+                alert('Please select a payment method.');
+                return;
+            }
+            
+            // Update step indicators
+            stepClinic.classList.remove('active');
+            stepClinic.classList.add('completed');
+            stepPayment.classList.add('active');
+            stepConfirm.classList.add('active');
+            
+            // Update success page details
+            const dateObj = new Date(selectedDate);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            successDateElement.textContent = formattedDate;
+            successTimeElement.textContent = selectedTime;
+            successClinicElement.textContent = selectedClinic.name;
+            successAddressElement.textContent = selectedClinic.address;
+            
+            // Show success page
+            paymentPage.style.display = 'none';
+            successPage.style.display = 'block';
+        }
+
+        // Download booking slip
+        function downloadBookingSlip() {
+            // In a real application, this would generate and download a PDF
+            alert('Booking slip download functionality would be implemented here.');
+        }
+
+        // Navigate back to dashboard
+        function navigateToDashboard() {
+            // In a real application, this would redirect to the dashboard
+            window.location.href = "{% url 'patient_dashboard' %}";
+        }
+
+        // Navigate back to doctor profile
+        function navigateToDoctorProfile() {
+            // In a real application, this would redirect to the doctor profile
+            window.history.back();
+        }
+
+        // Event Listeners
+        prevMonthButton.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        nextMonthButton.addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        continueToPaymentButton.addEventListener('click', navigateToPayment);
+        backToDoctorsButton.addEventListener('click', navigateToDoctorProfile);
+        backToClinicButton.addEventListener('click', navigateBackToClinic);
+        confirmPaymentButton.addEventListener('click', confirmPayment);
+        downloadSlipButton.addEventListener('click', downloadBookingSlip);
+        backToDashboardButton.addEventListener('click', navigateToDashboard);
+
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', handlePaymentMethodSelection);
+        });
+
+        // Initialize the calendar
+        renderCalendar();
+    </script>
+</body>
+</html>

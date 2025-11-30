@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Reviews - Dr. {{ doctor.username }} - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Copy all the CSS from your doctor_profile.html */
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --gold: #FFD700;
+            --gold-light: #FFF9C4;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary-blue);
+        }
+
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        .content-section {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            padding: 1.25rem;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .doctor-header {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .doctor-info h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-info p {
+            color: var(--text-medium);
+            margin-bottom: 0.25rem;
+        }
+
+        .back-button {
+            margin-bottom: 1rem;
+        }
+
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .review-item {
+            padding: 1rem;
+            background: var(--light-background);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .reviewer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .reviewer-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .review-date {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .review-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .review-score {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 0.1rem;
+        }
+
+        .review-star {
+            color: #E2E8F0; /* Default empty star color */
+            font-size: 0.9rem;
+        }
+
+        .review-star.filled {
+            color: var(--gold); /* Filled star color */
+        }
+
+        .review-categories {
+            display: flex;
+            gap: 1rem;
+            margin: 0.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .review-category {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .review-category-name {
+            color: var(--text-light);
+        }
+
+        .review-category-rating {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .review-text {
+            color: var(--text-medium);
+            line-height: 1.5;
+            margin-top: 0.5rem;
+        }
+
+        .no-reviews {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-light);
+        }
+
+        .no-reviews i {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            opacity: 0.5;
+        }
+
+        /* Sorting Dropdown Styles */
+        .sort-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .sort-btn {
+            background: var(--background);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 8px 16px;
+            font-weight: 500;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .sort-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .sort-btn.active {
+            border-color: var(--primary-blue);
+            background: #EFF6FF;
+            color: var(--primary-blue);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: var(--background);
+            min-width: 180px;
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            z-index: 100;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+
+        .dropdown-content.show {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dropdown-item:hover {
+            background: #EFF6FF;
+            color: var(--primary-blue);
+        }
+
+        .dropdown-item.active {
+            background: #EFF6FF;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .dropdown-item i {
+            width: 16px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .doctor-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .review-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .sort-dropdown {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="{% url 'index' %}" class="logo">
+                <i class="fas fa-stethoscope"></i>
+                <span>MediBook</span>
+            </a>
+            
+            <!-- Navigation -->
+            {% include 'components/navigation.html' %}
+            
+            <div class="user-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'patient_dashboard' %}" class="btn btn-outline">
+                        <i class="fas fa-user"></i>My Profile
+                    </a>
+                    <a href="{% url 'logout' %}" class="btn btn-primary">
+                        <i class="fas fa-sign-out-alt"></i>Logout
+                    </a>
+                {% else %}
+                    <a href="{% url 'login_selection' %}" class="btn btn-outline">
+                        <i class="fas fa-sign-in-alt"></i>Login
+                    </a>
+                    <a href="{% url 'signup_selection' %}" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i>Sign Up
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Back Button -->
+        <div class="back-button">
+            <a href="{{ back_url }}" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i> 
+                {% if 'feedback' in back_url %}
+                    Back to Feedback
+                {% else %}
+                    Back to Doctor Profile
+                {% endif %}
+            </a>
+        </div>
+
+        <!-- Doctor Header -->
+        <section class="doctor-header">
+            <div class="doctor-info">
+                <h1>All Reviews for Dr. {{ doctor.username }}</h1>
+                <p>{{ doctor.specialization.name }} • {{ doctor.department.name }}</p>
+                <p>Overall Rating: {{ avg_overall|floatformat:1 }}/5 ({{ review_count }} reviews)</p>
+            </div>
+        </section>
+
+        <!-- All Reviews Section -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-star"></i> All Patient Reviews ({{ review_count }})</h2>
+                
+                <!-- Sorting Dropdown -->
+                <div class="sort-dropdown">
+                    <button class="sort-btn" id="sortButton">
+                        <i class="fas fa-sort"></i> Sort by 
+                        <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+                    </button>
+                    <div class="dropdown-content" id="dropdownContent">
+                        <button class="dropdown-item {% if request.GET.sort == 'best' or not request.GET.sort %}active{% endif %}" 
+                                onclick="sortReviews('best')">
+                            <i class="fas fa-arrow-up"></i> Sort by Best
+                        </button>
+                        <button class="dropdown-item {% if request.GET.sort == 'worst' %}active{% endif %}" 
+                                onclick="sortReviews('worst')">
+                            <i class="fas fa-arrow-down"></i> Sort by Worst
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            {% if reviews %}
+                <div class="reviews-list" id="reviewsList">
+                    {% for review in reviews %}
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">
+                                        {% if review.is_anonymous %}
+                                            A
+                                        {% else %}
+                                            {{ review.patient.username|first|upper }}
+                                        {% endif %}
+                                    </div>
+                                    <div class="reviewer-details">
+                                        <div class="reviewer-name">
+                                            {% if review.is_anonymous %}
+                                                Anonymous Patient
+                                            {% else %}
+                                                {{ review.patient.username }}
+                                            {% endif %}
+                                        </div>
+                                        <div class="review-date">{{ review.created_at|date:"F j, Y" }}</div>
+                                    </div>
+                                </div>
+                                <div class="review-rating">
+                                    <span class="review-score">{{ review.overall }}.0</span>
+                                    <div class="review-stars">
+                                        <!-- Fixed star rating display -->
+                                        {% for i in "12345" %}
+                                            {% if forloop.counter <= review.overall %}
+                                                <i class="fas fa-star review-star filled"></i>
+                                            {% else %}
+                                                <i class="fas fa-star review-star"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="review-categories">
+                                <div class="review-category">
+                                    <span class="review-category-name">Bedside Manner:</span>
+                                    <span class="review-category-rating">{{ review.bedside_manner }}/5</span>
+                                </div>
+                                <div class="review-category">
+                                    <span class="review-category-name">Wait Time:</span>
+                                    <span class="review-category-rating">{{ review.wait_time }}/5</span>
+                                </div>
+                            </div>
+                            
+                            <p class="review-text">{{ review.experience_text }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-reviews">
+                    <i class="far fa-comment-dots"></i>
+                    <p>No reviews yet. Be the first to share your experience.</p>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <script>
+        // Toggle dropdown
+        document.getElementById('sortButton').addEventListener('click', function() {
+            const dropdown = document.getElementById('dropdownContent');
+            dropdown.classList.toggle('show');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('dropdownContent');
+            const sortButton = document.getElementById('sortButton');
+            
+            if (!sortButton.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Sort reviews function
+        function sortReviews(sortType) {
+            const currentUrl = new URL(window.location.href);
+            
+            if (sortType === 'best') {
+                currentUrl.searchParams.set('sort', 'best');
+            } else if (sortType === 'worst') {
+                currentUrl.searchParams.set('sort', 'worst');
+            }
+            
+            // Remove sort parameter if it's the default
+            if (sortType === 'best') {
+                currentUrl.searchParams.delete('sort');
+            }
+            
+            window.location.href = currentUrl.toString();
+        }
+
+        // Add hover effects to interactive elements
+        document.querySelectorAll('.review-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.1)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Update sort button text based on current selection
+        document.addEventListener('DOMContentLoaded', function() {
+            const sortButton = document.getElementById('sortButton');
+            const urlParams = new URLSearchParams(window.location.search);
+            const currentSort = urlParams.get('sort');
+            
+            if (currentSort === 'worst') {
+                sortButton.innerHTML = '<i class="fas fa-sort"></i> Sort by Worst <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>';
+            } else {
+                sortButton.innerHTML = '<i class="fas fa-sort"></i> Sort by Best <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>';
+            }
+        });
+    </script>
+</body>
+</html>

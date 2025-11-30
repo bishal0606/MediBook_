@@ -1,0 +1,370 @@
+<!-- Universal Loader Component -->
+<div class="universal-loader" id="universalLoader">
+    <div class="loader-content">
+        <div class="loader-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+        </div>
+        <div class="loader-text">
+            <h3 class="loader-title">Loading...</h3>
+            <p class="loader-message" id="loaderMessage">Please wait while we prepare your content</p>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Universal Loader Styles */
+.universal-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 0.3s ease;
+}
+
+.universal-loader.show {
+    display: flex;
+}
+
+.loader-content {
+    text-align: center;
+    max-width: 300px;
+    padding: 2rem;
+}
+
+.loader-spinner {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+}
+
+.spinner-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-top: 3px solid #2563EB;
+    border-radius: 50%;
+    animation: spin 1.2s linear infinite;
+}
+
+.spinner-ring:nth-child(2) {
+    width: 70px;
+    height: 70px;
+    top: 5px;
+    left: 5px;
+    border-top-color: #3B82F6;
+    animation-delay: -0.4s;
+}
+
+.spinner-ring:nth-child(3) {
+    width: 60px;
+    height: 60px;
+    top: 10px;
+    left: 10px;
+    border-top-color: #60A5FA;
+    animation-delay: -0.8s;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loader-text {
+    color: #1E293B;
+}
+
+.loader-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #1E293B;
+}
+
+.loader-message {
+    font-size: 0.9rem;
+    color: #64748B;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .universal-loader {
+        background: rgba(15, 23, 42, 0.95);
+    }
+    
+    .loader-text {
+        color: #F1F5F9;
+    }
+    
+    .loader-title {
+        color: #F1F5F9;
+    }
+    
+    .loader-message {
+        color: #94A3B8;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .loader-content {
+        padding: 1.5rem;
+        max-width: 250px;
+    }
+    
+    .loader-spinner {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .spinner-ring:nth-child(2) {
+        width: 50px;
+        height: 50px;
+        top: 5px;
+        left: 5px;
+    }
+    
+    .spinner-ring:nth-child(3) {
+        width: 40px;
+        height: 40px;
+        top: 10px;
+        left: 10px;
+    }
+    
+    .loader-title {
+        font-size: 1.1rem;
+    }
+    
+    .loader-message {
+        font-size: 0.85rem;
+    }
+}
+</style>
+
+<script>
+// Universal Loader JavaScript
+class UniversalLoader {
+    constructor() {
+        this.loader = document.getElementById('universalLoader');
+        this.messageElement = document.getElementById('loaderMessage');
+        this.isVisible = false;
+        this.timeoutId = null;
+    }
+
+    show(message = 'Please wait while we prepare your content', duration = null) {
+        if (this.loader) {
+            this.messageElement.textContent = message;
+            this.loader.classList.add('show');
+            this.isVisible = true;
+            
+            // Auto-hide after duration if specified
+            if (duration) {
+                this.timeoutId = setTimeout(() => {
+                    this.hide();
+                }, duration);
+            }
+        }
+    }
+
+    hide() {
+        if (this.loader) {
+            this.loader.classList.remove('show');
+            this.isVisible = false;
+            
+            // Clear any pending timeout
+            if (this.timeoutId) {
+                clearTimeout(this.timeoutId);
+                this.timeoutId = null;
+            }
+        }
+    }
+
+    updateMessage(message) {
+        if (this.messageElement) {
+            this.messageElement.textContent = message;
+        }
+    }
+
+    isShowing() {
+        return this.isVisible;
+    }
+
+    // Show loader for page transitions
+    showPageTransition(fromPage = '', toPage = '') {
+        const message = toPage ? `Loading ${toPage}...` : 'Loading page...';
+        this.show(message);
+    }
+
+    // Show loader for data loading
+    showDataLoading(dataType = 'data') {
+        this.show(`Loading ${dataType}...`);
+    }
+
+    // Show loader for search operations
+    showSearch(searchType = 'results') {
+        this.show(`Searching ${searchType}...`);
+    }
+
+    // Show loader for filtering
+    showFiltering(filterType = 'results') {
+        this.show(`Filtering ${filterType}...`);
+    }
+}
+
+// Create global loader instance
+window.universalLoader = new UniversalLoader();
+
+// Location service with loader
+window.locationService = {
+    async getCurrentLocation(options = {}) {
+        const defaultMessage = 'Getting your location...';
+        const message = options.message || defaultMessage;
+        
+        if (options.showLoader !== false) {
+            universalLoader.show(message);
+        }
+
+        return new Promise((resolve, reject) => {
+            if (!navigator.geolocation) {
+                if (options.showLoader !== false) {
+                    universalLoader.hide();
+                }
+                reject(new Error('Geolocation is not supported by this browser.'));
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const location = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude,
+                        accuracy: position.coords.accuracy
+                    };
+                    
+                    // Store location in localStorage
+                    localStorage.setItem('userLocation', JSON.stringify(location));
+                    localStorage.setItem('locationTimestamp', Date.now().toString());
+                    
+                    if (options.showLoader !== false) {
+                        universalLoader.hide();
+                    }
+                    resolve(location);
+                },
+                (error) => {
+                    if (options.showLoader !== false) {
+                        universalLoader.hide();
+                    }
+                    reject(error);
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 300000 // 5 minutes
+                }
+            );
+        });
+    },
+
+    getStoredLocation() {
+        try {
+            const stored = localStorage.getItem('userLocation');
+            const timestamp = localStorage.getItem('locationTimestamp');
+            
+            if (stored && timestamp) {
+                const age = Date.now() - parseInt(timestamp);
+                // Use stored location if it's less than 5 minutes old
+                if (age < 300000) {
+                    return JSON.parse(stored);
+                }
+            }
+        } catch (e) {
+            console.error('Error parsing stored location:', e);
+        }
+        return null;
+    },
+
+    async requestLocationWithFallback(options = {}) {
+        // First try to get stored location
+        const stored = this.getStoredLocation();
+        if (stored) {
+            return stored;
+        }
+
+        // If no stored location, request new one
+        try {
+            return await this.getCurrentLocation(options);
+        } catch (error) {
+            console.warn('Location request failed:', error);
+            throw error;
+        }
+    }
+};
+
+// Global page loading detection
+document.addEventListener('DOMContentLoaded', function() {
+    // Hide any existing loader on page load
+    universalLoader.hide();
+    
+    // Auto-hide loader after 10 seconds if it's stuck
+    setTimeout(() => {
+        if (universalLoader.isShowing()) {
+            console.warn('Loader was stuck, auto-hiding');
+            universalLoader.hide();
+        }
+    }, 10000);
+});
+
+// Show loader on page navigation
+window.addEventListener('beforeunload', function() {
+    universalLoader.showPageTransition('', 'new page');
+});
+
+// Show loader for form submissions
+document.addEventListener('submit', function(e) {
+    const form = e.target;
+    if (form.tagName === 'FORM' && !form.classList.contains('no-loader')) {
+        universalLoader.show('Processing your request...');
+    }
+});
+
+// Show loader for AJAX requests
+const originalFetch = window.fetch;
+window.fetch = function(...args) {
+    // Show loader for fetch requests (except for small requests)
+    if (args[0] && typeof args[0] === 'string' && !args[0].includes('small')) {
+        universalLoader.showDataLoading();
+    }
+    return originalFetch.apply(this, args).finally(() => {
+        universalLoader.hide();
+    });
+};
+
+// Show loader for search operations
+document.addEventListener('input', function(e) {
+    if (e.target.classList.contains('search-input') || e.target.classList.contains('search-field')) {
+        clearTimeout(window.searchTimeout);
+        window.searchTimeout = setTimeout(() => {
+            universalLoader.showSearch();
+        }, 500);
+    }
+});
+
+// Hide loader when search completes
+document.addEventListener('search', function() {
+    clearTimeout(window.searchTimeout);
+    universalLoader.hide();
+});
+</script>

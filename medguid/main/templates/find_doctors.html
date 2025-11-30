@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== CLEAN RESPONSIVE CSS STARTS HERE ========== */
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --primary-blue-lightest: #EFF6FF;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            background-color: var(--light-background);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 0;
+            margin: 0;
+        }
+
+        /* --- Search Section --- */
+        .search-section {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            padding: 2rem 0;
+            margin-top: 0;
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            font-size: 1rem;
+            color: var(--text-medium);
+            margin-bottom: 1.5rem;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .search-input-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--background);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+            margin-top: 4px;
+        }
+
+        .search-result-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-result-item:hover {
+            background: var(--light-background);
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-type {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .result-type.doctor {
+            background: var(--success-color);
+        }
+
+        .result-type.specialization {
+            background: #8B5CF6;
+        }
+
+        .result-type.department {
+            background: #F59E0B;
+        }
+
+        .result-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .result-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .result-specialty {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .search-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        /* Quick Filters */
+        .quick-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            background: var(--light-background);
+            color: var(--text-medium);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-pill:hover, .filter-pill.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        /* --- Grid & Sidebar --- */
+        .container {
+            display: block;
+            width: 100%;
+            margin: 1rem auto;
+            padding: 0 1rem;
+        }
+
+        .sidebar {
+            display: none;
+            background: var(--background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .doctor-card {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+            height: 100%;
+            min-height: 420px;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* --- Breakpoints --- */
+        @media (min-width: 768px) {
+            .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                display: block;
+                max-width: 1400px;
+            }
+            .sidebar { 
+                display: none; 
+                position: fixed;
+                top: 70px;
+                right: -400px;
+                width: 350px;
+                height: calc(100vh - 70px);
+                z-index: 1000;
+                transition: right 0.3s ease;
+                overflow-y: auto;
+                box-shadow: var(--shadow-xl);
+            }
+            .sidebar.active {
+                right: 0;
+            }
+            .doctors-grid { 
+                grid-template-columns: repeat(3, 1fr); 
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .doctors-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        /* Sidebar Filters */
+        .filter-section {
+            margin-bottom: 2rem;
+        }
+
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .filter-title i {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+        }
+
+        .filter-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--background);
+            font-size: 1rem;
+            transition: var(--transition);
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .clear-filters {
+            background: transparent;
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .clear-filters:hover {
+            background: var(--error-color);
+            color: white;
+        }
+
+        .location-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .location-btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+
+        .location-btn:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Results Header */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0 1rem 0;
+            margin-top: 1rem;
+        }
+
+        .results-count {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        .location-indicator {
+            display: flex;
+            align-items: center;
+            margin: 0 1rem;
+        }
+
+        .location-btn {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            color: #6c757d;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .location-btn:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+
+        .location-btn.active {
+            background: #d4edda;
+            border-color: #10B981;
+            color: #10B981;
+        }
+
+        .location-btn.active i {
+            color: #10B981;
+        }
+
+        /* Distance display styles */
+        .distance-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .distance-item i {
+            font-size: 0.9rem;
+        }
+
+        .distance-item .fa-times-circle {
+            color: #EF4444;
+        }
+
+        .distance-item .fa-route {
+            color: #10B981;
+        }
+
+        .sort-options {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .sort-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .sort-select {
+            padding: 8px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--background);
+            font-size: 0.9rem;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+
+        .doctor-card:hover .doctor-name {
+            color: var(--primary-blue);
+        }
+
+        .doctor-card.selected {
+            border-color: var(--success-color);
+            background: linear-gradient(135deg, #F0FDF4, #FFFFFF);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        .doctor-header {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-top: 0.5rem;
+            padding-right: 0.5rem;
+        }
+
+        .doctor-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-blue);
+            flex-shrink: 0;
+        }
+
+        .doctor-photo-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), #60A5FA);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            border: 2px solid var(--primary-blue);
+            flex-shrink: 0;
+        }
+
+        .doctor-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .doctor-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .doctor-specialty {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .doctor-department {
+            color: var(--text-medium);
+            font-size: 0.8rem;
+            background: var(--light-background);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .doctor-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .rating-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 0.1rem;
+        }
+
+        .rating-star {
+            color: #E2E8F0;
+            font-size: 0.8rem;
+        }
+
+        .rating-star.filled {
+            color: #F59E0B;
+        }
+
+        .review-count {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .doctor-meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin: 0.25rem 0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-medium);
+        }
+
+        .meta-icon {
+            color: var(--primary-blue);
+            width: 14px;
+            font-size: 0.9rem;
+        }
+
+        .doctor-clinics {
+            margin-top: 0.25rem;
+        }
+
+        .clinics-title {
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+        }
+
+        .clinics-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .clinic-tag {
+            background: var(--primary-blue-lightest);
+            color: var(--primary-blue);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .doctor-actions {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: auto;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .btn-book {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-book:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-compare {
+            background: var(--primary-blue-lightest);
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+        }
+
+        .btn-compare:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Compare Section */
+        .compare-section {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1000;
+            min-width: 300px;
+        }
+
+        .compare-section.active {
+            display: flex;
+        }
+
+        .compare-count {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .compare-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .compare-btn:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-1px);
+        }
+
+        .compare-btn:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .clear-compare-btn {
+            background: var(--error-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 0.5rem 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+
+        .clear-compare-btn:hover {
+            background: #DC2626;
+        }
+
+        /* Selected doctor indicator */
+        .doctor-card.selected {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .doctor-card.selected .doctor-name {
+            color: var(--primary-blue);
+        }
+
+        .selected-indicator {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            grid-column: 1 / -1;
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: var(--border-color);
+            margin-bottom: 1rem;
+        }
+
+        .no-results h3 {
+            color: var(--text-medium);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .no-results p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Floating Filter Button - Always Visible */
+        .mobile-filter-toggle {
+            display: block;
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .filter-toggle-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 20px 8px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            box-shadow: var(--shadow-lg);
+            min-width: 50px;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .filter-toggle-btn:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .filter-toggle-btn:active {
+            transform: translateY(0);
+        }
+
+        .filter-count {
+            background: var(--error-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .filter-count:empty {
+            display: none;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-header h3 {
+            margin: 0;
+            color: var(--text-dark);
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .close-sidebar {
+            background: none;
+            border: none;
+            color: var(--text-medium);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-sidebar:hover {
+            background: var(--light-background);
+            color: var(--text-dark);
+        }
+
+        /* Sidebar Overlay for both desktop and mobile */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Mobile Responsive Design */
+        @media (max-width: 1024px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .search-container {
+                padding: 0 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--background);
+                z-index: 999;
+                transition: left 0.3s ease;
+                overflow-y: auto;
+                padding: 1.5rem;
+                box-shadow: var(--shadow-xl);
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .search-section {
+                padding: 1.5rem 0;
+            }
+            
+            .page-title {
+                font-size: 1.75rem;
+                text-align: center;
+            }
+            
+            .page-subtitle {
+                text-align: center;
+                font-size: 1rem;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-input {
+                padding: 1rem 16px;
+                font-size: 1rem;
+            }
+            
+            .search-btn {
+                padding: 1rem 24px;
+                font-size: 1rem;
+                justify-content: center;
+            }
+            
+            .quick-filters {
+                justify-content: center;
+                gap: 0.75rem;
+            }
+            
+            .filter-pill {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+            
+            .container {
+                padding: 1.5rem 1rem;
+                gap: 1.5rem;
+            }
+            
+            .doctors-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+            
+            .doctor-card {
+                padding: 1rem;
+                min-height: auto;
+                gap: 0.5rem;
+            }
+            
+            .doctor-header {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 0.75rem;
+                margin-top: 0.25rem;
+                padding-right: 0.25rem;
+            }
+            
+            .doctor-info {
+                text-align: left;
+                flex: 1;
+            }
+            
+            .btn-sm {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.75rem;
+            }
+            
+            .doctor-name {
+                font-size: 1.25rem;
+            }
+            
+            .doctor-specialty {
+                font-size: 1rem;
+            }
+            
+            .doctor-meta {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+            
+            .meta-item {
+                justify-content: flex-start;
+                font-size: 0.75rem;
+            }
+            
+            .doctor-actions {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .btn-sm {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .action-btn {
+                padding: 12px 20px;
+                font-size: 0.95rem;
+            }
+            
+            .results-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+                padding: 1rem 0;
+            }
+            
+            .results-count {
+                font-size: 1.1rem;
+                order: 1;
+            }
+            
+            .location-indicator {
+                order: 2;
+                margin: 0;
+            }
+            
+            .sort-options {
+                order: 3;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            
+            .compare-section {
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+                width: calc(100% - 2rem);
+                max-width: none;
+            }
+            
+            .compare-section {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mobile-filter-toggle {
+                right: 15px;
+            }
+            
+            .filter-toggle-btn {
+                padding: 16px 6px;
+                min-width: 45px;
+                font-size: 0.85rem;
+            }
+            
+            .search-container {
+                padding: 0 0.75rem;
+            }
+            
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .page-subtitle {
+                font-size: 0.95rem;
+            }
+            
+            .search-bar {
+                gap: 0.75rem;
+            }
+            
+            .search-input {
+                padding: 0.875rem 14px;
+                font-size: 0.95rem;
+            }
+            
+            .search-btn {
+                padding: 0.875rem 20px;
+                font-size: 0.95rem;
+            }
+            
+            .quick-filters {
+                gap: 0.5rem;
+            }
+            
+            .filter-pill {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+            
+            .container {
+                padding: 1rem 0.75rem;
+                gap: 1.25rem;
+            }
+            
+            .sidebar {
+                padding: 1rem;
+            }
+            
+            .filter-section {
+                margin-bottom: 1.25rem;
+            }
+            
+            .filter-title {
+                font-size: 0.95rem;
+            }
+            
+            .filter-select {
+                padding: 10px 12px;
+                font-size: 0.95rem;
+            }
+            
+            .location-btn {
+                padding: 10px 16px;
+                font-size: 0.95rem;
+            }
+            
+            .clear-filters {
+                padding: 8px 16px;
+                font-size: 0.95rem;
+            }
+            
+            .doctors-grid {
+                gap: 1rem;
+            }
+            
+            .doctor-card {
+                padding: 1.25rem;
+            }
+            
+            .doctor-photo, .doctor-photo-placeholder {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .doctor-name {
+                font-size: 1.1rem;
+            }
+            
+            .doctor-specialty {
+                font-size: 0.95rem;
+            }
+            
+            .doctor-meta {
+                gap: 0.5rem;
+            }
+            
+            .meta-item {
+                font-size: 0.85rem;
+            }
+            
+            .meta-item i {
+                font-size: 0.9rem;
+            }
+            
+            .doctor-actions {
+                gap: 0.5rem;
+            }
+            
+            .action-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .results-header {
+                gap: 0.75rem;
+            }
+            
+            .results-count {
+                font-size: 1rem;
+            }
+            
+            .compare-section {
+                bottom: 0.75rem;
+                right: 0.75rem;
+                left: 0.75rem;
+                width: calc(100% - 1.5rem);
+                padding: 0.875rem;
+            }
+            
+            .btn-sm {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .mobile-filter-toggle {
+                right: 10px;
+            }
+            
+            .filter-toggle-btn {
+                padding: 14px 5px;
+                min-width: 40px;
+                font-size: 0.8rem;
+            }
+            
+            .search-container {
+                padding: 0 0.5rem;
+            }
+            
+            .page-title {
+                font-size: 1.35rem;
+            }
+            
+            .page-subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .search-input {
+                padding: 0.75rem 12px;
+                font-size: 0.9rem;
+            }
+            
+            .search-btn {
+                padding: 0.75rem 18px;
+                font-size: 0.9rem;
+            }
+            
+            .filter-pill {
+                padding: 7px 14px;
+                font-size: 0.8rem;
+            }
+            
+            .container {
+                padding: 0.75rem 0.5rem;
+                gap: 1rem;
+            }
+            
+            .sidebar {
+                padding: 0.875rem;
+            }
+            
+            .filter-section {
+                margin-bottom: 1rem;
+            }
+            
+            .filter-title {
+                font-size: 0.9rem;
+            }
+            
+            .filter-select {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+            
+            .location-btn {
+                padding: 8px 14px;
+                font-size: 0.9rem;
+            }
+            
+            .clear-filters {
+                padding: 7px 14px;
+                font-size: 0.9rem;
+            }
+            
+            .doctor-card {
+                padding: 1rem;
+            }
+            
+            .doctor-photo, .doctor-photo-placeholder {
+                width: 65px;
+                height: 65px;
+            }
+            
+            .doctor-name {
+                font-size: 1rem;
+            }
+            
+            .doctor-specialty {
+                font-size: 0.9rem;
+            }
+            
+            .meta-item {
+                font-size: 0.8rem;
+            }
+            
+            .action-btn {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+            
+            .compare-section {
+                bottom: 0.5rem;
+                right: 0.5rem;
+                left: 0.5rem;
+                width: calc(100% - 1rem);
+                padding: 0.75rem;
+            }
+        }
+
+        /* Touch-friendly improvements */
+        @media (hover: none) and (pointer: coarse) {
+            .search-btn,
+            .action-btn,
+            .filter-pill,
+            .location-btn,
+            .clear-filters,
+            .comparison-btn {
+                min-height: 44px;
+                padding: 12px 20px;
+            }
+            
+            .search-input,
+            .filter-select {
+                min-height: 44px;
+                padding: 12px 16px;
+            }
+        }
+
+        /* High DPI display optimizations */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .doctor-photo,
+            .doctor-photo-placeholder {
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .search-section,
+            .sidebar,
+            .compare-section {
+                display: none !important;
+            }
+            
+            .container {
+                grid-template-columns: 1fr;
+                padding: 0;
+            }
+            
+            .doctor-card {
+                break-inside: avoid;
+                margin-bottom: 1rem;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    {% include 'components/navigation.html' %}
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-header">
+                <h1 class="page-title">Find Your Perfect Doctor</h1>
+                <p class="page-subtitle">Discover and compare healthcare professionals to make the best choice for your health needs</p>
+            </div>
+            
+            <div class="search-bar">
+                <div class="search-input-container">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search doctors by name, specialty, or condition..." value="{{ request.GET.query }}">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+                <button type="button" id="searchBtn" class="search-btn">
+                    <i class="fas fa-search"></i> Search Doctors
+                </button>
+            </div>
+            
+            <div class="quick-filters">
+                <div class="filter-pill" data-filter="rating">Top Rated</div>
+                <div class="filter-pill" data-filter="experience">Most Experienced</div>
+                <div class="filter-pill" data-filter="fees">Lowest Fees</div>
+                <!-- <div class="filter-pill" data-filter="availability">Available Today</div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Compare Section -->
+        <div class="compare-section" id="compare-section">
+            <div class="compare-count">
+                <span id="selected-count">0</span> of 4 doctors selected
+            </div>
+            <button class="compare-btn" id="compare-btn" onclick="compareDoctors()" disabled>
+                <i class="fas fa-balance-scale"></i> Compare
+            </button>
+            <button class="clear-compare-btn" onclick="clearComparison()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Filter Button -->
+        <div class="mobile-filter-toggle" id="mobileFilterToggle">
+            <button class="filter-toggle-btn">
+                <i class="fas fa-filter"></i>
+                <span>Filters</span>
+                <span class="filter-count" id="filterCount">0</span>
+            </button>
+        </div>
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar Filters -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Filters</h3>
+                <button class="close-sidebar" id="closeSidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="filter-section">
+                <h3 class="filter-title">
+                    <i class="fas fa-building"></i> Department
+                </h3>
+                <select id="departmentFilter" class="filter-select">
+                    <option value="">All Departments</option>
+                    {% for dept in departments %}
+                        <option value="{{ dept.id }}">{{ dept.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">
+                    <i class="fas fa-stethoscope"></i> Specialization
+                </h3>
+                <select id="specializationFilter" class="filter-select">
+                    <option value="">All Specializations</option>
+                    {% for spec in specializations %}
+                        <option value="{{ spec.id }}">{{ spec.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="filter-section">
+                <h3 class="filter-title">
+                    <i class="fas fa-hospital"></i> Clinic
+                </h3>
+                <select id="clinicFilter" class="filter-select">
+                    <option value="">All Clinics</option>
+                    {% for clinic in clinics %}
+                        <option value="{{ clinic.id }}">{{ clinic.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <button class="clear-filters" id="clearFilters">
+                <i class="fas fa-times"></i> Clear All Filters
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Results Header -->
+            <div class="results-header">
+                <div class="results-count" id="resultsCount">
+                    {% if doctors %}
+                        <div class="count-info">
+                            <span class="total-count">Found {{ doctors|length }} doctor{{ doctors|length|pluralize }}</span>
+                            {% if user_lat and user_lng %}
+                                <span class="location-based" style="color: #10B981; font-size: 0.9rem; margin-left: 10px;">
+                                    <i class="fas fa-map-marker-alt"></i> Sorted by nearest clinic location
+                                </span>
+                            {% else %}
+                                <span class="manual-sort" style="color: #6B7280; font-size: 0.9rem; margin-left: 10px;">
+                                    <i class="fas fa-sort"></i> Sorted by rating & experience
+                                </span>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        No doctors found
+                    {% endif %}
+                </div>
+                
+                <!-- Location Indicator Button -->
+                <div class="location-indicator" id="locationIndicator">
+                    {% if user_lat and user_lng %}
+                        <button class="location-btn active" id="locationStatusBtn">
+                            <i class="fas fa-map-marker-alt"></i> Using Your Location
+                        </button>
+                    {% else %}
+                        <button class="location-btn" id="locationStatusBtn" onclick="requestLocation()">
+                            <i class="fas fa-location-arrow"></i> Use My Location
+                        </button>
+                    {% endif %}
+                </div>
+                
+                <div class="sort-options">
+                    <span class="sort-label">Sort by:</span>
+                    <select class="sort-select" id="sortSelect">
+                        {% if user_lat and user_lng %}
+                            <option value="distance" selected>Nearest First</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="experience">Most Experienced</option>
+                        <option value="name">Name A-Z</option>
+                        <option value="fees">Lowest Fees</option>
+                        {% else %}
+                            <option value="rating" selected>Highest Rated</option>
+                            <option value="experience">Most Experienced</option>
+                            <option value="name">Name A-Z</option>
+                            <option value="fees">Lowest Fees</option>
+                        {% endif %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Doctors Grid -->
+            <div class="doctors-grid" id="doctorsGrid">
+                {% if doctors %}
+                    {% for doctor in doctors %}
+                        <div class="doctor-card" 
+                             data-id="{{ doctor.id }}"
+                             data-name="{{ doctor.username|lower }}"
+                             data-department="{{ doctor.department.id }}"
+                             data-specialization="{{ doctor.specialization.id }}"
+                             data-clinic-ids="{% for clinic in doctor.clinics.all %}{{ clinic.id }}{% if not forloop.last %},{% endif %}{% endfor %}"
+                             data-lat="{{ doctor.latitude|default:'' }}"
+                             data-lng="{{ doctor.longitude|default:'' }}"
+                             data-distance="{{ doctor.distance|default:'999999' }}"
+                             data-rating="{{ doctor.average_rating }}" 
+                             data-experience="{{ doctor.experience }}"
+                             data-fees="{{ doctor.fees }}"
+                             data-href="{% url 'doctor_profile' doctor.id %}">
+                            
+                            <div class="doctor-header">
+                                {% if doctor.photo %}
+                                    <img src="{{ doctor.photo.url }}" alt="Dr. {{ doctor.username }}" class="doctor-photo">
+                                {% else %}
+                                    <div class="doctor-photo-placeholder">
+                                        <i class="fas fa-user-md"></i>
+                                    </div>
+                                {% endif %}
+                                
+                                <div class="doctor-info">
+                                    <h3 class="doctor-name">Dr. {{ doctor.username }}</h3>
+                                    <p class="doctor-specialty">{{ doctor.specialization.name }}</p>
+                                    <span class="doctor-department">{{ doctor.department.name }}</span>
+                                    
+                                    <div class="doctor-rating">
+                                        <div class="rating-value">{{ doctor.average_rating|floatformat:1 }}</div>
+                                        <div class="rating-stars">
+                                            {% for i in "12345"|make_list %}
+                                                <i class="fas fa-star rating-star {% if forloop.counter <= doctor.average_rating_int %}filled{% endif %}"></i>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="review-count">({{ doctor.review_count }})</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="doctor-meta">
+                                <div class="meta-item">
+                                    <i class="fas fa-briefcase meta-icon"></i>
+                                    <span>{{ doctor.experience }} years exp</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-graduation-cap meta-icon"></i>
+                                    <span>{{ doctor.qualification }}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-money-bill-wave meta-icon"></i>
+                                    <span>₹{{ doctor.fees }}</span>
+                                </div>
+                                {% if doctor.distance %}
+                                <div class="meta-item distance-item" style="color: #10B981; font-weight: 500;">
+                                    <i class="fas fa-route meta-icon"></i>
+                                    <span>{{ doctor.distance|floatformat:1 }} km away</span>
+                                </div>
+                                {% else %}
+                                <div class="meta-item distance-item" style="color: #EF4444; font-weight: 500;">
+                                    <i class="fas fa-times-circle meta-icon"></i>
+                                    <span>No distance data</span>
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="doctor-clinics">
+                                <div class="clinics-title">Available at:</div>
+                                <div class="clinics-list">
+                                    {% for clinic in doctor.clinics.all|slice:":3" %}
+                                        <span class="clinic-tag">{{ clinic.name }}</span>
+                                    {% endfor %}
+                                    {% if doctor.clinics.all|length > 3 %}
+                                        <span class="clinic-tag">+{{ doctor.clinics.all|length|add:"-3" }} more</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="doctor-actions">
+                                
+                                    <a href="{% url 'book_appointment' doctor.id %}" class="action-btn btn-book" onclick="event.stopPropagation()">
+                                        <i class="fas fa-calendar-check"></i> Book Now
+                                    </a>
+                                
+                                <button class="action-btn btn-compare compare-single" data-doctor-id="{{ doctor.id }}" onclick="event.stopPropagation()">
+                                    <i class="fas fa-balance-scale"></i> Quick Compare
+                                </button>
+                                <button class="btn btn-outline btn-sm" id="compare-btn-{{ doctor.id }}" onclick="event.stopPropagation(); toggleDoctorComparison('{{ doctor.id }}')">
+                                    <i class="fas fa-plus"></i> <span class="btn-text">Add to Compare</span>
+                                </button>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No doctors found</h3>
+                        <p>Try adjusting your search criteria or browse all doctors</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // ========== FLOATING FILTER BUTTON FUNCTIONALITY ==========
+        function manageLayout() {
+            const sidebar = document.querySelector('.sidebar');
+            const toggle = document.querySelector('.mobile-filter-toggle');
+
+            // Always show the floating button
+            if (toggle) toggle.style.display = 'block';
+            
+            // Always hide sidebar by default
+            if (sidebar) {
+                sidebar.style.display = 'none';
+                sidebar.classList.remove('active');
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            
+            if (sidebar && overlay) {
+                if (sidebar.classList.contains('active')) {
+                    // Close sidebar
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                } else {
+                    // Open sidebar
+                    sidebar.style.display = 'block';
+                    sidebar.classList.add('active');
+                    overlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+        }
+
+        function closeSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            
+            if (sidebar && overlay) {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            manageLayout();
+            window.addEventListener('resize', manageLayout);
+            
+            // Add event listeners for filter toggle
+            const filterToggle = document.querySelector('.mobile-filter-toggle');
+            const closeBtn = document.querySelector('.close-sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            
+            if (filterToggle) {
+                filterToggle.addEventListener('click', toggleSidebar);
+            }
+            
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeSidebar);
+            }
+            
+            if (overlay) {
+                overlay.addEventListener('click', closeSidebar);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const searchResults = document.getElementById('searchResults');
+            const departmentFilter = document.getElementById('departmentFilter');
+            const specializationFilter = document.getElementById('specializationFilter');
+            const clinicFilter = document.getElementById('clinicFilter');
+            const sortSelect = document.getElementById('sortSelect');
+            const clearFilters = document.getElementById('clearFilters');
+            const doctorsGrid = document.getElementById('doctorsGrid');
+            const resultsCount = document.getElementById('resultsCount');
+            // Compare section elements are handled by onclick attributes
+            const quickFilters = document.querySelectorAll('.filter-pill');
+            
+            const doctorCards = document.querySelectorAll('.doctor-card');
+            doctorCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const href = this.getAttribute('data-href');
+                    if (href) {
+                        window.location.href = href;
+                    }
+                });
+            });
+            const compareSingleBtns = document.querySelectorAll('.compare-single');
+            
+            // Location functionality - removed manual state/district filters
+            
+            let selectedDoctors = new Set();
+            let currentDepartment = null;
+            let originalDepartmentFilter = '';
+
+            // Set initial filter values from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('department')) {
+                departmentFilter.value = urlParams.get('department');
+            }
+            if (urlParams.get('specialization')) {
+                specializationFilter.value = urlParams.get('specialization');
+            }
+            if (urlParams.get('clinic')) {
+                clinicFilter.value = urlParams.get('clinic');
+            }
+            if (urlParams.get('query')) {
+                searchInput.value = urlParams.get('query');
+            }
+            
+            // Store original department filter
+            originalDepartmentFilter = departmentFilter.value;
+            
+            // Event listeners
+            searchInput.addEventListener('input', function() {
+                filterDoctors();
+                updateFilterCount();
+            });
+            searchBtn.addEventListener('click', filterDoctors);
+            departmentFilter.addEventListener('change', onDepartmentChange);
+            specializationFilter.addEventListener('change', function() {
+                filterDoctors();
+                updateFilterCount();
+            });
+            clinicFilter.addEventListener('change', function() {
+                filterDoctors();
+                updateFilterCount();
+            });
+            sortSelect.addEventListener('change', sortDoctors);
+            clearFilters.addEventListener('click', clearAllFilters);
+            // Event listeners are handled by onclick attributes in HTML
+            
+            // Quick filter event listeners
+            quickFilters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    // Remove active class from all filters
+                    quickFilters.forEach(f => f.classList.remove('active'));
+                    // Add active class to clicked filter
+                    this.classList.add('active');
+                    
+                    const filterType = this.dataset.filter;
+                    sortSelect.value = filterType;
+                    sortDoctors();
+                });
+            });
+
+            // Quick compare event listeners
+            compareSingleBtns.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const doctorId = this.getAttribute('data-doctor-id');
+                    addToComparison(doctorId);
+                });
+            });
+            
+            // Button event listeners are handled by onclick attributes
+            
+            // Single compare button event listeners
+            compareSingleBtns.forEach(btn => {
+                btn.addEventListener('click', onSingleCompare);
+            });
+            
+            // Live search functionality
+            let searchTimeout;
+            searchInput.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                const query = this.value.toLowerCase();
+                
+                if (query.length < 2) {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+                
+                searchTimeout = setTimeout(() => {
+                    performLiveSearch(query);
+                }, 300);
+            });
+            
+            // Hide search results when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+            
+            // Update filter count
+            function updateFilterCount() {
+                let count = 0;
+                if (departmentFilter.value) count++;
+                if (specializationFilter.value) count++;
+                if (clinicFilter.value) count++;
+                if (searchInput.value) count++;
+                
+                filterCount.textContent = count > 0 ? count : '';
+            }
+            
+            // Initial filter
+            filterDoctors();
+            updateFilterCount();
+            updateCompareSection();
+            
+            // Live search function
+            function performLiveSearch(query) {
+                const results = [];
+                
+                // Search doctors
+                doctorCards.forEach(card => {
+                    const doctorName = card.dataset.name;
+                    const specialty = card.querySelector('.doctor-specialty').textContent;
+                    
+                    if (doctorName.includes(query) || specialty.toLowerCase().includes(query)) {
+                        results.push({
+                            type: 'doctor',
+                            name: card.querySelector('.doctor-name').textContent,
+                            specialty: specialty,
+                            url: card.dataset.href
+                        });
+                    }
+                });
+                
+                // Search specializations
+                const specializationOptions = specializationFilter.querySelectorAll('option');
+                specializationOptions.forEach(option => {
+                    if (option.value && option.textContent.toLowerCase().includes(query)) {
+                        results.push({
+                            type: 'specialization',
+                            name: option.textContent,
+                            url: `?specialization=${option.value}`
+                        });
+                    }
+                });
+                
+                // Search departments
+                const departmentOptions = departmentFilter.querySelectorAll('option');
+                departmentOptions.forEach(option => {
+                    if (option.value && option.textContent.toLowerCase().includes(query)) {
+                        results.push({
+                            type: 'department',
+                            name: option.textContent,
+                            url: `?department=${option.value}`
+                        });
+                    }
+                });
+                
+                displaySearchResults(results.slice(0, 5)); // Limit to 5 results
+            }
+            
+            function displaySearchResults(results) {
+                if (results.length === 0) {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+                
+                searchResults.innerHTML = results.map(result => `
+                    <div class="search-result-item" onclick="selectSearchResult('${result.url}')">
+                        <span class="result-type ${result.type}">${result.type}</span>
+                        <div class="result-content">
+                            <div class="result-name">${result.name}</div>
+                            ${result.specialty ? `<div class="result-specialty">${result.specialty}</div>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+                
+                searchResults.style.display = 'block';
+            }
+            
+            // Global function for search result selection
+            window.selectSearchResult = function(url) {
+                if (url.startsWith('?')) {
+                    // Filter selection
+                    const params = new URLSearchParams(url);
+                    if (params.get('specialization')) {
+                        specializationFilter.value = params.get('specialization');
+                    }
+                    if (params.get('department')) {
+                        departmentFilter.value = params.get('department');
+                    }
+                    filterDoctors();
+                    updateFilterCount();
+                } else {
+                    // Doctor profile
+                    window.location.href = url;
+                }
+                searchResults.style.display = 'none';
+                searchInput.value = '';
+            };
+            
+            function onDepartmentChange() {
+                // If no doctors selected, update original filter
+                if (selectedDoctors.size === 0) {
+                    originalDepartmentFilter = departmentFilter.value;
+                }
+                filterDoctors();
+                updateFilterCount();
+            }
+            
+            // Make functions globally accessible
+            window.toggleDoctorComparison = function(doctorId) {
+                const doctorCard = document.querySelector(`.doctor-card[data-id="${doctorId}"]`);
+                const compareBtn = document.getElementById(`compare-btn-${doctorId}`);
+                const btnText = compareBtn.querySelector('.btn-text');
+                const departmentId = doctorCard.dataset.department;
+                
+                if (selectedDoctors.has(doctorId)) {
+                    // Remove from comparison
+                    selectedDoctors.delete(doctorId);
+                    doctorCard.classList.remove('selected');
+                    compareBtn.classList.remove('btn-primary');
+                    compareBtn.classList.add('btn-outline');
+                    compareBtn.innerHTML = '<i class="fas fa-plus"></i> <span class="btn-text">Add to Compare</span>';
+                } else {
+                    // Add to comparison
+                    if (selectedDoctors.size >= 4) {
+                        showNotification('You can compare maximum 4 doctors at a time.', 'warning');
+                        return;
+                    }
+                    
+                    // If this is the first selection, set the department filter and store original
+                    if (selectedDoctors.size === 0) {
+                        originalDepartmentFilter = departmentFilter.value;
+                        departmentFilter.value = departmentId;
+                        currentDepartment = departmentId;
+                        filterDoctors(); // Re-filter to show only same department doctors
+                    } else {
+                        // Check if doctor is from same department
+                        if (departmentId !== currentDepartment) {
+                            showNotification('You can only compare doctors from the same department. Please clear selection first.', 'error');
+                            return;
+                        }
+                    }
+                    
+                    selectedDoctors.add(doctorId);
+                    doctorCard.classList.add('selected');
+                    compareBtn.classList.remove('btn-outline');
+                    compareBtn.classList.add('btn-primary');
+                    compareBtn.innerHTML = '<i class="fas fa-check"></i> <span class="btn-text">Selected</span>';
+                }
+                
+                updateCompareSection();
+            };
+            
+            function onSingleCompare(event) {
+                const doctorId = event.target.dataset.doctorId;
+                const doctorCard = document.querySelector(`.doctor-card[data-id="${doctorId}"]`);
+                const departmentId = doctorCard.dataset.department;
+                
+                // Go to compare page with auto-selected doctors (1 doctor + 3 auto-selected = 4 total)
+                const url = `{% url 'compare_doctors' %}?doctors=${doctorId}&department_id=${departmentId}&auto_compare=1`;
+                window.location.href = url;
+            }
+            
+            // Show/hide compare section
+            function updateCompareSection() {
+                const compareSection = document.getElementById('compare-section');
+                const compareBtn = document.getElementById('compare-btn');
+                const selectedCount = document.getElementById('selected-count');
+                
+                if (selectedDoctors.size > 0) {
+                    compareSection.classList.add('active');
+                    selectedCount.textContent = selectedDoctors.size;
+                    compareBtn.disabled = selectedDoctors.size < 2;
+                    
+                    // Update button text
+                    if (selectedDoctors.size < 2) {
+                        compareBtn.innerHTML = '<i class="fas fa-balance-scale"></i> Select ' + (2 - selectedDoctors.size) + ' more';
+                    } else {
+                        compareBtn.innerHTML = '<i class="fas fa-balance-scale"></i> Compare ' + selectedDoctors.size + ' Doctors';
+                    }
+                } else {
+                    compareSection.classList.remove('active');
+                }
+            }
+            
+            function clearAllSelections() {
+                selectedDoctors.forEach(doctorId => {
+                    const doctorCard = document.querySelector(`.doctor-card[data-id="${doctorId}"]`);
+                    const compareBtn = document.getElementById(`compare-btn-${doctorId}`);
+                    
+                    doctorCard.classList.remove('selected');
+                    compareBtn.classList.remove('btn-primary');
+                    compareBtn.classList.add('btn-outline');
+                    compareBtn.innerHTML = '<i class="fas fa-plus"></i> <span class="btn-text">Add to Compare</span>';
+                });
+                
+                selectedDoctors.clear();
+                
+                // Restore original department filter
+                departmentFilter.value = originalDepartmentFilter;
+                currentDepartment = null;
+                filterDoctors();
+                
+                updateCompareSection();
+                showNotification('All selections cleared', 'success');
+            }
+            
+            function clearAllFilters() {
+                searchInput.value = '';
+                departmentFilter.value = '';
+                specializationFilter.value = '';
+                clinicFilter.value = '';
+                // Set default sort based on location availability
+                const urlParams = new URLSearchParams(window.location.search);
+                const hasLocation = urlParams.get('lat') && urlParams.get('lng');
+                sortSelect.value = hasLocation ? 'distance' : 'rating';
+                
+                // Clear quick filters
+                quickFilters.forEach(filter => {
+                    filter.classList.remove('active');
+                });
+                
+                filterDoctors();
+                updateFilterCount();
+                showNotification('All filters cleared', 'success');
+            }
+            
+            // Compare doctors
+            window.compareDoctors = function() {
+                if (selectedDoctors.size < 2) {
+                    showNotification('Select at least 2 doctors to compare.', 'warning');
+                    return;
+                }
+                
+                const doctorIds = Array.from(selectedDoctors).join(',');
+                window.location.href = `/compare-doctors/?doctors=${doctorIds}`;
+            };
+
+            // Clear comparison
+            window.clearComparison = function() {
+                selectedDoctors.forEach(doctorId => {
+                    const doctorCard = document.querySelector(`.doctor-card[data-id="${doctorId}"]`);
+                    const compareBtn = document.getElementById(`compare-btn-${doctorId}`);
+                    
+                    doctorCard.classList.remove('selected');
+                    compareBtn.classList.remove('btn-primary');
+                    compareBtn.classList.add('btn-outline');
+                    compareBtn.innerHTML = '<i class="fas fa-plus"></i> <span class="btn-text">Add to Compare</span>';
+                });
+                
+                selectedDoctors.clear();
+                updateCompareSection();
+            };
+
+            // Add to comparison function for single doctor
+            function addToComparison(doctorId) {
+                window.location.href = "{% url 'compare_doctors' %}?doctors=" + doctorId;
+            }
+            
+            function filterDoctors() {
+                // Show individual loading state for filtering
+                const doctorsGrid = document.getElementById('doctors-grid');
+                if (doctorsGrid && doctorsGrid.children.length > 0) {
+                    doctorsGrid.innerHTML = `
+                        <div class="loading-state" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                            <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #1976D2; margin-bottom: 1rem;"></i>
+                            <p>Filtering doctors...</p>
+                        </div>
+                    `;
+                }
+                
+                // Add a small delay to show the spinner
+                setTimeout(() => {
+                    const searchTerm = searchInput.value.toLowerCase();
+                    const departmentValue = departmentFilter.value;
+                    const specializationValue = specializationFilter.value;
+                    const clinicValue = clinicFilter.value;
+                    
+                    let visibleCount = 0;
+                
+                doctorCards.forEach(card => {
+                    const doctorName = card.dataset.name;
+                    const cardDepartment = card.dataset.department;
+                    const cardSpecialization = card.dataset.specialization;
+                    const cardClinics = card.dataset.clinicIds;
+                    
+                    const matchesSearch = doctorName.includes(searchTerm) || searchTerm === '';
+                    const matchesDepartment = !departmentValue || cardDepartment === departmentValue;
+                    const matchesSpecialization = !specializationValue || cardSpecialization === specializationValue;
+                    const matchesClinic = !clinicValue || (cardClinics && cardClinics.split(',').includes(clinicValue));
+                    
+                    if (matchesSearch && matchesDepartment && matchesSpecialization && matchesClinic) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                // Update results count
+                if (visibleCount === 0) {
+                    resultsCount.textContent = 'No doctors found';
+                    if (!document.querySelector('.no-results')) {
+                        doctorsGrid.innerHTML = `
+                            <div class="no-results">
+                                <i class="fas fa-search"></i>
+                                <h3>No doctors found</h3>
+                                <p>Try adjusting your search criteria or browse all doctors</p>
+                            </div>
+                        `;
+                    }
+                } else {
+                    resultsCount.textContent = `Found ${visibleCount} doctor${visibleCount !== 1 ? 's' : ''}`;
+                    const noResults = document.querySelector('.no-results');
+                    if (noResults) {
+                        noResults.remove();
+                    }
+                }
+                
+                    // Apply sorting after filtering
+                    sortDoctors();
+                }, 500); // Show spinner for at least 500ms
+            }
+            
+            function sortDoctors() {
+                const sortBy = sortSelect.value;
+                const visibleCards = Array.from(doctorCards).filter(card => card.style.display !== 'none');
+                
+                // Check if location-based sorting is active
+                const urlParams = new URLSearchParams(window.location.search);
+                const hasLocation = urlParams.get('lat') && urlParams.get('lng');
+                
+                visibleCards.sort((a, b) => {
+                    // If location is available, distance is the primary sort
+                    if (hasLocation) {
+                        const distanceA = parseFloat(a.dataset.distance || '999999');
+                        const distanceB = parseFloat(b.dataset.distance || '999999');
+                        
+                        // First sort by distance
+                        if (distanceA !== distanceB) {
+                            return distanceA - distanceB;
+                        }
+                        
+                        // If distances are equal, apply secondary sorting
+                        if (sortBy === 'distance') {
+                            // Already sorted by distance, no additional sorting needed
+                            return 0;
+                        } else if (sortBy === 'rating') {
+                            return parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
+                        } else if (sortBy === 'experience') {
+                            return parseInt(b.dataset.experience) - parseInt(a.dataset.experience);
+                        } else if (sortBy === 'name') {
+                            return a.dataset.name.localeCompare(b.dataset.name);
+                        } else if (sortBy === 'fees') {
+                            return parseFloat(a.dataset.fees) - parseFloat(b.dataset.fees);
+                        }
+                    } else {
+                        // No location, use normal sorting
+                    if (sortBy === 'rating') {
+                        return parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
+                    } else if (sortBy === 'experience') {
+                        return parseInt(b.dataset.experience) - parseInt(a.dataset.experience);
+                    } else if (sortBy === 'name') {
+                        return a.dataset.name.localeCompare(b.dataset.name);
+                    } else if (sortBy === 'fees') {
+                        return parseFloat(a.dataset.fees) - parseFloat(b.dataset.fees);
+                        }
+                    }
+                    return 0;
+                });
+                
+                // Re-append sorted cards
+                visibleCards.forEach(card => {
+                    doctorsGrid.appendChild(card);
+                });
+            }
+            
+            function showNotification(message, type) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 1rem 1.5rem;
+                    border-radius: 8px;
+                    color: white;
+                    font-weight: 600;
+                    z-index: 10000;
+                    animation: slideIn 0.3s ease;
+                    max-width: 300px;
+                `;
+                
+                if (type === 'success') {
+                    notification.style.background = 'var(--success-color)';
+                } else if (type === 'error') {
+                    notification.style.background = 'var(--error-color)';
+                } else {
+                    notification.style.background = 'var(--warning-color)';
+                }
+                
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+            
+            // Enter key search
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    filterDoctors();
+                }
+            });
+            
+            // Location functions - removed manual state/district filters
+            
+            // Check for location permission and get user location
+            function checkLocationPermission() {
+                if (!navigator.geolocation) {
+                    console.log('Geolocation not supported');
+                    return;
+                }
+
+                // Check if we already have location parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                const currentLat = urlParams.get('lat');
+                const currentLng = urlParams.get('lng');
+                
+                if (currentLat && currentLng) {
+                    // Update the button to show active state
+                    updateLocationButton(true);
+                    return;
+                }
+
+                // Update the button to show inactive state
+                updateLocationButton(false);
+
+                // Check permission status
+                if (navigator.permissions) {
+                    navigator.permissions.query({name: 'geolocation'}).then(function(result) {
+                        if (result.state === 'granted') {
+                            getCurrentLocation();
+                        } else if (result.state === 'prompt') {
+                            // Permission not yet requested, try to get location
+                            getCurrentLocation();
+                        }
+                    });
+                } else {
+                    // Fallback for browsers that don't support permissions API
+                    getCurrentLocation();
+                }
+            }
+
+            // Update location button state
+            function updateLocationButton(isActive) {
+                const locationBtn = document.getElementById('locationStatusBtn');
+                if (locationBtn) {
+                    if (isActive) {
+                        locationBtn.className = 'location-btn active';
+                        locationBtn.innerHTML = '<i class="fas fa-map-marker-alt"></i> Using Your Location';
+                        locationBtn.onclick = null;
+                    } else {
+                        locationBtn.className = 'location-btn';
+                        locationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Use My Location';
+                        locationBtn.onclick = requestLocation;
+                    }
+                }
+            }
+
+            function getCurrentLocation() {
+                if (!navigator.geolocation) {
+                    alert('Geolocation is not supported by this browser.');
+                    return;
+                }
+
+                // Show loading state in the grid while getting location
+                const doctorsGrid = document.getElementById('doctors-grid');
+                if (doctorsGrid) {
+                    doctorsGrid.innerHTML = `
+                        <div class="loading-state" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                            <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #1976D2; margin-bottom: 1rem;"></i>
+                            <p>Getting your location to find nearest doctors...</p>
+                        </div>
+                    `;
+                }
+
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const userLat = position.coords.latitude;
+                        const userLng = position.coords.longitude;
+                        
+                        // Add location parameters to current URL
+                        const urlParams = new URLSearchParams(window.location.search);
+                        urlParams.set('lat', userLat);
+                        urlParams.set('lng', userLng);
+                        
+                        // Redirect to the same page with location parameters
+                        const url = `${window.location.pathname}?${urlParams.toString()}`;
+                        window.location.href = url;
+                    },
+                    function(error) {
+                        console.log('Location access failed:', error.message);
+                        // Continue without location-based sorting
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 300000 // 5 minutes
+                    }
+                );
+            }
+
+            // Start location check
+            checkLocationPermission();
+        });
+
+        // Function to request location manually
+        function requestLocation() {
+            const locationBtn = document.getElementById('locationStatusBtn');
+            locationBtn.disabled = true;
+            locationBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Getting Location...';
+            
+            // Show loading state in the grid while getting location
+            const doctorsGrid = document.getElementById('doctors-grid');
+            if (doctorsGrid) {
+                doctorsGrid.innerHTML = `
+                    <div class="loading-state" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #1976D2; margin-bottom: 1rem;"></i>
+                        <p>Getting your location to find nearest doctors...</p>
+                    </div>
+                `;
+            }
+            
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const userLat = position.coords.latitude;
+                        const userLng = position.coords.longitude;
+                        
+                        // Add location parameters to current URL
+                        const urlParams = new URLSearchParams(window.location.search);
+                        urlParams.set('lat', userLat);
+                        urlParams.set('lng', userLng);
+                        
+                        // Redirect to the same page with location parameters
+                        const url = `${window.location.pathname}?${urlParams.toString()}`;
+                        window.location.href = url;
+                    },
+                    function(error) {
+                        console.log('Location access failed:', error.message);
+                        locationBtn.disabled = false;
+                        locationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Use My Location';
+                        locationBtn.onclick = requestLocation;
+                        alert('Unable to get your location. Please try again.');
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 0
+                    }
+                );
+            } else {
+                alert('Geolocation is not supported by this browser.');
+                locationBtn.disabled = false;
+                locationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Use My Location';
+                locationBtn.onclick = requestLocation;
+            }
+        }
+    </script>
+</body>
+</html>

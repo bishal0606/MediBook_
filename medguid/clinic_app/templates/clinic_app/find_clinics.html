@@ -1,0 +1,1564 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Clinics - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --primary-blue-lightest: #EFF6FF;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        /* Navigation */
+        .header {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary-blue);
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-blue);
+            background-color: #EFF6FF;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .search-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .search-subtitle {
+            color: var(--text-medium);
+            font-size: 1.1rem;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--background);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+            margin-top: 4px;
+        }
+
+        .search-result-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-result-item:hover {
+            background: var(--light-background);
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-type {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .result-type.clinic {
+            background: var(--success-color);
+        }
+
+        .result-type.department {
+            background: #8B5CF6;
+        }
+
+        .result-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .result-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .result-location {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .quick-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-pill {
+            background: var(--light-background);
+            color: var(--text-medium);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-pill:hover, .filter-pill.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .location-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .location-btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+
+        .location-btn:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .search-btn {
+            padding: 12px 20px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-1px);
+        }
+
+        /* Results Section */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .results-count {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .sort-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .sort-label {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .sort-select {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--background);
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        /* Clinics Grid */
+        .clinics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .clinic-card {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .clinic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-blue);
+        }
+
+        .clinic-card-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .clinic-photo-section {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .clinic-photo {
+            flex-shrink: 0;
+        }
+
+        .clinic-photo-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--background);
+            box-shadow: var(--shadow);
+        }
+
+        .clinic-photo-placeholder {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            border: 3px solid var(--background);
+            box-shadow: var(--shadow);
+        }
+
+        .clinic-info {
+            flex: 1;
+        }
+
+        .clinic-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .clinic-location {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .clinic-contact {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .clinic-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--light-background);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: var(--text-medium);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .clinic-actions {
+            padding: 1rem 1.5rem;
+            background: var(--background);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        /* Compare Section */
+        .compare-section {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1000;
+            min-width: 300px;
+        }
+
+        .compare-section.active {
+            display: flex;
+        }
+
+        .compare-count {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .compare-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .compare-btn:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-1px);
+        }
+
+        .compare-btn:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .clear-compare-btn {
+            background: var(--error-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 0.5rem 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+
+        .clear-compare-btn:hover {
+            background: #DC2626;
+        }
+
+        /* Selected clinic indicator */
+        .clinic-card.selected {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .clinic-card.selected .clinic-name {
+            color: var(--primary-blue);
+        }
+
+        .selected-indicator {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-medium);
+        }
+
+        /* Mobile Filter System */
+        .mobile-filter-toggle {
+            display: none;
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .filter-toggle-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 20px 8px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            box-shadow: var(--shadow-lg);
+            min-width: 50px;
+            font-size: 0.9rem;
+        }
+
+        .filter-toggle-btn:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-2px);
+        }
+
+        .filter-count {
+            background: var(--error-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .filter-count:empty {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            /* Fix mobile gaps */
+            html, body {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                overflow-x: hidden;
+            }
+            
+            body {
+                padding-top: 70px !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+            
+            /* Mobile Filter System */
+            .mobile-filter-toggle {
+                display: block;
+            }
+            
+            .container {
+                padding: 0 1rem;
+                width: 100%;
+                margin: 0;
+                max-width: none;
+            }
+
+            .page-title {
+                font-size: 2rem;
+                text-align: center;
+            }
+
+            .search-section {
+                padding: 1.5rem;
+                margin: 0 0 1.5rem 0;
+                width: 100%;
+            }
+
+            .search-header {
+                margin-bottom: 1.5rem;
+            }
+
+            .search-title {
+                font-size: 1.75rem;
+                text-align: center;
+            }
+
+            .search-subtitle {
+                text-align: center;
+                font-size: 1rem;
+            }
+
+            .search-form {
+                flex-direction: column;
+                gap: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .search-input {
+                padding: 1rem 16px;
+                font-size: 1rem;
+            }
+
+            .location-btn, .search-btn {
+                padding: 1rem 20px;
+                font-size: 1rem;
+                justify-content: center;
+            }
+
+            .quick-filters {
+                justify-content: center;
+                gap: 0.75rem;
+            }
+
+            .filter-pill {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+
+            .clinics-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+                width: 100%;
+                margin: 0;
+            }
+
+            .clinic-card {
+                width: 100%;
+                margin: 0;
+            }
+
+            .clinic-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            .compare-section {
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+                width: calc(100% - 2rem);
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 0.75rem;
+            }
+
+            .search-section {
+                padding: 1.25rem;
+            }
+
+            .search-title {
+                font-size: 1.5rem;
+            }
+
+            .search-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .search-input {
+                padding: 0.875rem 14px;
+                font-size: 0.95rem;
+            }
+
+            .location-btn, .search-btn {
+                padding: 0.875rem 18px;
+                font-size: 0.95rem;
+            }
+
+            .filter-pill {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+
+            .clinic-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+            }
+
+            .compare-section {
+                bottom: 0.75rem;
+                right: 0.75rem;
+                left: 0.75rem;
+                width: calc(100% - 1.5rem);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    {% include 'components/navigation.html' %}
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Find Clinics</h1>
+            <p class="page-subtitle">Discover healthcare clinics near you with comprehensive services and expert doctors</p>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-header">
+                <h2 class="search-title">Find Your Perfect Clinic</h2>
+                <p class="search-subtitle">Discover healthcare clinics with comprehensive services and expert doctors</p>
+            </div>
+            
+            <form method="GET" class="search-form">
+                <div class="search-input-container">
+                    <input type="text" id="search" name="q" class="search-input" 
+                           placeholder="Search clinics by name, location, or services..." 
+                           value="{{ search_query }}">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+                <button type="button" class="location-btn" id="useMyLocation">
+                    <i class="fas fa-location-arrow"></i> Use My Location
+                </button>
+                <button type="submit" class="search-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </form>
+            
+            <div class="quick-filters">
+                <div class="filter-pill" data-filter="doctors">Most Doctors</div>
+                <div class="filter-pill" data-filter="departments">Most Departments</div>
+                <div class="filter-pill" data-filter="surgeries">Most Surgeries</div>
+            </div>
+        </div>
+
+        <!-- Mobile Filter Button -->
+        <div class="mobile-filter-toggle" id="mobileFilterToggle">
+            <button class="filter-toggle-btn">
+                <i class="fas fa-filter"></i>
+                <span>Filters</span>
+                <span class="filter-count" id="filterCount">0</span>
+            </button>
+        </div>
+
+        <!-- Results Section -->
+        {% if clinics %}
+            <div class="results-header">
+                <div class="results-count">
+                    Found {{ clinics.count }} clinic{{ clinics.count|pluralize }}
+                </div>
+                <div class="sort-controls">
+                    <span class="sort-label">Sort by:</span>
+                    <select class="sort-select" onchange="sortClinics(this.value)">
+                        <option value="name">Name</option>
+                        <option value="doctors">Number of Doctors</option>
+                        <option value="departments">Number of Departments</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Clinics Grid -->
+            <div class="clinics-grid" id="clinics-grid">
+                {% for clinic in clinics %}
+                    <div class="clinic-card" id="clinic-{{ clinic.id }}" data-name="{{ clinic.name|lower }}" 
+                         data-doctors="{{ clinic.doctor_count }}" 
+                         data-departments="{{ clinic.department_count }}"
+                         data-clinic-id="{{ clinic.id }}"
+                         data-lat="{{ clinic.latitude|default:'' }}"
+                         data-lng="{{ clinic.longitude|default:'' }}"
+                         onclick="goToClinicProfile('{{ clinic.id }}')"
+                         style="cursor: pointer;">
+                        <div class="clinic-card-header">
+                            <div class="clinic-photo-section">
+                                <div class="clinic-photo">
+                                    {% if clinic.photo %}
+                                        <img src="{{ clinic.photo.url }}" alt="{{ clinic.name }}" class="clinic-photo-img">
+                                    {% else %}
+                                        <div class="clinic-photo-placeholder">
+                                            <i class="fas fa-hospital"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="clinic-info">
+                                    <h3 class="clinic-name">{{ clinic.name }}</h3>
+                                    <div class="clinic-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        {{ clinic.address }}
+                                        {% if clinic.distance %}
+                                        <span class="distance-info" style="color: #10B981; font-weight: 500; margin-left: 10px;">
+                                            <i class="fas fa-route"></i> {{ clinic.distance|floatformat:1 }} km away
+                                        </span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="clinic-contact">
+                                        <i class="fas fa-phone"></i> {{ clinic.contact_number }}
+                                        &nbsp;•&nbsp;
+                                        <i class="fas fa-envelope"></i> {{ clinic.email }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clinic-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">{{ clinic.doctor_count }}</div>
+                                <div class="stat-label">Doctors</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">{{ clinic.department_count }}</div>
+                                <div class="stat-label">Departments</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">{{ clinic.surgery_count }}</div>
+                                <div class="stat-label">Surgeries</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">{{ clinic.implant_count }}</div>
+                                <div class="stat-label">Implants</div>
+                            </div>
+                        </div>
+                        <div class="clinic-actions">
+                            <button class="btn btn-primary btn-sm" onclick="goToClinicProfile('{{ clinic.id }}')">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="compare-btn-{{ clinic.id }}" onclick="event.stopPropagation(); toggleComparison('{{ clinic.id }}')">
+                                <i class="fas fa-plus"></i> <span class="btn-text">Add to Compare</span>
+                            </button>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-hospital"></i>
+                <h3>No Clinics Found</h3>
+                <p>
+                    {% if search_query or selected_department %}
+                        No clinics match your search criteria. Try adjusting your filters.
+                    {% else %}
+                        There are no clinics registered yet.
+                    {% endif %}
+                </p>
+            </div>
+        {% endif %}
+    </main>
+
+    <!-- Compare Section -->
+    <div class="compare-section" id="compare-section">
+        <div class="compare-count">
+            <span id="selected-count">0</span> of 4 clinics selected
+        </div>
+        <button class="compare-btn" id="compare-btn" onclick="compareClinics()" disabled>
+            <i class="fas fa-balance-scale"></i> Compare
+        </button>
+        <button class="clear-compare-btn" onclick="clearComparison()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script>
+        let selectedClinics = new Set();
+        const maxSelection = 4;
+
+        // Show/hide compare section
+        function updateCompareSection() {
+            const compareSection = document.getElementById('compare-section');
+            const compareBtn = document.getElementById('compare-btn');
+            const selectedCount = document.getElementById('selected-count');
+            
+            if (selectedClinics.size > 0) {
+                compareSection.classList.add('active');
+                selectedCount.textContent = selectedClinics.size;
+                compareBtn.disabled = selectedClinics.size < 2;
+                
+                // Update button text
+                if (selectedClinics.size < 2) {
+                    compareBtn.innerHTML = '<i class="fas fa-balance-scale"></i> Select ' + (2 - selectedClinics.size) + ' more';
+                } else {
+                    compareBtn.innerHTML = '<i class="fas fa-balance-scale"></i> Compare ' + selectedClinics.size + ' Clinics';
+                }
+            } else {
+                compareSection.classList.remove('active');
+            }
+        }
+
+        // Toggle clinic comparison
+        function toggleComparison(clinicId) {
+            const clinicCard = document.getElementById(`clinic-${clinicId}`);
+            const compareBtn = document.getElementById(`compare-btn-${clinicId}`);
+            const btnText = compareBtn.querySelector('.btn-text');
+            
+            if (selectedClinics.has(clinicId)) {
+                // Remove from comparison
+                selectedClinics.delete(clinicId);
+                clinicCard.classList.remove('selected');
+                compareBtn.classList.remove('btn-primary');
+                compareBtn.classList.add('btn-outline');
+                compareBtn.innerHTML = '<i class="fas fa-plus"></i> <span class="btn-text">Add to Compare</span>';
+            } else {
+                // Add to comparison
+                if (selectedClinics.size >= maxSelection) {
+                    alert(`Not possible — you can compare up to ${maxSelection} clinics.`);
+                    return;
+                }
+                
+                selectedClinics.add(clinicId);
+                clinicCard.classList.add('selected');
+                compareBtn.classList.remove('btn-outline');
+                compareBtn.classList.add('btn-primary');
+                compareBtn.innerHTML = '<i class="fas fa-check"></i> <span class="btn-text">Selected</span>';
+            }
+            
+            updateCompareSection();
+        }
+
+        // Clear comparison
+        function clearComparison() {
+            selectedClinics.forEach(clinicId => {
+                const clinicCard = document.getElementById(`clinic-${clinicId}`);
+                const compareBtn = document.getElementById(`compare-btn-${clinicId}`);
+                
+                clinicCard.classList.remove('selected');
+                compareBtn.classList.remove('btn-primary');
+                compareBtn.classList.add('btn-outline');
+                compareBtn.innerHTML = '<i class="fas fa-plus"></i> <span class="btn-text">Add to Compare</span>';
+            });
+            
+            selectedClinics.clear();
+            updateCompareSection();
+        }
+
+        // Compare clinics
+        function compareClinics() {
+            if (selectedClinics.size < 2) {
+                alert('Select at least 2 clinics to compare.');
+                return;
+            }
+            
+            const clinicIds = Array.from(selectedClinics).join(',');
+            window.location.href = `/clinic/compare/?clinics=${clinicIds}`;
+        }
+
+        // Go to clinic profile
+        function goToClinicProfile(clinicId) {
+            window.location.href = `/clinic/profile/${clinicId}/`;
+        }
+
+        // Sort clinics
+        function sortClinics(sortBy) {
+            const grid = document.getElementById('clinics-grid');
+            const cards = Array.from(grid.children);
+            
+            cards.sort((a, b) => {
+                let aValue, bValue;
+                
+                switch(sortBy) {
+                    case 'name':
+                        aValue = a.dataset.name;
+                        bValue = b.dataset.name;
+                        return aValue.localeCompare(bValue);
+                    case 'doctors':
+                        aValue = parseInt(a.dataset.doctors);
+                        bValue = parseInt(b.dataset.doctors);
+                        return bValue - aValue;
+                    case 'departments':
+                        aValue = parseInt(a.dataset.departments);
+                        bValue = parseInt(b.dataset.departments);
+                        return bValue - aValue;
+                    case 'surgeries':
+                        aValue = parseInt(a.querySelector('.stat-item:nth-child(3) .stat-number')?.textContent || 0);
+                        bValue = parseInt(b.querySelector('.stat-item:nth-child(3) .stat-number')?.textContent || 0);
+                        return bValue - aValue;
+                    default:
+                        return 0;
+                }
+            });
+            
+            cards.forEach(card => grid.appendChild(card));
+        }
+
+        // Live search functionality
+        function setupSearch() {
+            const searchInput = document.getElementById('search');
+            const searchResults = document.getElementById('searchResults');
+            let searchTimeout;
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    clearTimeout(searchTimeout);
+                    const query = this.value.toLowerCase();
+                    
+                    if (query.length < 2) {
+                        searchResults.style.display = 'none';
+                        return;
+                    }
+                    
+                    searchTimeout = setTimeout(() => {
+                        performLiveSearch(query);
+                    }, 300);
+                });
+            }
+            
+            // Hide search results when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+        }
+
+        // Live search function
+        function performLiveSearch(query) {
+            const results = [];
+            
+            // Search clinics
+            const clinicCards = document.querySelectorAll('.clinic-card');
+            clinicCards.forEach(card => {
+                const clinicName = card.dataset.name;
+                const clinicLocation = card.querySelector('.clinic-location')?.textContent || '';
+                
+                if (clinicName.includes(query) || clinicLocation.toLowerCase().includes(query)) {
+                    results.push({
+                        type: 'clinic',
+                        name: card.querySelector('.clinic-name').textContent,
+                        location: clinicLocation,
+                        url: `#clinic-${card.dataset.clinicId}`
+                    });
+                }
+            });
+            
+            displaySearchResults(results.slice(0, 5)); // Limit to 5 results
+        }
+        
+        function displaySearchResults(results) {
+            const searchResults = document.getElementById('searchResults');
+            if (results.length === 0) {
+                searchResults.style.display = 'none';
+                return;
+            }
+            
+            searchResults.innerHTML = results.map(result => `
+                <div class="search-result-item" onclick="selectSearchResult('${result.url}')">
+                    <span class="result-type ${result.type}">${result.type}</span>
+                    <div class="result-content">
+                        <div class="result-name">${result.name}</div>
+                        <div class="result-location">${result.location}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            searchResults.style.display = 'block';
+        }
+        
+        // Global function for search result selection
+        window.selectSearchResult = function(url) {
+            if (url.startsWith('#')) {
+                // Scroll to clinic
+                const element = document.querySelector(url);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('search').value = '';
+        };
+
+        // Location functionality
+        let locationPermissionAsked = false;
+        let locationPermissionDenied = false;
+        let userLocation = null;
+
+        // Check if location already exists in localStorage
+        function checkExistingLocation() {
+            const storedLocation = localStorage.getItem('userLocation');
+            if (storedLocation) {
+                try {
+                    userLocation = JSON.parse(storedLocation);
+                    console.log('Found existing location:', userLocation);
+                    return true;
+                } catch (e) {
+                    console.error('Error parsing stored location:', e);
+                    localStorage.removeItem('userLocation');
+                }
+            }
+            return false;
+        }
+
+        // Mobile filter system
+        function setupMobileFilters() {
+            const mobileFilterToggle = document.getElementById('mobileFilterToggle');
+            const filterCount = document.getElementById('filterCount');
+            
+            if (mobileFilterToggle) {
+                mobileFilterToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    // For now, just show a message - can be expanded later
+                    alert('Filter functionality will be added in the next update');
+                });
+            }
+            
+            // Update filter count
+            function updateFilterCount() {
+                let count = 0;
+                const searchInput = document.getElementById('search');
+                if (searchInput && searchInput.value) count++;
+                
+                filterCount.textContent = count > 0 ? count : '';
+            }
+            
+            // Update count on search
+            const searchInput = document.getElementById('search');
+            if (searchInput) {
+                searchInput.addEventListener('input', updateFilterCount);
+            }
+        }
+
+        // Get user's current location
+        function getCurrentLocation() {
+            console.log('getCurrentLocation called');
+            
+            // First check if location already exists and page doesn't already have location params
+            if (checkExistingLocation() && !window.location.search.includes('lat=')) {
+                console.log('Location already exists, using stored location');
+                findNearestClinics(userLocation);
+                return;
+            }
+            
+            if (locationPermissionDenied) {
+                alert('Location access was denied. Please enable location permission in your browser settings to use this feature.');
+                return;
+            }
+
+            const useMyLocationBtn = document.getElementById('useMyLocation');
+            useMyLocationBtn.disabled = true;
+            useMyLocationBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Getting Location...';
+            
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    userLocation = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    };
+                    
+                    // Store location in localStorage for future use
+                    localStorage.setItem('userLocation', JSON.stringify(userLocation));
+                    
+                    // Get state and district from coordinates and auto-select them
+                    getClinicLocationDetails(userLocation.lat, userLocation.lng);
+                    
+                    // Find nearest clinics based on location
+                    findNearestClinics(userLocation);
+                    
+                    useMyLocationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Use My Location';
+                    useMyLocationBtn.disabled = false;
+                    
+                    // Show success message
+                    showNotification('Location found! Showing nearest clinics.', 'success');
+                },
+                function(error) {
+                    console.error('Error getting location:', error);
+                    
+                    let errorMessage = 'Unable to get your location. ';
+                    if (error.code === error.PERMISSION_DENIED) {
+                        errorMessage += 'Location access was denied.';
+                        locationPermissionDenied = true;
+                    } else if (error.code === error.POSITION_UNAVAILABLE) {
+                        errorMessage += 'Location information is unavailable.';
+                    } else if (error.code === error.TIMEOUT) {
+                        errorMessage += 'Location request timed out.';
+                    } else {
+                        errorMessage += 'Please try again.';
+                    }
+                    
+                    alert(errorMessage);
+                    useMyLocationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Use My Location';
+                    useMyLocationBtn.disabled = false;
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 300000 // 5 minutes
+                }
+            );
+        }
+
+        // Simplified location handling - no state/district selection
+        function getClinicLocationDetails(lat, lng) {
+            console.log('Location details:', { lat, lng });
+            // Location is already stored and will be used for distance calculation
+        }
+
+        // Update button state based on current location status
+        function updateLocationButtonState() {
+            const useMyLocationBtn = document.getElementById('useMyLocation');
+            if (!useMyLocationBtn) return;
+            
+            const hasLocationParams = window.location.search.includes('lat=');
+            const hasStoredLocation = localStorage.getItem('userLocation');
+            
+            if (hasLocationParams) {
+                // Page is already using location
+                useMyLocationBtn.innerHTML = '<i class="fas fa-check-circle"></i> Using Your Location';
+                useMyLocationBtn.disabled = false;
+                useMyLocationBtn.style.backgroundColor = '#10B981';
+                useMyLocationBtn.style.color = 'white';
+            } else if (hasStoredLocation) {
+                // Location is available but not being used
+                useMyLocationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Use My Location';
+                useMyLocationBtn.disabled = false;
+                useMyLocationBtn.style.backgroundColor = '';
+                useMyLocationBtn.style.color = '';
+            } else {
+                // No location available
+                useMyLocationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Use My Location';
+                useMyLocationBtn.disabled = false;
+                useMyLocationBtn.style.backgroundColor = '';
+                useMyLocationBtn.style.color = '';
+            }
+        }
+        
+        // Reset button state when manual filters are used
+        function resetLocationButtonState() {
+            const useMyLocationBtn = document.getElementById('useMyLocation');
+            if (!useMyLocationBtn) return;
+            
+            useMyLocationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Use My Location';
+            useMyLocationBtn.disabled = false;
+            useMyLocationBtn.style.backgroundColor = '';
+            useMyLocationBtn.style.color = '';
+        }
+        
+        // Find nearest clinics based on location
+        function findNearestClinics(location) {
+            console.log('Finding nearest clinics for location:', location);
+            
+            // Get current filter values
+            const search = document.getElementById('search')?.value || '';
+            const department = document.getElementById('department')?.value || '';
+            const state = document.getElementById('state')?.value || '';
+            const district = document.getElementById('district')?.value || '';
+            
+            // Build URL with current filters and location
+            const params = new URLSearchParams();
+            if (search) params.append('q', search);
+            if (department) params.append('department', department);
+            if (state) params.append('state', state);
+            if (district) params.append('district', district);
+            params.append('lat', location.lat);
+            params.append('lng', location.lng);
+            
+            // Make server request to get nearest clinics
+            const url = `${window.location.pathname}?${params.toString()}`;
+            
+            // Show loading state in the grid
+            const clinicsGrid = document.getElementById('clinics-grid');
+            if (clinicsGrid) {
+                clinicsGrid.innerHTML = `
+                    <div class="loading-state" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #1976D2; margin-bottom: 1rem;"></i>
+                        <p>Finding nearest clinics...</p>
+                    </div>
+                `;
+            }
+            
+            // Redirect to the same page with location parameters
+            window.location.href = url;
+        }
+        
+        // Calculate distance between two points using Haversine formula
+        function calculateDistance(lat1, lng1, lat2, lng2) {
+            const R = 6371; // Earth's radius in kilometers
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLng = (lng2 - lng1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                     Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                     Math.sin(dLng/2) * Math.sin(dLng/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notification => notification.remove());
+
+            // Create new notification
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 10001;
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+                max-width: 300px;
+                background: ${type === 'success' ? '#10B981' : type === 'error' ? '#EF4444' : '#1976D2'};
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            // Show notification
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCompareSection();
+            setupSearch();
+            setupMobileFilters();
+            
+            // Update button state on page load
+            updateLocationButtonState();
+            
+            // Automatically get user location for sorting
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const userLat = position.coords.latitude;
+                        const userLng = position.coords.longitude;
+                        
+                        // Get current URL parameters
+                        const urlParams = new URLSearchParams(window.location.search);
+                        const currentLat = urlParams.get('lat');
+                        const currentLng = urlParams.get('lng');
+                        
+                        // Only redirect if location parameters are not already present
+                        if (!currentLat || !currentLng) {
+                            // Add location parameters to current URL
+                            urlParams.set('lat', userLat);
+                            urlParams.set('lng', userLng);
+                            
+                            // Redirect to the same page with location parameters
+                            const url = `${window.location.pathname}?${urlParams.toString()}`;
+                            window.location.href = url;
+                        }
+                    },
+                    function(error) {
+                        console.log('Location access denied or failed:', error);
+                        // Continue without location-based sorting
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 5000,
+                        maximumAge: 300000 // 5 minutes
+                    }
+                );
+            }
+            
+            // Check if location already exists and page doesn't already have location params
+            if (checkExistingLocation() && !window.location.search.includes('lat=')) {
+                console.log('Location already exists, finding nearest clinics');
+                findNearestClinics(userLocation);
+            }
+            
+            // Quick filter handlers
+            const quickFilters = document.querySelectorAll('.filter-pill');
+            quickFilters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    // Remove active class from all filters
+                    quickFilters.forEach(f => f.classList.remove('active'));
+                    // Add active class to clicked filter
+                    this.classList.add('active');
+                    
+                    const filterType = this.dataset.filter;
+                    sortClinics(filterType);
+                });
+            });
+            
+            // Use my location button
+            const useMyLocationBtn = document.getElementById('useMyLocation');
+            if (useMyLocationBtn) {
+                useMyLocationBtn.addEventListener('click', getCurrentLocation);
+            }
+            
+            // Clear selections if user came back from compare page
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('from_compare') === 'true') {
+                sessionStorage.removeItem('selectedClinics');
+                // Reload the page to remove any selected states
+                window.location.href = window.location.pathname;
+            }
+        });
+    </script>
+    
+    <!-- Google Maps API for geocoding -->
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_MAPS_API_KEY }}&libraries=geometry" async defer></script>
+</body>
+</html>

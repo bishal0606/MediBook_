@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ clinic.name }} - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1976D2;
+            --primary-blue-light: #42A5F5;
+            --primary-blue-dark: #1565C0;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary-blue);
+        }
+
+        .logo i {
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-blue);
+            background-color: #EFF6FF;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Clinic Header */
+        .clinic-header {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .clinic-name {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .clinic-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .clinic-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .clinic-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .clinic-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            color: var(--text-medium);
+        }
+
+        .clinic-detail i {
+            color: var(--primary-blue);
+            width: 20px;
+            margin-top: 2px;
+        }
+
+        .departments {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .department-tag {
+            background: #EFF6FF;
+            color: var(--primary-blue);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--primary-blue-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .department-tag:hover {
+            background: var(--primary-blue-light);
+            color: white;
+        }
+
+        .clinic-map {
+            background: var(--light-background);
+            border-radius: var(--border-radius);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .action-card {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-blue-light);
+        }
+
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #EFF6FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+        }
+
+        .action-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .action-description {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            padding: 1.25rem;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--primary-blue);
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-medium);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .tab-button:hover {
+            color: var(--primary-blue);
+        }
+
+        .tab-button.active {
+            color: var(--primary-blue);
+            border-bottom: 2px solid var(--primary-blue);
+        }
+
+        /* Search and Filter */
+        .search-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            background: white;
+            min-width: 150px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .service-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .service-section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-section-title i {
+            color: var(--primary-blue);
+        }
+
+        .service-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .service-card {
+            background: var(--light-background);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .service-brand {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .service-price {
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+        }
+
+        .service-description {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .service-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Comparison Modal */
+        .comparison-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comparison-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: var(--light-background);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-medium);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .price-highlight {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--background);
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+            padding: 2rem 0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-link {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--primary-blue);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .container {
+                padding: 0 0.5rem;
+            }
+            
+            .clinic-header {
+                padding: 1rem;
+            }
+            
+            .content-section {
+                padding: 1rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            
+            .search-filter {
+                flex-direction: column;
+            }
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Accordion for mobile */
+        @media (max-width: 768px) {
+            .tab-navigation {
+                flex-direction: column;
+                border-bottom: none;
+            }
+            
+            .tab-button {
+                border-bottom: none;
+                border-left: 2px solid transparent;
+                text-align: left;
+            }
+            
+            .tab-button.active {
+                border-bottom: none;
+                border-left: 2px solid var(--primary-blue);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="{% url 'index' %}" class="logo">
+                <i class="fas fa-stethoscope"></i>
+                <span>MediBook</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="{% url 'index' %}" class="nav-link">Home</a>
+                <a href="{% url 'find_doctors' %}" class="nav-link">Doctors</a>
+                <a href="{% url 'find_clinics' %}" class="nav-link active">Clinics</a>
+                <a href="{% url 'surgeries' %}" class="nav-link">Surgeries</a>
+                <a href="{% url 'implants' %}" class="nav-link">Implants</a>
+                <a href="{% url 'bookings' %}" class="nav-link">Bookings</a>
+                <a href="{% url 'contact' %}" class="nav-link">Contact</a>
+            </nav>
+            
+            <div class="user-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'patient_dashboard' %}" class="btn btn-outline">
+                        <i class="fas fa-user"></i>My Profile
+                    </a>
+                    <a href="{% url 'logout' %}" class="btn btn-primary">
+                        <i class="fas fa-sign-out-alt"></i>Logout
+                    </a>
+                {% else %}
+                    <a href="{% url 'login_selection' %}" class="btn btn-outline">
+                        <i class="fas fa-sign-in-alt"></i>Login
+                    </a>
+                    <a href="{% url 'signup_selection' %}" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i>Sign Up
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Clinic Header -->
+        <section class="clinic-header">
+            <h1 class="clinic-name">{{ clinic.name }}</h1>
+            <div class="clinic-details">
+                <div class="clinic-info">
+                    <div class="clinic-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>{{ clinic.address }}</span>
+                    </div>
+                    <div class="clinic-detail">
+                        <i class="fas fa-phone"></i>
+                        <span>{{ clinic.phone }}</span>
+                    </div>
+                    <div class="clinic-detail">
+                        <i class="fas fa-envelope"></i>
+                        <span>{{ clinic.email }}</span>
+                    </div>
+                    <div class="clinic-detail">
+                        <i class="fas fa-clock"></i>
+                        <span>{{ clinic.working_hours }}</span>
+                    </div>
+                    <div class="clinic-detail">
+                        <i class="fas fa-stethoscope"></i>
+                        <div>
+                            <span>Departments:</span>
+                            <div class="departments">
+                                {% for department in clinic.departments.all %}
+                                    <span class="department-tag" onclick="showDepartment('{{ department.id }}')">{{ department.name }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="clinic-map">
+                    <i class="fas fa-map-marked-alt" style="font-size: 2rem; margin-right: 0.5rem;"></i>
+                    <span>View on Map</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <a href="{% url 'clinic_doctors' clinic.id %}" class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <h3 class="action-title">View Associated Doctors</h3>
+                <p class="action-description">Browse all doctors working at this clinic</p>
+            </a>
+            <a href="{% url 'compare_surgeries' %}" class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-procedures"></i>
+                </div>
+                <h3 class="action-title">Compare Surgeries</h3>
+                <p class="action-description">Compare surgery prices across clinics</p>
+            </a>
+            <a href="{% url 'compare_implants' %}" class="action-card">
+                <div class="action-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3 class="action-title">Compare Implants</h3>
+                <p class="action-description">Compare implant prices across clinics</p>
+            </a>
+        </div>
+
+        <!-- Services Section -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-procedures"></i> Services & Procedures</h2>
+                <div class="section-actions">
+                    <button class="btn btn-outline" onclick="printServices()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-button active" onclick="showDepartment('all')">All Departments</button>
+                {% for department in clinic.departments.all %}
+                <button class="tab-button" onclick="showDepartment('{{ department.id }}')">{{ department.name }}</button>
+                {% endfor %}
+            </div>
+            
+            <!-- Search and Filter -->
+            <div class="search-filter">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search surgeries and implants..." id="services-search">
+                </div>
+                <select class="filter-select" id="price-filter">
+                    <option value="">All Price Ranges</option>
+                    <option value="0-1000">Under $1,000</option>
+                    <option value="1000-5000">$1,000 - $5,000</option>
+                    <option value="5000-10000">$5,000 - $10,000</option>
+                    <option value="10000+">Over $10,000</option>
+                </select>
+                <select class="filter-select" id="category-filter">
+                    <option value="">All Categories</option>
+                    <option value="surgery">Surgeries Only</option>
+                    <option value="implant">Implants Only</option>
+                </select>
+            </div>
+            
+            <!-- Services Content -->
+            <div class="services-grid">
+                <!-- Surgeries Column -->
+                <div class="service-section">
+                    <h3 class="service-section-title"><i class="fas fa-procedures"></i> Surgeries</h3>
+                    <div class="service-list" id="surgeries-list">
+                        {% for surgery in surgeries %}
+                        <div class="service-card" data-department="{{ surgery.department.id }}" data-price="{{ surgery.cost }}" data-type="surgery">
+                            <div class="service-header">
+                                <div>
+                                    <div class="service-name">{{ surgery.name }}</div>
+                                    <div class="service-brand">{{ surgery.department.name }}</div>
+                                </div>
+                                <div class="service-price">${{ surgery.cost }}</div>
+                            </div>
+                            <p class="service-description">{{ surgery.description }}</p>
+                            <div class="service-actions">
+                                <button class="btn btn-primary btn-sm" onclick="compareService('surgery', {{ surgery.id }})">
+                                    <i class="fas fa-exchange-alt"></i> Compare Price
+                                </button>
+                                <button class="btn btn-outline btn-sm">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="service-card">
+                            <p style="text-align: center; color: var(--text-light);">No surgeries available for this department.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Implants Column -->
+                <div class="service-section">
+                    <h3 class="service-section-title"><i class="fas fa-cogs"></i> Implants</h3>
+                    <div class="service-list" id="implants-list">
+                        {% for implant in implants %}
+                        <div class="service-card" data-department="{{ implant.department.id }}" data-price="{{ implant.cost }}" data-type="implant">
+                            <div class="service-header">
+                                <div>
+                                    <div class="service-name">{{ implant.name }}</div>
+                                    <div class="service-brand">{{ implant.brand }}</div>
+                                </div>
+                                <div class="service-price">${{ implant.cost }}</div>
+                            </div>
+                            <p class="service-description">{{ implant.description }}</p>
+                            <div class="service-actions">
+                                <button class="btn btn-primary btn-sm" onclick="compareService('implant', {{ implant.id }})">
+                                    <i class="fas fa-exchange-alt"></i> Compare Price
+                                </button>
+                                <button class="btn btn-outline btn-sm">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="service-card">
+                            <p style="text-align: center; color: var(--text-light);">No implants available for this department.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Comparison Modal -->
+    <div class="comparison-modal" id="comparison-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="comparison-title">Price Comparison</h2>
+                <button class="modal-close" onclick="closeComparison()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table class="comparison-table" id="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Clinic</th>
+                            <th>Price</th>
+                            <th>Location</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparison-body">
+                        <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>MediBook</h3>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">About Us</a>
+                    <a href="#" class="footer-link">Careers</a>
+                    <a href="#" class="footer-link">Press</a>
+                    <a href="#" class="footer-link">Blog</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>For Patients</h3>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Search for Doctors</a>
+                    <a href="#" class="footer-link">Search for Clinics</a>
+                    <a href="#" class="footer-link">Book Appointment</a>
+                    <a href="#" class="footer-link">Patient Reviews</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>For Clinics</h3>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Add Your Clinic</a>
+                    <a href="#" class="footer-link">Clinic Dashboard</a>
+                    <a href="#" class="footer-link">Manage Listings</a>
+                    <a href="#" class="footer-link">Clinic Resources</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Policies</h3>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Cookie Policy</a>
+                    <a href="#" class="footer-link">Data Protection</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 MediBook. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Department filtering
+        function showDepartment(departmentId) {
+            // Update active tab
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filter services
+            const surgeryCards = document.querySelectorAll('#surgeries-list .service-card');
+            const implantCards = document.querySelectorAll('#implants-list .service-card');
+            
+            surgeryCards.forEach(card => {
+                if (departmentId === 'all' || card.getAttribute('data-department') === departmentId) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            implantCards.forEach(card => {
+                if (departmentId === 'all' || card.getAttribute('data-department') === departmentId) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Apply current search and filter
+            applyFilters();
+        }
+        
+        // Search and filter functionality
+        document.getElementById('services-search').addEventListener('input', applyFilters);
+        document.getElementById('price-filter').addEventListener('change', applyFilters);
+        document.getElementById('category-filter').addEventListener('change', applyFilters);
+        
+        function applyFilters() {
+            const searchTerm = document.getElementById('services-search').value.toLowerCase();
+            const priceFilter = document.getElementById('price-filter').value;
+            const categoryFilter = document.getElementById('category-filter').value;
+            
+            const allCards = document.querySelectorAll('.service-card');
+            
+            allCards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                const cardPrice = parseInt(card.getAttribute('data-price'));
+                const cardType = card.getAttribute('data-type');
+                
+                let matchesSearch = searchTerm === '' || cardText.includes(searchTerm);
+                let matchesPrice = true;
+                let matchesCategory = categoryFilter === '' || cardType === categoryFilter;
+                
+                if (priceFilter) {
+                    if (priceFilter === '0-1000') {
+                        matchesPrice = cardPrice < 1000;
+                    } else if (priceFilter === '1000-5000') {
+                        matchesPrice = cardPrice >= 1000 && cardPrice < 5000;
+                    } else if (priceFilter === '5000-10000') {
+                        matchesPrice = cardPrice >= 5000 && cardPrice < 10000;
+                    } else if (priceFilter === '10000+') {
+                        matchesPrice = cardPrice >= 10000;
+                    }
+                }
+                
+                if (matchesSearch && matchesPrice && matchesCategory && card.style.display !== 'none') {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Comparison functionality
+        function compareService(type, id) {
+            // In a real implementation, this would fetch data from the backend
+            // For now, we'll use mock data
+            
+            let serviceName = '';
+            let currentPrice = '';
+            
+            // Get service details
+            if (type === 'surgery') {
+                const surgeryCard = document.querySelector(`.service-card[data-type="surgery"][data-department="${id}"]`);
+                serviceName = surgeryCard.querySelector('.service-name').textContent;
+                currentPrice = surgeryCard.querySelector('.service-price').textContent;
+            } else {
+                const implantCard = document.querySelector(`.service-card[data-type="implant"][data-department="${id}"]`);
+                serviceName = implantCard.querySelector('.service-name').textContent;
+                currentPrice = implantCard.querySelector('.service-price').textContent;
+            }
+            
+            // Set modal title
+            document.getElementById('comparison-title').textContent = `Price Comparison: ${serviceName}`;
+            
+            // Mock comparison data
+            const comparisonData = [
+                { clinic: '{{ clinic.name }}', price: currentPrice, location: '{{ clinic.address|truncatewords:3 }}', rating: '4.8/5' },
+                { clinic: 'City Medical Center', price: '$5,200', location: 'Downtown', rating: '4.6/5' },
+                { clinic: 'General Hospital', price: '$4,800', location: 'North District', rating: '4.4/5' },
+                { clinic: 'Specialty Clinic', price: '$5,500', location: 'West Side', rating: '4.7/5' },
+                { clinic: 'Community Health', price: '$4,500', location: 'East End', rating: '4.2/5' }
+            ];
+            
+            // Populate comparison table
+            const comparisonBody = document.getElementById('comparison-body');
+            comparisonBody.innerHTML = '';
+            
+            comparisonData.forEach((item, index) => {
+                const row = document.createElement('tr');
+                if (index === 0) {
+                    row.innerHTML = `
+                        <td class="price-highlight">${item.clinic}</td>
+                        <td class="price-highlight">${item.price}</td>
+                        <td>${item.location}</td>
+                        <td>${item.rating}</td>
+                    `;
+                } else {
+                    row.innerHTML = `
+                        <td>${item.clinic}</td>
+                        <td>${item.price}</td>
+                        <td>${item.location}</td>
+                        <td>${item.rating}</td>
+                    `;
+                }
+                comparisonBody.appendChild(row);
+            });
+            
+            // Show modal
+            document.getElementById('comparison-modal').classList.add('active');
+        }
+        
+        function closeComparison() {
+            document.getElementById('comparison-modal').classList.remove('active');
+        }
+        
+        // Print functionality
+        function printServices() {
+            window.print();
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('comparison-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeComparison();
+            }
+        });
+        
+        // Auto-hide messages after 5 seconds
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.display = 'none';
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

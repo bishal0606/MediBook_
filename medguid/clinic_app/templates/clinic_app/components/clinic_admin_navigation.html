@@ -1,0 +1,322 @@
+{% load static %}
+<!-- Clinic Admin Navigation Component -->
+<header class="clinic-admin-header">
+    <div class="clinic-admin-header-container">
+        <a href="{% url 'index' %}" class="clinic-admin-logo">
+            <i class="fas fa-stethoscope"></i>
+            <span>MediBook</span>
+            <span class="admin-badge">Clinic Admin</span>
+        </a>
+        
+        <!-- Mobile Navigation Toggle -->
+        <button class="clinic-admin-mobile-nav-toggle" id="clinicAdminMobileNavToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <nav class="clinic-admin-nav-links">
+            <a href="{% url 'clinic_list' %}" class="clinic-admin-nav-link {% if request.resolver_match.url_name == 'clinic_list' %}active{% endif %}">
+                <i class="fas fa-list"></i> Dashboard
+            </a>
+            <a href="{% url 'add_clinic' %}" class="clinic-admin-nav-link {% if request.resolver_match.url_name == 'add_clinic' %}active{% endif %}">
+                <i class="fas fa-plus"></i> Add Clinic
+            </a>
+            <a href="{% url 'clinic_list' %}" class="clinic-admin-nav-link {% if request.resolver_match.url_name == 'clinic_list' and request.GET.q %}active{% endif %}">
+                <i class="fas fa-search"></i> Manage Clinics
+            </a>
+            {% if clinic_admin_username %}
+            <div class="clinic-admin-user-info">
+                <span class="clinic-admin-username">
+                    <i class="fas fa-user-shield"></i> {{ clinic_admin_username }}
+                </span>
+                <a href="{% url 'clinic_admin_logout' %}" class="clinic-admin-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<style>
+:root {
+    --primary-blue: #1976D2;
+    --primary-blue-light: #42A5F5;
+    --primary-blue-dark: #1565C0;
+    --background: #FFFFFF;
+    --light-background: #F8FAFC;
+    --border-color: #E2E8F0;
+    --text-dark: #1E293B;
+    --text-medium: #475569;
+    --text-light: #64748B;
+    --success-color: #10B981;
+    --warning-color: #F59E0B;
+    --error-color: #EF4444;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+    --transition: all 0.3s ease;
+}
+
+/* Clinic Admin Header Styles */
+.clinic-admin-header {
+    background: var(--background);
+    box-shadow: var(--shadow-lg);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.clinic-admin-header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.clinic-admin-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--primary-blue);
+}
+
+.clinic-admin-logo i {
+    font-size: 24px;
+}
+
+.admin-badge {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 8px;
+}
+
+/* Mobile Navigation Toggle */
+.clinic-admin-mobile-nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.clinic-admin-mobile-nav-toggle span {
+    width: 24px;
+    height: 3px;
+    background: var(--text-dark);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+.clinic-admin-mobile-nav-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.clinic-admin-mobile-nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.clinic-admin-mobile-nav-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Navigation Links */
+.clinic-admin-nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.clinic-admin-nav-link {
+    color: var(--text-medium);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.clinic-admin-nav-link:hover,
+.clinic-admin-nav-link.active {
+    color: var(--primary-blue);
+    background-color: #EFF6FF;
+}
+
+.clinic-admin-nav-link i {
+    font-size: 0.9rem;
+}
+
+/* User Info Section */
+.clinic-admin-user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: 1rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--border-color);
+}
+
+.clinic-admin-username {
+    color: var(--text-medium);
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.clinic-admin-username i {
+    color: var(--primary-blue);
+}
+
+.clinic-admin-logout-btn {
+    background: var(--error-color);
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.clinic-admin-logout-btn:hover {
+    background: #DC2626;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+    .clinic-admin-mobile-nav-toggle {
+        display: flex;
+    }
+    
+    .clinic-admin-nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--background);
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: var(--shadow-lg);
+        border-top: 1px solid var(--border-color);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        gap: 0.5rem;
+    }
+    
+    .clinic-admin-nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .clinic-admin-nav-link {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 0.75rem 1rem;
+        border-radius: var(--border-radius);
+    }
+    
+    .clinic-admin-user-info {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+        padding-top: 1rem;
+        margin-top: 0.5rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+    
+    .clinic-admin-username {
+        justify-content: center;
+        padding: 0.5rem;
+        background: var(--light-background);
+        border-radius: var(--border-radius);
+    }
+    
+    .clinic-admin-logout-btn {
+        justify-content: center;
+    }
+    
+    .admin-badge {
+        font-size: 10px;
+        padding: 1px 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .clinic-admin-header-container {
+        padding: 0.5rem;
+    }
+    
+    .clinic-admin-logo {
+        font-size: 18px;
+    }
+    
+    .clinic-admin-logo i {
+        font-size: 20px;
+    }
+    
+    .clinic-admin-nav-links {
+        padding: 0.75rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileToggle = document.getElementById('clinicAdminMobileNavToggle');
+    const navLinks = document.querySelector('.clinic-admin-nav-links');
+    
+    if (mobileToggle && navLinks) {
+        mobileToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.clinic-admin-header-container')) {
+                mobileToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+        
+        // Close mobile menu when clicking on a nav link
+        navLinks.addEventListener('click', function(event) {
+            if (event.target.closest('.clinic-admin-nav-link')) {
+                mobileToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+    }
+});
+</script>

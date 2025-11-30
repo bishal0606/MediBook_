@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Admin Panel - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1976D2;
+            --primary-blue-light: #42A5F5;
+            --primary-blue-dark: #1565C0;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary-blue);
+        }
+
+        .logo i {
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-blue);
+            background-color: #EFF6FF;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        .btn-danger {
+            background: var(--error-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #DC2626;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+
+        .breadcrumb a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb .separator {
+            color: var(--text-light);
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Content Section */
+        .content-section {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            padding: 1.25rem;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--primary-blue);
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Search and Filter */
+        .search-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            background: white;
+            min-width: 150px;
+        }
+
+        /* Clinic Cards Grid */
+        .clinics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .clinics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .clinic-card {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .clinic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .clinic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .clinic-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .clinic-location {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .clinic-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .clinic-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .clinic-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .clinic-detail i {
+            color: var(--primary-blue);
+            width: 16px;
+        }
+
+        .departments {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .department-tag {
+            background: #EFF6FF;
+            color: var(--primary-blue);
+            padding: 0.3rem 0.6rem;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--primary-blue-light);
+        }
+
+        /* Form Styles */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-section {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-section-title i {
+            color: var(--primary-blue);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        .form-text {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            background: white;
+            transition: var(--transition);
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Services Lists */
+        .services-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .services-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-item:hover {
+            background: var(--light-background);
+        }
+
+        .service-checkbox {
+            flex-shrink: 0;
+        }
+
+        .service-info {
+            flex: 1;
+        }
+
+        .service-name {
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .service-department {
+            color: var(--text-medium);
+            font-size: 0.85rem;
+        }
+
+        .service-price {
+            width: 120px;
+        }
+
+        .price-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+        }
+
+        /* Image Upload */
+        .image-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 2rem;
+            border: 2px dashed var(--border-color);
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .image-upload:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .image-upload i {
+            font-size: 2.5rem;
+            color: var(--text-light);
+        }
+
+        .image-upload-text {
+            color: var(--text-medium);
+        }
+
+        .image-upload-btn {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(25, 118, 210, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-blue);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-text {
+            color: var(--text-medium);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        /* Messages/Alerts */
+        .messages-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-success {
+            background-color: #F0FDF4;
+            color: var(--success-color);
+            border-left: 3px solid var(--success-color);
+        }
+
+        .alert-error {
+            background-color: #FEF2F2;
+            color: var(--error-color);
+            border-left: 3px solid var(--error-color);
+        }
+
+        .alert-warning {
+            background-color: #FFFBEB;
+            color: var(--warning-color);
+            border-left: 3px solid var(--warning-color);
+        }
+
+        .alert-info {
+            background-color: #EFF6FF;
+            color: var(--primary-blue);
+            border-left: 3px solid var(--primary-blue);
+        }
+
+        .alert i {
+            font-size: 1rem;
+        }
+
+        .alert-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .container {
+                padding: 0 0.5rem;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .content-section {
+                padding: 1rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            
+            .search-filter {
+                flex-direction: column;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="{% url 'admin_dashboard' %}" class="logo">
+                <i class="fas fa-stethoscope"></i>
+                <span>MediBook Admin</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="{% url 'admin_dashboard' %}" class="nav-link active">Dashboard</a>
+                <a href="{% url 'admin_doctors' %}" class="nav-link">Doctors</a>
+                <a href="{% url 'admin_clinics' %}" class="nav-link">Clinics</a>
+                <a href="{% url 'admin_bookings' %}" class="nav-link">Bookings</a>
+                <a href="{% url 'admin_reports' %}" class="nav-link">Reports</a>
+            </nav>
+            
+            <div class="user-actions">
+                <a href="#" class="btn btn-outline">
+                    <i class="fas fa-user"></i>Admin
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-primary">
+                    <i class="fas fa-sign-out-alt"></i>Logout
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Messages Display -->
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {% if message.tags == 'success' %}
+                        <i class="fas fa-check-circle"></i>
+                    {% elif message.tags == 'error' %}
+                        <i class="fas fa-exclamation-circle"></i>
+                    {% elif message.tags == 'warning' %}
+                        <i class="fas fa-exclamation-triangle"></i>
+                    {% else %}
+                        <i class="fas fa-info-circle"></i>
+                    {% endif %}
+                    <span>{{ message }}</span>
+                    <button class="alert-close" onclick="this.parentElement.style.display='none'">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page-content active">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+                <span class="separator">/</span>
+                <span>Clinics</span>
+            </div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Clinic Management</h1>
+                <a href="{% url 'add_clinic' %}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add New Clinic
+                </a>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-filter">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search clinics..." id="clinic-search">
+                </div>
+                <select class="filter-select" id="department-filter">
+                    <option value="">All Departments</option>
+                    {% for department in departments %}
+                    <option value="{{ department.id }}">{{ department.name }}</option>
+                    {% endfor %}
+                </select>
+                <select class="filter-select" id="sort-by">
+                    <option value="name">Sort by Name</option>
+                    <option value="location">Sort by Location</option>
+                    <option value="recent">Sort by Recent</option>
+                </select>
+            </div>
+
+            <!-- Clinics Grid -->
+            <div class="clinics-grid" id="clinics-container">
+                {% for clinic in clinics %}
+                <div class="clinic-card" data-departments="{% for dept in clinic.departments.all %}{{ dept.id }},{% endfor %}">
+                    <div class="clinic-header">
+                        <div>
+                            <h3 class="clinic-name">{{ clinic.name }}</h3>
+                            <div class="clinic-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                {{ clinic.location }}
+                            </div>
+                        </div>
+                        <div class="clinic-actions">
+                            <a href="{% url 'edit_clinic' clinic.id %}" class="btn btn-outline btn-sm">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <button class="btn btn-danger btn-sm" onclick="showDeleteModal({{ clinic.id }}, '{{ clinic.name }}')">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                    <div class="clinic-details">
+                        <div class="clinic-detail">
+                            <i class="fas fa-phone"></i>
+                            <span>{{ clinic.phone }}</span>
+                        </div>
+                        <div class="clinic-detail">
+                            <i class="fas fa-envelope"></i>
+                            <span>{{ clinic.email }}</span>
+                        </div>
+                    </div>
+                    <div class="departments">
+                        {% for department in clinic.departments.all %}
+                        <span class="department-tag">{{ department.name }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="empty-state">
+                    <i class="fas fa-hospital"></i>
+                    <h3>No Clinics Found</h3>
+                    <p>Get started by adding your first clinic.</p>
+                    <a href="{% url 'add_clinic' %}" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add New Clinic
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Add Clinic Page -->
+        <div id="add-clinic-page" class="page-content" style="display: none;">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+                <span class="separator">/</span>
+                <a href="#" onclick="showPage('dashboard-page')">Clinics</a>
+                <span class="separator">/</span>
+                <span>Add Clinic</span>
+            </div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Add New Clinic</h1>
+            </div>
+
+            <!-- Form Container -->
+            <div class="form-container">
+                <form id="add-clinic-form" method="POST" action="{% url 'add_clinic' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <!-- Basic Information Section -->
+                    <div class="form-section">
+                        <h2 class="form-section-title"><i class="fas fa-info-circle"></i> Basic Information</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="clinic-name">Clinic Name *</label>
+                                <input type="text" class="form-control" id="clinic-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="clinic-location">Location *</label>
+                                <input type="text" class="form-control" id="clinic-location" name="location" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="clinic-email">Email Address *</label>
+                                <input type="email" class="form-control" id="clinic-email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="clinic-phone">Phone Number *</label>
+                                <input type="tel" class="form-control" id="clinic-phone" name="phone" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clinic Image Section -->
+                    <div class="form-section">
+                        <h2 class="form-section-title"><i class="fas fa-image"></i> Clinic Image</h2>
+                        <div class="image-upload" id="image-upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p class="image-upload-text">Click to upload clinic image or drag and drop</p>
+                            <div class="image-upload-btn">Choose File</div>
+                            <input type="file" id="clinic-image" name="image" accept="image/*" style="display: none;">
+                        </div>
+                        <div class="image-preview" id="image-preview" style="display: none;"></div>
+                    </div>
+
+                    <!-- Departments Section -->
+                    <div class="form-section">
+                        <h2 class="form-section-title"><i class="fas fa-stethoscope"></i> Departments</h2>
+                        <div class="form-group">
+                            <label class="form-label" for="clinic-departments">Select Departments *</label>
+                            <select class="form-select" id="clinic-departments" name="departments" multiple required>
+                                {% for department in departments %}
+                                <option value="{{ department.id }}">{{ department.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">Hold Ctrl/Cmd to select multiple departments</div>
+                        </div>
+                    </div>
+
+                    <!-- Services Section -->
+                    <div class="form-section">
+                        <h2 class="form-section-title"><i class="fas fa-procedures"></i> Services & Pricing</h2>
+                        <div class="form-text" style="margin-bottom: 1rem;">
+                            Select departments first to load available surgeries and implants
+                        </div>
+                        
+                        <div id="services-loading" style="text-align: center; padding: 2rem; display: none;">
+                            <div class="loading-spinner"></div>
+                            <p style="margin-top: 1rem; color: var(--text-light);">Loading services...</p>
+                        </div>
+                        
+                        <div class="services-container" id="services-container" style="display: none;">
+                            <!-- Surgeries List -->
+                            <div class="service-section">
+                                <h3 class="service-section-title"><i class="fas fa-procedures"></i> Surgeries</h3>
+                                <div class="services-list" id="surgeries-list">
+                                    <!-- Dynamic content will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Implants List -->
+                            <div class="service-section">
+                                <h3 class="service-section-title"><i class="fas fa-cogs"></i> Implants</h3>
+                                <div class="services-list" id="implants-list">
+                                    <!-- Dynamic content will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" onclick="showPage('dashboard-page')">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Clinic
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Clinic Page -->
+        <div id="edit-clinic-page" class="page-content" style="display: none;">
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+                <span class="separator">/</span>
+                <a href="#" onclick="showPage('dashboard-page')">Clinics</a>
+                <span class="separator">/</span>
+                <span>Edit Clinic</span>
+            </div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Edit Clinic</h1>
+            </div>
+
+            <!-- Form Container -->
+            <div class="form-container">
+                <form id="edit-clinic-form" method="POST" action="{% url 'edit_clinic' clinic_id %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <!-- Basic Information Section -->
+                    <div class="form-section">
+                        <h2 class="form-section-title"><i class="fas fa-info-circle"></i> Basic Information</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="edit-clinic-name">Clinic Name *</label>
+                                <input type="text" class="form-control" id="edit-clinic-name" name="name" value="{{ clinic.name }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="edit-clinic-location">Location *</label>
+                                <input type="text" class="form-control" id="edit-clinic-location" name="location" value="{{ clinic.location }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="edit-clinic-email">Email Address *</label>
+                                <input type="email" class="form-control" id="edit-clinic-email" name="email" value="{{ clinic.email }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="edit-clinic-phone">Phone Number *</label>
+                                <input type="tel" class="form-control" id="edit-clinic-phone" name="phone" value="{{ clinic.phone }}" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clinic Image Section -->
+                    <div class="form-section">
+                        <h2 class="form-section-title"><i class="fas fa-image"></i> Clinic Image</h2>
+                        {% if clinic.image %}
+                        <div class="image-preview" id="edit-image-preview">
+                            <img src="{{ clinic.image.url }}" alt="{{ clinic.name }}">
+                        </div>
+                        {% endif %}
+                        <div class="image-upload" id="edit-image-upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p class="image-upload-text">Click to upload new clinic image or drag and drop</p>
+                            <div class="image-upload-btn">Choose File</div>
+                            <input type="file" id="edit-clinic-image" name="image" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+
+                    <!-- Departments Section -->
+                    <div class="form-section">
+                        <h2 class="form-section-title"><i class="fas fa-stethoscope"></i> Departments</h2>
+                        <div class="form-group">
+                            <label class="form-label" for="edit-clinic-departments">Select Departments *</label>
+                            <select class="form-select" id="edit-clinic-departments" name="departments" multiple required>
+                                {% for department in departments %}
+                                <option value="{{ department.id }}" {% if department in clinic.departments.all %}selected{% endif %}>
+                                    {{ department.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <div class="form-text">Hold Ctrl/Cmd to select multiple departments</div>
+                        </div>
+                    </div>
+
+                    <!-- Services Section -->
+                    <div class="form-section">
+                        <h2 class="form-section-title"><i class="fas fa-procedures"></i> Services & Pricing</h2>
+                        
+                        <div id="edit-services-loading" style="text-align: center; padding: 2rem; display: none;">
+                            <div class="loading-spinner"></div>
+                            <p style="margin-top: 1rem; color: var(--text-light);">Loading services...</p>
+                        </div>
+                        
+                        <div class="services-container" id="edit-services-container">
+                            <!-- Dynamic content will be loaded here based on selected departments -->
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-danger" onclick="showDeleteModal({{ clinic.id }}, '{{ clinic.name }}')">
+                            <i class="fas fa-trash"></i> Delete Clinic
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="showPage('dashboard-page')">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="delete-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Delete Clinic</h2>
+                <button class="modal-close" onclick="closeModal('delete-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-text" id="delete-modal-text">
+                    Are you sure you want to delete this clinic? This action cannot be undone.
+                </p>
+                <div class="modal-actions">
+                    <button class="btn btn-outline" onclick="closeModal('delete-modal')">
+                        Cancel
+                    </button>
+                    <button class="btn btn-danger" id="confirm-delete-btn">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.style.display = 'none';
+            });
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Reset to dashboard if needed
+            if (pageId === 'dashboard-page') {
+                window.history.pushState({}, '', '/admin/clinics/');
+            }
+        }
+
+        // Search and Filter Functionality
+        document.getElementById('clinic-search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const departmentFilter = document.getElementById('department-filter').value;
+            
+            const clinicCards = document.querySelectorAll('.clinic-card');
+            
+            clinicCards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                const cardDepartments = card.getAttribute('data-departments');
+                
+                let matchesSearch = searchTerm === '' || cardText.includes(searchTerm);
+                let matchesDepartment = departmentFilter === '' || cardDepartments.includes(departmentFilter);
+                
+                if (matchesSearch && matchesDepartment) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        document.getElementById('department-filter').addEventListener('change', function() {
+            document.getElementById('clinic-search').dispatchEvent(new Event('input'));
+        });
+
+        // Image Upload Functionality
+        document.getElementById('image-upload-area').addEventListener('click', function() {
+            document.getElementById('clinic-image').click();
+        });
+
+        document.getElementById('clinic-image').addEventListener('change', function(e) {
+            if (e.target.files && e.target.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('image-preview');
+                    preview.innerHTML = `<img src="${e.target.result}" alt="Clinic preview">`;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+
+        // Edit Image Upload Functionality
+        document.getElementById('edit-image-upload-area').addEventListener('click', function() {
+            document.getElementById('edit-clinic-image').click();
+        });
+
+        document.getElementById('edit-clinic-image').addEventListener('change', function(e) {
+            if (e.target.files && e.target.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('edit-image-preview');
+                    if (!preview) {
+                        const newPreview = document.createElement('div');
+                        newPreview.id = 'edit-image-preview';
+                        newPreview.className = 'image-preview';
+                        newPreview.innerHTML = `<img src="${e.target.result}" alt="Clinic preview">`;
+                        document.getElementById('edit-image-upload-area').parentNode.insertBefore(newPreview, document.getElementById('edit-image-upload-area'));
+                    } else {
+                        preview.innerHTML = `<img src="${e.target.result}" alt="Clinic preview">`;
+                    }
+                }
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+
+        // Department Selection - Load Services
+        document.getElementById('clinic-departments').addEventListener('change', function() {
+            const selectedDepartments = Array.from(this.selectedOptions).map(option => option.value);
+            loadServices(selectedDepartments, 'add');
+        });
+
+        document.getElementById('edit-clinic-departments').addEventListener('change', function() {
+            const selectedDepartments = Array.from(this.selectedOptions).map(option => option.value);
+            loadServices(selectedDepartments, 'edit');
+        });
+
+        // Load Services Function
+        function loadServices(departmentIds, formType) {
+            if (departmentIds.length === 0) {
+                document.getElementById(`${formType}-services-container`).style.display = 'none';
+                return;
+            }
+
+            const loadingElement = document.getElementById(`${formType}-services-loading`);
+            const containerElement = document.getElementById(`${formType}-services-container`);
+            
+            loadingElement.style.display = 'block';
+            containerElement.style.display = 'none';
+
+            // Simulate API call - in real implementation, this would fetch from backend
+            setTimeout(() => {
+                // Mock data - in real implementation, this would come from backend
+                const mockSurgeries = [
+                    { id: 1, name: 'Knee Replacement', department: 'Orthopedics' },
+                    { id: 2, name: 'Hip Replacement', department: 'Orthopedics' },
+                    { id: 3, name: 'Cataract Surgery', department: 'Ophthalmology' },
+                    { id: 4, name: 'LASIK Surgery', department: 'Ophthalmology' }
+                ];
+
+                const mockImplants = [
+                    { id: 1, name: 'Titanium Hip Implant', brand: 'MedTech', department: 'Orthopedics' },
+                    { id: 2, name: 'Knee Prosthesis', brand: 'JointCare', department: 'Orthopedics' },
+                    { id: 3, name: 'Intraocular Lens', brand: 'VisionPlus', department: 'Ophthalmology' },
+                    { id: 4, name: 'Corneal Implant', brand: 'SightCare', department: 'Ophthalmology' }
+                ];
+
+                // Filter services by selected departments
+                const filteredSurgeries = mockSurgeries.filter(surgery => 
+                    departmentIds.some(deptId => surgery.department.toLowerCase().includes(
+                        document.querySelector(`#${formType}-clinic-departments option[value="${deptId}"]`).text.toLowerCase()
+                    ))
+                );
+
+                const filteredImplants = mockImplants.filter(implant => 
+                    departmentIds.some(deptId => implant.department.toLowerCase().includes(
+                        document.querySelector(`#${formType}-clinic-departments option[value="${deptId}"]`).text.toLowerCase()
+                    ))
+                );
+
+                // Populate surgeries list
+                const surgeriesList = document.getElementById(`${formType === 'edit' ? 'edit-' : ''}surgeries-list`);
+                surgeriesList.innerHTML = '';
+
+                filteredSurgeries.forEach(surgery => {
+                    const surgeryItem = document.createElement('div');
+                    surgeryItem.className = 'service-item';
+                    surgeryItem.innerHTML = `
+                        <div class="service-checkbox">
+                            <input type="checkbox" id="surgery-${surgery.id}" name="surgeries" value="${surgery.id}">
+                        </div>
+                        <div class="service-info">
+                            <div class="service-name">${surgery.name}</div>
+                            <div class="service-department">${surgery.department}</div>
+                        </div>
+                        <div class="service-price">
+                            <input type="number" class="price-input" name="surgery-price-${surgery.id}" placeholder="Price" min="0" step="0.01">
+                        </div>
+                    `;
+                    surgeriesList.appendChild(surgeryItem);
+                });
+
+                // Populate implants list
+                const implantsList = document.getElementById(`${formType === 'edit' ? 'edit-' : ''}implants-list`);
+                implantsList.innerHTML = '';
+
+                filteredImplants.forEach(implant => {
+                    const implantItem = document.createElement('div');
+                    implantItem.className = 'service-item';
+                    implantItem.innerHTML = `
+                        <div class="service-checkbox">
+                            <input type="checkbox" id="implant-${implant.id}" name="implants" value="${implant.id}">
+                        </div>
+                        <div class="service-info">
+                            <div class="service-name">${implant.name}</div>
+                            <div class="service-department">${implant.brand} - ${implant.department}</div>
+                        </div>
+                        <div class="service-price">
+                            <input type="number" class="price-input" name="implant-price-${implant.id}" placeholder="Price" min="0" step="0.01">
+                        </div>
+                    `;
+                    implantsList.appendChild(implantItem);
+                });
+
+                loadingElement.style.display = 'none';
+                containerElement.style.display = 'grid';
+            }, 1500);
+        }
+
+        // Modal Functions
+        function showDeleteModal(clinicId, clinicName) {
+            document.getElementById('delete-modal-text').textContent = 
+                `Are you sure you want to delete "${clinicName}"? This action cannot be undone.`;
+            
+            document.getElementById('confirm-delete-btn').onclick = function() {
+                // In real implementation, this would submit a delete request
+                console.log(`Deleting clinic with ID: ${clinicId}`);
+                closeModal('delete-modal');
+                // Show success message
+                showMessage('Clinic deleted successfully', 'success');
+                // Reload or remove the clinic card
+                setTimeout(() => {
+                    document.querySelector(`.clinic-card[data-clinic-id="${clinicId}"]`)?.remove();
+                }, 500);
+            };
+            
+            document.getElementById('delete-modal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Show message function
+        function showMessage(text, type) {
+            const messagesContainer = document.querySelector('.messages-container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            
+            let icon = 'fas fa-info-circle';
+            if (type === 'success') icon = 'fas fa-check-circle';
+            if (type === 'error') icon = 'fas fa-exclamation-circle';
+            if (type === 'warning') icon = 'fas fa-exclamation-triangle';
+            
+            alert.innerHTML = `
+                <i class="${icon}"></i>
+                <span>${text}</span>
+                <button class="alert-close" onclick="this.parentElement.style.display='none'">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            messagesContainer.appendChild(alert);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        // Form Validation
+        document.getElementById('add-clinic-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Form validation would go here
+            showMessage('Clinic added successfully!', 'success');
+            setTimeout(() => {
+                showPage('dashboard-page');
+            }, 1500);
+        });
+
+        document.getElementById('edit-clinic-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Form validation would go here
+            showMessage('Clinic updated successfully!', 'success');
+            setTimeout(() => {
+                showPage('dashboard-page');
+            }, 1500);
+        });
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // Auto-hide messages after 5 seconds
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.display = 'none';
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

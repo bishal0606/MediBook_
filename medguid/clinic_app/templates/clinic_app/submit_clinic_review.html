@@ -1,0 +1,489 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review {{ clinic.name }} - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --primary-blue-lightest: #EFF6FF;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        /* Navigation */
+        .header {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary-blue);
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-blue);
+            background-color: #EFF6FF;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .back-section {
+            margin-bottom: 2rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            color: var(--primary-blue);
+        }
+
+        .review-form {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .rating-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .star {
+            font-size: 2rem;
+            color: #E2E8F0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .star:hover,
+        .star.active {
+            color: #F59E0B;
+        }
+
+        .rating-text {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+            transition: var(--transition);
+            background: var(--background);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-help {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-medium);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--light-background);
+            color: var(--text-dark);
+        }
+
+        .required {
+            color: var(--error-color);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .review-form {
+                padding: 1.5rem;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    {% include 'components/navigation.html' %}
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Display Messages -->
+        {% if messages %}
+        <div class="messages" style="margin-bottom: 2rem;">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}" style="padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid {% if message.tags == 'success' %}#10B981{% elif message.tags == 'error' %}#EF4444{% elif message.tags == 'warning' %}#F59E0B{% else %}#2563EB{% endif %}; background: {% if message.tags == 'success' %}#F0FDF4{% elif message.tags == 'error' %}#FEF2F2{% elif message.tags == 'warning' %}#FFFBEB{% else %}#EFF6FF{% endif %}; color: {% if message.tags == 'success' %}#065F46{% elif message.tags == 'error' %}#991B1B{% elif message.tags == 'warning' %}#92400E{% else %}#1E40AF{% endif %};">
+                <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% elif message.tags == 'warning' %}exclamation-triangle{% else %}info-circle{% endif %}" style="margin-right: 0.5rem;"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Back Button -->
+        <div class="back-section">
+            <a href="{% url 'clinic_profile' clinic.id %}" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to {{ clinic.name }}
+            </a>
+        </div>
+
+        <!-- Review Form -->
+        <div class="review-form">
+            <div class="form-header">
+                <h1>Review {{ clinic.name }}</h1>
+                <p>Share your experience to help other patients make informed decisions</p>
+            </div>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- Overall Rating -->
+                <div class="form-group">
+                    <label class="form-label">Overall Rating <span class="required">*</span></label>
+                    <div class="rating-section">
+                        <div class="rating-stars">
+                            <i class="fas fa-star star" data-rating="1"></i>
+                            <i class="fas fa-star star" data-rating="2"></i>
+                            <i class="fas fa-star star" data-rating="3"></i>
+                            <i class="fas fa-star star" data-rating="4"></i>
+                            <i class="fas fa-star star" data-rating="5"></i>
+                        </div>
+                        <input type="hidden" name="overall" id="overall-rating" value="0" required>
+                        <div class="rating-text">Click on a star to rate</div>
+                    </div>
+                </div>
+
+                <!-- Experience Text -->
+                <div class="form-group">
+                    <label for="experience_text" class="form-label">Your Experience <span class="required">*</span></label>
+                    <textarea 
+                        name="experience_text" 
+                        id="experience_text" 
+                        class="form-textarea" 
+                        placeholder="Please describe your experience at this clinic. What went well? What could be improved?"
+                        required
+                    ></textarea>
+                    <div class="form-help">Please provide detailed feedback about your experience</div>
+                </div>
+
+                <!-- Testimonial -->
+                <div class="form-group">
+                    <label for="testimonial" class="form-label">Testimonial (Optional)</label>
+                    <input 
+                        type="text" 
+                        name="testimonial" 
+                        id="testimonial" 
+                        class="form-input" 
+                        placeholder="A short testimonial about your experience"
+                        maxlength="255"
+                    >
+                    <div class="form-help">A brief testimonial that may be displayed publicly</div>
+                </div>
+
+                <!-- Prescription Proof -->
+                <div class="form-group">
+                    <label for="prescription_proof" class="form-label">Prescription Proof (Optional)</label>
+                    <input 
+                        type="file" 
+                        name="prescription_proof" 
+                        id="prescription_proof" 
+                        class="form-input" 
+                        accept=".pdf,.jpg,.jpeg,.png"
+                    >
+                    <div class="form-help">Upload a prescription or receipt to verify your visit</div>
+                </div>
+
+                <!-- Reason for Visit -->
+                <div class="form-group">
+                    <label for="reason_text" class="form-label">Reason for Visit (Optional)</label>
+                    <textarea 
+                        name="reason_text" 
+                        id="reason_text" 
+                        class="form-textarea" 
+                        placeholder="What brought you to this clinic? What treatment did you receive?"
+                    ></textarea>
+                </div>
+
+                <!-- Anonymous Option -->
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" name="anonymous" id="anonymous">
+                        <label for="anonymous" class="form-label">Submit anonymously</label>
+                    </div>
+                    <div class="form-help">Your name will not be displayed with this review</div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <a href="{% url 'clinic_profile' clinic.id %}" class="btn btn-outline">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-star"></i>
+                        Submit Review
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // Star rating functionality
+        const stars = document.querySelectorAll('.star');
+        const ratingInput = document.getElementById('overall-rating');
+        const ratingText = document.querySelector('.rating-text');
+
+        stars.forEach((star, index) => {
+            star.addEventListener('click', () => {
+                const rating = index + 1;
+                ratingInput.value = rating;
+                
+                // Update star display
+                stars.forEach((s, i) => {
+                    if (i < rating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+                
+                // Update text
+                const ratingLabels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+                ratingText.textContent = ratingLabels[rating];
+            });
+
+            star.addEventListener('mouseenter', () => {
+                const rating = index + 1;
+                stars.forEach((s, i) => {
+                    if (i < rating) {
+                        s.style.color = '#F59E0B';
+                    } else {
+                        s.style.color = '#E2E8F0';
+                    }
+                });
+            });
+        });
+
+        // Reset stars on mouse leave
+        document.querySelector('.rating-stars').addEventListener('mouseleave', () => {
+            const currentRating = parseInt(ratingInput.value);
+            stars.forEach((star, index) => {
+                if (index < currentRating) {
+                    star.style.color = '#F59E0B';
+                } else {
+                    star.style.color = '#E2E8F0';
+                }
+            });
+        });
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const rating = parseInt(ratingInput.value);
+            const experienceText = document.getElementById('experience_text').value.trim();
+            
+            if (rating === 0) {
+                e.preventDefault();
+                alert('Please select a rating before submitting.');
+                return;
+            }
+            
+            if (experienceText.length < 10) {
+                e.preventDefault();
+                alert('Please provide a more detailed experience description (at least 10 characters).');
+                return;
+            }
+        });
+    </script>
+</body>
+</html>

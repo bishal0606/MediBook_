@@ -1,0 +1,1756 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Doctors - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --gold: #FFD700;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary-blue);
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-blue);
+            background-color: #EFF6FF;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Back Button */
+        .back-section {
+            margin-bottom: 2rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            background: var(--background);
+            border: 1px solid var(--border-color);
+        }
+
+        .back-btn:hover {
+            color: var(--primary-blue);
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Comparison Grid */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            align-items: stretch;
+        }
+
+        .doctor-slot {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        .doctor-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 700px; /* Increased for better content accommodation */
+        }
+
+        .doctor-card-header {
+            flex-shrink: 0;
+        }
+
+        .doctor-stats {
+            flex: 1;
+        }
+
+        .reviews-section {
+            flex-shrink: 0;
+        }
+
+        .doctor-actions {
+            flex-shrink: 0;
+        }
+
+        .doctor-actions {
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--light-background);
+            min-height: 80px; /* Ensure consistent actions section height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--light-background);
+            min-height: 150px; /* Ensure consistent reviews section height */
+        }
+
+        .review-item {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            min-height: 80px; /* Ensure consistent review item height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .review-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .best-review {
+            background: #F0FDF4;
+            border-color: var(--success-color);
+        }
+
+        .worst-review {
+            background: #FEF2F2;
+            border-color: var(--error-color);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            gap: 1rem;
+        }
+
+        .review-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .review-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .review-score {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 0.1rem;
+        }
+
+        .review-star {
+            color: #E2E8F0;
+            font-size: 0.8rem;
+        }
+
+        .review-star.filled {
+            color: var(--gold);
+        }
+
+        .review-text {
+            color: var(--text-medium);
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin: 0;
+            text-align: center;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Doctor Badges */
+        .doctor-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+            min-height: 24px; /* Fixed height to maintain alignment */
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            height: 24px; /* Fixed height */
+        }
+
+        .badge-best-rating {
+            background: #FEF3C7;
+            color: #D97706;
+            border: 1px solid #FCD34D;
+        }
+
+        .badge-best-price {
+            background: #D1FAE5;
+            color: #059669;
+            border: 1px solid #34D399;
+        }
+
+        /* Sort Options */
+        .sort-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .sort-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--background);
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .sort-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .sort-btn.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        /* Doctor Cards */
+        .doctor-card {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .doctor-card-header {
+            padding: 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-bottom: 1px solid var(--border-color);
+            min-height: 280px; /* Ensure consistent header height */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .doctor-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 4px solid var(--background);
+            box-shadow: var(--shadow);
+        }
+
+        .doctor-image-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            margin: 0 auto 1rem;
+            border: 4px solid var(--background);
+            box-shadow: var(--shadow);
+        }
+
+        .doctor-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-specialty {
+            color: var(--primary-blue);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-qualification {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .doctor-stats {
+            padding: 1.5rem;
+            min-height: 200px; /* Ensure consistent stats section height */
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            min-height: 50px; /* Ensure consistent height */
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: var(--text-medium);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .stat-value {
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .rating-display {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 0.1rem;
+        }
+
+        .rating-star {
+            color: #E2E8F0;
+            font-size: 0.9rem;
+        }
+
+        .rating-star.filled {
+            color: var(--gold);
+        }
+
+        .rating-score {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            margin-top: 2rem;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .reviews-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .reviews-subtitle {
+            color: var(--text-medium);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .review-type {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .review-type.best {
+            color: var(--success-color);
+        }
+
+        .review-type.worst {
+            color: var(--error-color);
+        }
+
+        .review-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .review-text {
+            color: var(--text-medium);
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Add Doctor Section */
+        .add-doctor-section {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            border: 2px dashed var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .add-doctor-section:hover {
+            border-color: var(--primary-blue);
+            background: #EFF6FF;
+        }
+
+        .add-doctor-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .add-doctor-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .add-doctor-subtext {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        /* Suggestions Section */
+        .suggestions-section {
+            margin-top: 3rem;
+        }
+
+        .suggestions-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .suggestions-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .suggestions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .suggestion-card {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .suggestion-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+
+        .suggestion-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .suggestion-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .suggestion-image-placeholder {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .suggestion-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .suggestion-info p {
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .suggestion-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .doctor-card-header {
+                padding: 1rem;
+            }
+
+            .doctor-image, .doctor-image-placeholder {
+                width: 100px;
+                height: 100px;
+            }
+
+            .suggestions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Highlight Effects */
+        .highlight-best {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .highlight-worst {
+            border-left: 4px solid var(--error-color);
+        }
+
+        .highlight-value {
+            background: #EFF6FF;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--background);
+            margin: auto;
+            padding: 0;
+            border-radius: var(--border-radius-lg);
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--light-background);
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--text-dark);
+            font-size: 1.5rem;
+        }
+
+        .close {
+            color: var(--text-light);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close:hover {
+            color: var(--error-color);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .modal-doctor-card {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-doctor-card:hover {
+            border-color: var(--primary-blue);
+            background: #EFF6FF;
+        }
+
+        .modal-doctor-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+
+        .modal-doctor-image-placeholder {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        .modal-doctor-info {
+            flex: 1;
+        }
+
+        .modal-doctor-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .modal-doctor-specialty {
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .modal-doctor-stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-medium);
+        }
+
+        .modal-doctor-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Back Button Styles */
+        .back-button-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: var(--transition);
+            background: var(--light-background);
+            border: 1px solid var(--border-color);
+        }
+
+        .back-button:hover {
+            color: var(--primary-blue);
+            background: var(--primary-blue-lightest);
+            border-color: var(--primary-blue);
+            transform: translateX(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    {% include 'components/navigation.html' %}
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Back Button -->
+        <div class="back-section">
+            <a href="{{ back_url }}" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                {{ back_text }}
+            </a>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Compare Doctors</h1>
+            <p class="page-subtitle">Compare doctors side by side to make the best choice for your healthcare needs</p>
+        </div>
+
+
+        <!-- Comparison Container -->
+        <div class="comparison-grid">
+            <!-- Doctor 1 -->
+            <div class="doctor-slot">
+                {% if doctors.0 and doctors.0 is not None %}
+                    <div class="doctor-card">
+                        <div class="doctor-card-header" onclick="goToDoctorProfile('{{ doctors.0.id }}')" style="cursor: pointer;">
+                            {% if doctors.0.photo %}
+                                <img src="{{ doctors.0.photo.url }}" alt="Dr. {{ doctors.0.username }}" class="doctor-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="doctor-image-placeholder" style="display: none;">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                            {% else %}
+                                <div class="doctor-image-placeholder">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                            {% endif %}
+                            <h3 class="doctor-name">Dr. {{ doctors.0.username }}</h3>
+                            <p class="doctor-specialty">{{ doctors.0.specialization.name }}</p>
+                            <p class="doctor-qualification">{{ doctors.0.qualification }}</p>
+                            
+                            <!-- Best Badges -->
+                            <div class="doctor-badges">
+                                {% if doctors.0.is_best_rating %}
+                                    <span class="badge badge-best-rating">
+                                        <i class="fas fa-star"></i> Best Rating
+                                    </span>
+                                {% endif %}
+                                {% if doctors.0.is_best_price %}
+                                    <span class="badge badge-best-price">
+                                        <i class="fas fa-dollar-sign"></i> Best Price
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="doctor-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Experience</span>
+                                <span class="stat-value">{{ doctors.0.experience }}+ years</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Rating</span>
+                                <div class="rating-display">
+                                    <span class="rating-score">{{ doctors.0.average_rating|floatformat:1 }}</span>
+                                    <div class="rating-stars">
+                                        {% for i in "12345" %}
+                                            <i class="fas fa-star rating-star {% if forloop.counter <= doctors.0.average_rating_int %}filled{% endif %}"></i>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Consultation Fee</span>
+                                <span class="stat-value">₹{{ doctors.0.fees }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Reviews</span>
+                                <span class="stat-value">{{ doctors.0.review_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Department</span>
+                                <span class="stat-value">{{ doctors.0.department.name }}</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Best and Worst Reviews -->
+                        <div class="reviews-section">
+                            <div class="review-item best-review">
+                                <div class="review-header">
+                                    <span class="review-label">Best Review</span>
+                                    <div class="review-rating">
+                                        <span class="review-score">{{ doctors.0.best_review.overall|default:"-" }}</span>
+                                        <div class="review-stars">
+                                            {% for i in "12345" %}
+                                                <i class="fas fa-star review-star {% if forloop.counter <= doctors.0.best_review.overall %}filled{% endif %}"></i>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="review-text">{{ doctors.0.best_review.experience_text|default:"No reviews yet"|truncatewords:15 }}</p>
+                            </div>
+                            
+                            <div class="review-item worst-review">
+                                <div class="review-header">
+                                    <span class="review-label">Worst Review</span>
+                                    <div class="review-rating">
+                                        <span class="review-score">{{ doctors.0.worst_review.overall|default:"-" }}</span>
+                                        <div class="review-stars">
+                                            {% for i in "12345" %}
+                                                <i class="fas fa-star review-star {% if forloop.counter <= doctors.0.worst_review.overall %}filled{% endif %}"></i>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="review-text">{{ doctors.0.worst_review.experience_text|default:"No reviews yet"|truncatewords:15 }}</p>
+                            </div>
+                        </div>
+                        <div class="doctor-actions">
+                            <button class="btn btn-outline btn-sm" onclick="removeDoctor(0)">
+                                <i class="fas fa-times"></i> Remove
+                            </button>
+                            <button class="btn btn-secondary btn-sm" onclick="changeDoctor(0)">
+                                <i class="fas fa-exchange-alt"></i> Change
+                            </button>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Doctor 2 -->
+            <div class="doctor-slot">
+                {% if doctors.1 and doctors.1 is not None %}
+                    <div class="doctor-card">
+                        <div class="doctor-card-header" onclick="goToDoctorProfile('{{ doctors.1.id }}')" style="cursor: pointer;">
+                            {% if doctors.1.photo %}
+                                <img src="{{ doctors.1.photo.url }}" alt="Dr. {{ doctors.1.username }}" class="doctor-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="doctor-image-placeholder" style="display: none;">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                    {% else %}
+                                <div class="doctor-image-placeholder">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                    {% endif %}
+                            <h3 class="doctor-name">Dr. {{ doctors.1.username }}</h3>
+                            <p class="doctor-specialty">{{ doctors.1.specialization.name }}</p>
+                            <p class="doctor-qualification">{{ doctors.1.qualification }}</p>
+                            
+                            <!-- Best Badges -->
+                            <div class="doctor-badges">
+                                {% if doctors.1.is_best_rating %}
+                                    <span class="badge badge-best-rating">
+                                        <i class="fas fa-star"></i> Best Rating
+                                    </span>
+                                {% endif %}
+                                {% if doctors.1.is_best_price %}
+                                    <span class="badge badge-best-price">
+                                        <i class="fas fa-dollar-sign"></i> Best Price
+                                    </span>
+                                {% endif %}
+                            </div>
+                </div>
+                        <div class="doctor-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Experience</span>
+                                <span class="stat-value">{{ doctors.1.experience }}+ years</span>
+                        </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Rating</span>
+                                <div class="rating-display">
+                                    <span class="rating-score">{{ doctors.1.average_rating|floatformat:1 }}</span>
+                            <div class="rating-stars">
+                                        {% for i in "12345" %}
+                                            <i class="fas fa-star rating-star {% if forloop.counter <= doctors.1.average_rating_int %}filled{% endif %}"></i>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Consultation Fee</span>
+                                <span class="stat-value">₹{{ doctors.1.fees }}</span>
+                        </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Reviews</span>
+                                <span class="stat-value">{{ doctors.1.review_count }}</span>
+                        </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Department</span>
+                                <span class="stat-value">{{ doctors.1.department.name }}</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Best and Worst Reviews -->
+                        <div class="reviews-section">
+                            <div class="review-item best-review">
+                                <div class="review-header">
+                                    <span class="review-label">Best Review</span>
+                                    <div class="review-rating">
+                                        <span class="review-score">{{ doctors.1.best_review.overall|default:"-" }}</span>
+                                        <div class="review-stars">
+                                            {% for i in "12345" %}
+                                                <i class="fas fa-star review-star {% if forloop.counter <= doctors.1.best_review.overall %}filled{% endif %}"></i>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="review-text">{{ doctors.1.best_review.experience_text|default:"No reviews yet"|truncatewords:15 }}</p>
+                            </div>
+                            
+                            <div class="review-item worst-review">
+                                <div class="review-header">
+                                    <span class="review-label">Worst Review</span>
+                                    <div class="review-rating">
+                                        <span class="review-score">{{ doctors.1.worst_review.overall|default:"-" }}</span>
+                                        <div class="review-stars">
+                                            {% for i in "12345" %}
+                                                <i class="fas fa-star review-star {% if forloop.counter <= doctors.1.worst_review.overall %}filled{% endif %}"></i>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="review-text">{{ doctors.1.worst_review.experience_text|default:"No reviews yet"|truncatewords:15 }}</p>
+                            </div>
+                        </div>
+                        <div class="doctor-actions">
+                            <button class="btn btn-outline btn-sm" onclick="removeDoctor(1)">
+                                <i class="fas fa-times"></i> Remove
+                            </button>
+                            <button class="btn btn-secondary btn-sm" onclick="changeDoctor(1)">
+                                <i class="fas fa-exchange-alt"></i> Change
+                            </button>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="add-doctor-section" onclick="showDoctorSelector(1)">
+                        <div class="add-doctor-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="add-doctor-text">Add Doctor</div>
+                        <div class="add-doctor-subtext">Click to select</div>
+                    </div>
+                {% endif %}
+                    </div>
+                    
+            <!-- Doctor 3 -->
+            <div class="doctor-slot">
+                {% if doctors.2 and doctors.2 is not None %}
+                    <div class="doctor-card">
+                        <div class="doctor-card-header" onclick="goToDoctorProfile('{{ doctors.2.id }}')" style="cursor: pointer;">
+                            {% if doctors.2.photo %}
+                                <img src="{{ doctors.2.photo.url }}" alt="Dr. {{ doctors.2.username }}" class="doctor-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="doctor-image-placeholder" style="display: none;">
+                                    <i class="fas fa-user-md"></i>
+                        </div>
+                            {% else %}
+                                <div class="doctor-image-placeholder">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                            {% endif %}
+                            <h3 class="doctor-name">Dr. {{ doctors.2.username }}</h3>
+                            <p class="doctor-specialty">{{ doctors.2.specialization.name }}</p>
+                            <p class="doctor-qualification">{{ doctors.2.qualification }}</p>
+                            
+                            <!-- Best Badges -->
+                            <div class="doctor-badges">
+                                {% if doctors.2.is_best_rating %}
+                                    <span class="badge badge-best-rating">
+                                        <i class="fas fa-star"></i> Best Rating
+                                    </span>
+                                {% endif %}
+                                {% if doctors.2.is_best_price %}
+                                    <span class="badge badge-best-price">
+                                        <i class="fas fa-dollar-sign"></i> Best Price
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="doctor-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Experience</span>
+                                <span class="stat-value">{{ doctors.2.experience }}+ years</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Rating</span>
+                                <div class="rating-display">
+                                    <span class="rating-score">{{ doctors.2.average_rating|floatformat:1 }}</span>
+                            <div class="rating-stars">
+                                        {% for i in "12345" %}
+                                            <i class="fas fa-star rating-star {% if forloop.counter <= doctors.2.average_rating_int %}filled{% endif %}"></i>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Consultation Fee</span>
+                                <span class="stat-value">₹{{ doctors.2.fees }}</span>
+                        </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Reviews</span>
+                                <span class="stat-value">{{ doctors.2.review_count }}</span>
+                        </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Department</span>
+                                <span class="stat-value">{{ doctors.2.department.name }}</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Best and Worst Reviews -->
+                        <div class="reviews-section">
+                            <div class="review-item best-review">
+                                <div class="review-header">
+                                    <span class="review-label">Best Review</span>
+                                    <div class="review-rating">
+                                        <span class="review-score">{{ doctors.2.best_review.overall|default:"-" }}</span>
+                                        <div class="review-stars">
+                                            {% for i in "12345" %}
+                                                <i class="fas fa-star review-star {% if forloop.counter <= doctors.2.best_review.overall %}filled{% endif %}"></i>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="review-text">{{ doctors.2.best_review.experience_text|default:"No reviews yet"|truncatewords:15 }}</p>
+                            </div>
+                            
+                            <div class="review-item worst-review">
+                                <div class="review-header">
+                                    <span class="review-label">Worst Review</span>
+                                    <div class="review-rating">
+                                        <span class="review-score">{{ doctors.2.worst_review.overall|default:"-" }}</span>
+                                        <div class="review-stars">
+                                            {% for i in "12345" %}
+                                                <i class="fas fa-star review-star {% if forloop.counter <= doctors.2.worst_review.overall %}filled{% endif %}"></i>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="review-text">{{ doctors.2.worst_review.experience_text|default:"No reviews yet"|truncatewords:15 }}</p>
+                            </div>
+                        </div>
+                        <div class="doctor-actions">
+                            <button class="btn btn-outline btn-sm" onclick="removeDoctor(2)">
+                                <i class="fas fa-times"></i> Remove
+                            </button>
+                            <button class="btn btn-secondary btn-sm" onclick="changeDoctor(2)">
+                                <i class="fas fa-exchange-alt"></i> Change
+                            </button>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="add-doctor-section" onclick="showDoctorSelector(2)">
+                        <div class="add-doctor-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="add-doctor-text">Add Doctor</div>
+                        <div class="add-doctor-subtext">Click to select</div>
+                    </div>
+                {% endif %}
+                    </div>
+                    
+            <!-- Doctor 4 -->
+            <div class="doctor-slot">
+                {% if doctors.3 and doctors.3 is not None %}
+                    <div class="doctor-card">
+                        <div class="doctor-card-header" onclick="goToDoctorProfile('{{ doctors.3.id }}')" style="cursor: pointer;">
+                            {% if doctors.3.photo %}
+                                <img src="{{ doctors.3.photo.url }}" alt="Dr. {{ doctors.3.username }}" class="doctor-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="doctor-image-placeholder" style="display: none;">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                            {% else %}
+                                <div class="doctor-image-placeholder">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                            {% endif %}
+                            <h3 class="doctor-name">Dr. {{ doctors.3.username }}</h3>
+                            <p class="doctor-specialty">{{ doctors.3.specialization.name }}</p>
+                            <p class="doctor-qualification">{{ doctors.3.qualification }}</p>
+                            
+                            <!-- Best Badges -->
+                            <div class="doctor-badges">
+                                {% if doctors.3.is_best_rating %}
+                                    <span class="badge badge-best-rating">
+                                        <i class="fas fa-star"></i> Best Rating
+                                    </span>
+                                {% endif %}
+                                {% if doctors.3.is_best_price %}
+                                    <span class="badge badge-best-price">
+                                        <i class="fas fa-dollar-sign"></i> Best Price
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="doctor-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Experience</span>
+                                <span class="stat-value">{{ doctors.3.experience }}+ years</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Rating</span>
+                                <div class="rating-display">
+                                    <span class="rating-score">{{ doctors.3.average_rating|floatformat:1 }}</span>
+                                    <div class="rating-stars">
+                                        {% for i in "12345" %}
+                                            <i class="fas fa-star rating-star {% if forloop.counter <= doctors.3.average_rating_int %}filled{% endif %}"></i>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Consultation Fee</span>
+                                <span class="stat-value">₹{{ doctors.3.fees }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Reviews</span>
+                                <span class="stat-value">{{ doctors.3.review_count }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Department</span>
+                                <span class="stat-value">{{ doctors.3.department.name }}</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Best and Worst Reviews -->
+                        <div class="reviews-section">
+                            <div class="review-item best-review">
+                                <div class="review-header">
+                                    <span class="review-label">Best Review</span>
+                                    <div class="review-rating">
+                                        <span class="review-score">{{ doctors.3.best_review.overall|default:"-" }}</span>
+                                        <div class="review-stars">
+                                            {% for i in "12345" %}
+                                                <i class="fas fa-star review-star {% if forloop.counter <= doctors.3.best_review.overall %}filled{% endif %}"></i>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="review-text">{{ doctors.3.best_review.experience_text|default:"No reviews yet"|truncatewords:15 }}</p>
+                            </div>
+                            
+                            <div class="review-item worst-review">
+                                <div class="review-header">
+                                    <span class="review-label">Worst Review</span>
+                                    <div class="review-rating">
+                                        <span class="review-score">{{ doctors.3.worst_review.overall|default:"-" }}</span>
+                                        <div class="review-stars">
+                                            {% for i in "12345" %}
+                                                <i class="fas fa-star review-star {% if forloop.counter <= doctors.3.worst_review.overall %}filled{% endif %}"></i>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="review-text">{{ doctors.3.worst_review.experience_text|default:"No reviews yet"|truncatewords:15 }}</p>
+                            </div>
+                        </div>
+                        <div class="doctor-actions">
+                            <button class="btn btn-outline btn-sm" onclick="removeDoctor(3)">
+                                <i class="fas fa-times"></i> Remove
+                            </button>
+                            <button class="btn btn-secondary btn-sm" onclick="changeDoctor(3)">
+                                <i class="fas fa-exchange-alt"></i> Change
+                            </button>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="add-doctor-section" onclick="showDoctorSelector(3)">
+                        <div class="add-doctor-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="add-doctor-text">Add Doctor</div>
+                        <div class="add-doctor-subtext">Click to select</div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Doctor Selection Modal -->
+        <div id="doctorModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Select Doctor</h3>
+                    <span class="close" onclick="closeDoctorModal()">&times;</span>
+            </div>
+                <div class="modal-body">
+                    <div id="doctorsList">
+                        <!-- Doctors will be loaded here -->
+                            </div>
+                                    </div>
+                                    </div>
+                                    </div>
+
+    </main>
+
+    <script>
+        let currentPosition = null;
+        let currentDoctors = [];
+
+        // Initialize current doctors from backend data
+        function initializeDoctors() {
+            // Get the complete doctor list from backend (includes auto-selected doctors)
+            const backendDoctors = {{ doctor_ids_for_js|safe }};
+            console.log('Backend doctors:', backendDoctors);
+            
+            if (backendDoctors && backendDoctors.length > 0) {
+                currentDoctors = [...backendDoctors];
+                console.log('Using backend doctors:', currentDoctors);
+            } else {
+                // Fallback to URL parameters if backend data not available
+                const urlParams = new URLSearchParams(window.location.search);
+                const doctorsParam = urlParams.get('doctors');
+                console.log('URL doctors param:', doctorsParam);
+                
+                if (doctorsParam) {
+                    currentDoctors = doctorsParam.split(',');
+                    console.log('Split doctors from URL:', currentDoctors);
+                } else {
+                    currentDoctors = ['', '', '', '']; // Initialize with 4 empty slots
+                }
+            }
+            
+            // Ensure we have exactly 4 slots
+            while (currentDoctors.length < 4) {
+                currentDoctors.push('');
+            }
+            // Trim to 4 if we have more
+            if (currentDoctors.length > 4) {
+                currentDoctors = currentDoctors.slice(0, 4);
+            }
+            
+            console.log('Final currentDoctors:', currentDoctors);
+        }
+
+        // Show doctor selection modal
+        function showDoctorSelector(position) {
+            currentPosition = position;
+            const modal = document.getElementById('doctorModal');
+            const modalTitle = document.getElementById('modalTitle');
+            
+            modalTitle.textContent = position === null ? 'Add Doctor to Comparison' : 'Change Doctor';
+            modal.style.display = 'flex';
+            
+            loadDoctorsForSelection();
+        }
+
+        // Load doctors for selection
+        function loadDoctorsForSelection() {
+            const departmentId = '{{ department_id }}';
+            if (!departmentId) {
+                alert('No department specified');
+                return;
+            }
+
+            // Get currently selected doctor IDs to exclude them
+            const selectedIds = currentDoctors.filter(id => id && id.trim() !== '');
+            const selectedDoctorsParam = selectedIds.join(',');
+            
+            console.log('Current doctors array:', currentDoctors);
+            console.log('Selected IDs to exclude:', selectedIds);
+            console.log('Selected doctors param:', selectedDoctorsParam);
+            
+            const apiUrl = `/api/doctors-by-department/${departmentId}/?selected_doctors=${selectedDoctorsParam}`;
+            console.log('API URL:', apiUrl);
+            
+            fetch(apiUrl)
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Doctors data:', data);
+                    if (data.doctors && data.doctors.length > 0) {
+                        displayDoctorsInModal(data.doctors);
+                    } else {
+                        document.getElementById('doctorsList').innerHTML = '<p>No other doctors found in this department.</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading doctors:', error);
+                    document.getElementById('doctorsList').innerHTML = '<p>Error loading doctors.</p>';
+                });
+        }
+
+        // Display doctors in modal
+        function displayDoctorsInModal(doctors) {
+            const doctorsList = document.getElementById('doctorsList');
+            
+            console.log('Available doctors:', doctors);
+            
+            let html = '';
+            let availableCount = 0;
+            
+            doctors.forEach(doctor => {
+                availableCount++;
+                const imageHtml = doctor.photo_url ? 
+                    `<img src="${doctor.photo_url}" alt="Dr. ${doctor.username}" class="modal-doctor-image" onerror="console.log('Image failed to load:', this.src); this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                     <div class="modal-doctor-image-placeholder" style="display: none;"><i class="fas fa-user-md"></i></div>` :
+                    `<div class="modal-doctor-image-placeholder"><i class="fas fa-user-md"></i></div>`;
+                
+                html += `
+                    <div class="modal-doctor-card" onclick="selectDoctorFromModal('${doctor.id}')">
+                        ${imageHtml}
+                        <div class="modal-doctor-info">
+                            <div class="modal-doctor-name">Dr. ${doctor.username}</div>
+                            <div class="modal-doctor-specialty">${doctor.specialization__name}</div>
+                            <div class="modal-doctor-stats">
+                                <span>Rating: ${doctor.avg_rating}</span>
+                                <span>Fee: ₹${doctor.fees}</span>
+                                <span>Experience: ${doctor.experience}+ years</span>
+                            </div>
+                        </div>
+                        <div class="modal-doctor-actions">
+                            <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); selectDoctorFromModal('${doctor.id}')">
+                                <i class="fas fa-check"></i> Select
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            console.log('Available doctors count:', availableCount);
+            
+            if (availableCount === 0) {
+                doctorsList.innerHTML = '<p>No other doctors available in this department.</p>';
+            } else {
+                doctorsList.innerHTML = html;
+            }
+        }
+
+        // Select doctor from modal
+        function selectDoctorFromModal(doctorId) {
+            console.log('Before selection:', currentDoctors, 'Position:', currentPosition);
+            
+            // Create a new array to avoid mutations
+            const newDoctors = [...currentDoctors];
+            
+            if (currentPosition !== null) {
+                // Replace doctor at specific position - this preserves other doctors
+                newDoctors[currentPosition] = doctorId;
+                console.log('Replaced doctor at position:', currentPosition);
+            } else {
+                // Find first empty slot
+                const emptyIndex = newDoctors.findIndex(id => !id || id.trim() === '');
+                if (emptyIndex !== -1) {
+                    newDoctors[emptyIndex] = doctorId;
+                    console.log('Selected doctor in position:', emptyIndex);
+                } else {
+                    // If no empty slots, replace the last one (position 3)
+                    newDoctors[3] = doctorId;
+                    console.log('Replaced doctor in position 3 (4th slot)');
+                }
+            }
+            
+            console.log('After selection:', newDoctors);
+            
+            // Update URL and reload - ensure we maintain 4 slots
+            const currentUrl = new URL(window.location.href);
+            
+            // Filter out empty strings for the URL but maintain the 4-slot structure
+            const validDoctors = newDoctors.filter(id => id && id.trim() !== '');
+            const doctorsParam = validDoctors.join(',');
+            console.log('Setting doctors param:', doctorsParam);
+            
+            // Remove auto_compare parameter to prevent re-triggering auto-fill
+            currentUrl.searchParams.delete('auto_compare');
+            currentUrl.searchParams.set('doctors', doctorsParam);
+            
+            // Ensure department_id is preserved
+            let departmentId = '{{ department_id }}';
+            if (!departmentId || departmentId === 'None') {
+                const urlParams = new URLSearchParams(window.location.search);
+                departmentId = urlParams.get('department_id');
+            }
+            if (departmentId) {
+                currentUrl.searchParams.set('department_id', departmentId);
+            }
+            
+            console.log('Updated URL:', currentUrl.toString());
+            window.location.href = currentUrl.toString();
+        }
+
+        // Close doctor modal
+        function closeDoctorModal() {
+            document.getElementById('doctorModal').style.display = 'none';
+            currentPosition = null;
+        }
+
+        // Remove doctor from comparison
+        function removeDoctor(position) {
+            console.log('Removing doctor at position:', position, 'Before:', currentDoctors);
+            
+            // Create a new array to avoid mutations
+            const newDoctors = [...currentDoctors];
+            newDoctors[position] = '';
+            
+            console.log('After removal:', newDoctors);
+            
+            // Keep the 4-slot structure but filter out empty strings for the URL
+            const validDoctors = newDoctors.filter(id => id && id.trim() !== '');
+            console.log('Valid doctors after removal:', validDoctors);
+            
+            const currentUrl = new URL(window.location.href);
+            
+            if (validDoctors.length > 0) {
+                const doctorsParam = validDoctors.join(',');
+                currentUrl.searchParams.set('doctors', doctorsParam);
+            } else {
+                // If no doctors left, remove the doctors parameter entirely
+                currentUrl.searchParams.delete('doctors');
+            }
+            
+            // Remove auto_compare parameter to prevent re-triggering auto-fill
+            currentUrl.searchParams.delete('auto_compare');
+            
+            // Ensure department_id is preserved
+            let departmentId = '{{ department_id }}';
+            if (!departmentId || departmentId === 'None') {
+                const urlParams = new URLSearchParams(window.location.search);
+                departmentId = urlParams.get('department_id');
+            }
+            if (departmentId) {
+                currentUrl.searchParams.set('department_id', departmentId);
+            }
+            
+            console.log('Updated URL:', currentUrl.toString());
+            window.location.href = currentUrl.toString();
+        }
+
+        // Change doctor function
+        function changeDoctor(position) {
+            showDoctorSelector(position);
+        }
+
+        // Go to doctor profile
+        function goToDoctorProfile(doctorId) {
+            window.location.href = "{% url 'doctor_profile' 'PLACEHOLDER' %}".replace('PLACEHOLDER', doctorId);
+        }
+
+        // Sort doctors
+        function sortDoctors(sortBy) {
+            const currentUrl = new URL(window.location.href);
+            currentUrl.searchParams.set('sort_by', sortBy);
+            window.location.href = currentUrl.toString();
+        }
+
+        // Fix star ratings on page load
+        function fixStarRatings() {
+            const ratingDisplays = document.querySelectorAll('.rating-display');
+            ratingDisplays.forEach(display => {
+                const score = display.querySelector('.rating-score');
+                const stars = display.querySelectorAll('.rating-star');
+                
+                if (score && stars.length > 0) {
+                    const rating = parseFloat(score.textContent);
+                    updateStars(stars, rating);
+                }
+            });
+        }
+
+        // Equalize card heights for compare doctors
+        function equalizeCompareCardHeights() {
+            const doctorCards = document.querySelectorAll('.doctor-card');
+            if (doctorCards.length === 0) return;
+            
+            // Reset heights first
+            doctorCards.forEach(card => {
+                card.style.height = 'auto';
+            });
+            
+            // Get the maximum height
+            let maxHeight = 0;
+            doctorCards.forEach(card => {
+                const cardHeight = card.offsetHeight;
+                if (cardHeight > maxHeight) {
+                    maxHeight = cardHeight;
+                }
+            });
+            
+            // Apply the maximum height to all cards
+            doctorCards.forEach(card => {
+                card.style.height = maxHeight + 'px';
+            });
+        }
+
+        function updateStars(stars, rating) {
+            stars.forEach((star, index) => {
+                star.classList.remove('filled');
+                if (index < Math.floor(rating)) {
+                    star.classList.add('filled');
+                } else if (index === Math.floor(rating) && rating % 1 >= 0.5) {
+                    star.classList.add('filled');
+                }
+            });
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('doctorModal');
+            if (event.target === modal) {
+                closeDoctorModal();
+            }
+        }
+
+        // Run fixes on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDoctors();
+            fixStarRatings();
+            equalizeCompareCardHeights();
+        });
+
+        // Re-equalize heights on window resize
+        window.addEventListener('resize', function() {
+            setTimeout(equalizeCompareCardHeights, 100);
+        });
+
+        // Add hover effects
+        document.querySelectorAll('.doctor-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
+</html>

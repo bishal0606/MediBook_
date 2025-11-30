@@ -1,0 +1,250 @@
+{% extends 'superadmin_app/superadmin_base.html' %}
+
+{% block title %}Active Sessions - Super Admin{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">
+                <i class="fas fa-user-clock text-primary"></i> Active Sessions
+            </h1>
+            <div class="text-muted">
+                <i class="fas fa-clock"></i> {{ "now"|date:"F d, Y H:i" }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stats-card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="text-muted small">Total Sessions</div>
+                        <div class="stats-number">{{ total_sessions }}</div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-users fa-2x text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stats-card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="text-muted small">Active Sessions</div>
+                        <div class="stats-number text-success">{{ active_sessions }}</div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-user-check fa-2x text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stats-card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="text-muted small">Expired Sessions</div>
+                        <div class="stats-number text-warning">{{ expired_sessions }}</div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-user-times fa-2x text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stats-card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="text-muted small">Unique IPs</div>
+                        <div class="stats-number text-info">{{ unique_ips }}</div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-globe fa-2x text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="GET" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Search</label>
+                        <input type="text" class="form-control" name="search" value="{{ search_query }}" placeholder="Search sessions...">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" name="status">
+                            <option value="">All Status</option>
+                            <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active</option>
+                            <option value="expired" {% if status_filter == 'expired' %}selected{% endif %}>Expired</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Role</label>
+                        <select class="form-select" name="role">
+                            <option value="">All Roles</option>
+                            {% for role in roles %}
+                                <option value="{{ role.name }}" {% if role_filter == role.name %}selected{% endif %}>{{ role.get_name_display }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Filter
+                            </button>
+                            <a href="{% url 'admin_sessions' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times"></i> Clear
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sessions Table -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-list"></i> Sessions ({{ page_obj.paginator.count }} total)
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if page_obj %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Admin User</th>
+                                    <th>Role</th>
+                                    <th>IP Address</th>
+                                    <th>User Agent</th>
+                                    <th>Created</th>
+                                    <th>Last Activity</th>
+                                    <th>Expires</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for session in page_obj %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ session.admin_user.username }}</strong>
+                                        <br><small class="text-muted">{{ session.admin_user.display_name }}</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-{% if session.admin_user.role.name == 'super_admin' %}danger{% elif session.admin_user.role.name == 'sub_admin' %}warning{% elif session.admin_user.role.name == 'global_admin' %}info{% else %}primary{% endif %}" style="color: white !important; font-weight: 500;">
+                                            {{ session.admin_user.role.get_name_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">{{ session.ip_address }}</small>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted" title="{{ session.user_agent }}">
+                                            {{ session.user_agent|truncatechars:30 }}
+                                        </small>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">{{ session.created_at|date:"M d, Y H:i" }}</small>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">{{ session.last_activity|date:"M d, Y H:i" }}</small>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">{{ session.expires_at|date:"M d, Y H:i" }}</small>
+                                    </td>
+                                    <td>
+                                        {% if session.is_active and not session.is_expired %}
+                                            <span class="badge badge-success" style="color: white !important; font-weight: 500;">Active</span>
+                                        {% elif session.is_expired %}
+                                            <span class="badge badge-warning" style="color: white !important; font-weight: 500;">Expired</span>
+                                        {% else %}
+                                            <span class="badge badge-secondary" style="color: white !important; font-weight: 500;">Inactive</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if session.is_active %}
+                                            <a href="{% url 'force_logout_session' session.id %}" 
+                                               class="btn btn-sm btn-outline-danger"
+                                               onclick="return confirm('Are you sure you want to force logout this session?')">
+                                                <i class="fas fa-sign-out-alt"></i> Force Logout
+                                            </a>
+                                        {% else %}
+                                            <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    {% if page_obj.has_other_pages %}
+                        <nav aria-label="Sessions pagination">
+                            <ul class="pagination justify-content-center">
+                                {% if page_obj.has_previous %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if role_filter %}&role={{ role_filter }}{% endif %}">First</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if role_filter %}&role={{ role_filter }}{% endif %}">Previous</a>
+                                    </li>
+                                {% endif %}
+                                
+                                <li class="page-item active">
+                                    <span class="page-link">{{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                                </li>
+                                
+                                {% if page_obj.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if role_filter %}&role={{ role_filter }}{% endif %}">Next</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if role_filter %}&role={{ role_filter }}{% endif %}">Last</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                    {% endif %}
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-user-clock fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No sessions found</h5>
+                        <p class="text-muted">Active sessions will appear here as admins log in.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

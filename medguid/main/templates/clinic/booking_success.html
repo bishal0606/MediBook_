@@ -1,0 +1,329 @@
+<!-- booking_success.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - MediBook</title>
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary-blue);
+        }
+        
+        .logo-icon {
+            color:var(--primary-blue);
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #5f6368;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        
+        nav a:hover {
+            color:var(--primary-blue);
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .page-subtitle {
+            font-size: 18px;
+            color: #5f6368;
+        }
+        
+        /* Success Container */
+        .success-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 50px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+        
+        .success-icon {
+            color: #34a853;
+            font-size: 64px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .success-title {
+            font-size: 28px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .success-message {
+            color: #5f6368;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .booking-id {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-family: monospace;
+            font-size: 20px;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        .appointment-details {
+            text-align: left;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .summary-label {
+            color: #5f6368;
+            font-weight: 500;
+        }
+        
+        .summary-value {
+            color: #202124;
+            font-weight: 500;
+            text-align: right;
+        }
+        
+        .summary-price {
+            font-size: 20px;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+        
+        .success-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            /* background-color: #1669d6; */
+            background-color: var(--primary-blue-dark);
+        }
+        
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #5f6368;
+            border: 1px solid #e8eaed;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e8eaed;
+        
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .success-actions {
+                flex-direction: column;
+            }
+            
+            .success-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <a href="{% url 'index' %}" class="logo">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>MediBook</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="{% url 'clinic_overview' %}">Home</a></li>
+                        <li><a href="{% url 'doctors' %}">Doctors</a></li>
+                        <li><a href="{% url 'surgery' %}">Surgery</a></li>
+                        <li><a href="{% url 'implant' %}">Implant</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Success Page -->
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Appointment Confirmed</h1>
+            <p class="page-subtitle">Your appointment has been successfully booked</p>
+        </div>
+
+        <div class="success-container">
+            <div class="success-icon">✓</div>
+            <h2 class="success-title">Appointment Booked Successfully!</h2>
+            <p class="success-message">Your appointment has been confirmed. You will receive a confirmation email shortly with all the details.</p>
+            
+            <div class="booking-id">Appointment ID: {{ appointment_id }}</div>
+            
+            <div class="appointment-details">
+                <div class="summary-item">
+                    <span class="summary-label">Doctor</span>
+                    <span class="summary-value">Dr. {{ doctor_name }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Date & Time</span>
+                    <span class="summary-value">{{ appointment_date }} at {{ appointment_time }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Appointment Type</span>
+                    <span class="summary-value">{{ appointment_type }}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Consultation Fee</span>
+                    <span class="summary-value summary-price">${{ consultation_fee }}</span>
+                </div>
+            </div>
+            
+            <div class="success-actions">
+                <a href="{% url 'doctors' %}" class="btn btn-secondary">Book Another Appointment</a>
+                <a href="#" class="btn btn-primary">Add to Calendar</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,305 @@
+{% extends 'superadmin_app/superadmin_base.html' %}
+
+{% block title %}Super Admin Dashboard - MediBook{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">
+                <i class="fas fa-tachometer-alt text-primary"></i> 
+                {% if request.session.is_super_admin %}
+                    Super Admin Dashboard
+                {% elif request.session.is_sub_admin %}
+                    Sub-Admin Dashboard
+                {% endif %}
+            </h1>
+            <div class="text-muted">
+                <i class="fas fa-clock"></i> {{ "now"|date:"F d, Y H:i" }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stats-card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="text-muted small">Total Admins</div>
+                        <div class="stats-number">{{ total_admins }}</div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-users fa-2x text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stats-card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="text-muted small">Active Admins</div>
+                        <div class="stats-number text-success">{{ active_admins }}</div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-user-check fa-2x text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stats-card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="text-muted small">Inactive Admins</div>
+                        <div class="stats-number text-warning">{{ inactive_admins }}</div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-user-times fa-2x text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stats-card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="text-muted small">Active Sessions</div>
+                        <div class="stats-number text-info">{{ active_sessions }}</div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-user-clock fa-2x text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+{% if request.session.is_super_admin %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt text-warning"></i> Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'create_admin_user' %}" class="btn btn-primary w-100">
+                            <i class="fas fa-user-plus"></i> Create Admin
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'admin_credentials_management' %}" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-users-cog"></i> Manage Credentials
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'admin_audit_logs' %}" class="btn btn-outline-info w-100">
+                            <i class="fas fa-clipboard-list"></i> View Audit Logs
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="{% url 'admin_sessions' %}" class="btn btn-outline-warning w-100">
+                            <i class="fas fa-user-clock"></i> Active Sessions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- SSO Access Panel -->
+{% if request.session.is_super_admin %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-external-link-alt text-purple"></i> SSO Access to Admin Interfaces
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-3">Click any button below to access other admin interfaces without re-login:</p>
+                <div class="row">
+                    <div class="col-md-2 col-sm-4 mb-3">
+                        <button class="btn sso-button w-100" onclick="generateSSO('manager_admin')">
+                            <i class="fas fa-briefcase"></i><br>
+                            <small>Manager Admin</small>
+                        </button>
+                    </div>
+                    <div class="col-md-2 col-sm-4 mb-3">
+                        <button class="btn sso-button w-100" onclick="generateSSO('clinic_admin')">
+                            <i class="fas fa-hospital"></i><br>
+                            <small>Clinic Admin</small>
+                        </button>
+                    </div>
+                    <div class="col-md-2 col-sm-4 mb-3">
+                        <button class="btn sso-button w-100" onclick="generateSSO('review_admin')">
+                            <i class="fas fa-star-half-alt"></i><br>
+                            <small>Review Admin</small>
+                        </button>
+                    </div>
+                    <div class="col-md-2 col-sm-4 mb-3">
+                        <button class="btn sso-button w-100" onclick="generateSSO('marketing_admin')">
+                            <i class="fas fa-bullhorn"></i><br>
+                            <small>Marketing Admin</small>
+                        </button>
+                    </div>
+                    <div class="col-md-2 col-sm-4 mb-3">
+                        <button class="btn sso-button w-100" onclick="generateSSO('global_admin')">
+                            <i class="fas fa-tools"></i><br>
+                            <small>Global Admin</small>
+                        </button>
+                    </div>
+                </div>
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>Note:</strong> SSO tokens expire in 5 minutes for security. Each click generates a new token.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Sub-Admin Welcome Section -->
+{% if request.session.is_sub_admin %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card border-info">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-user-shield"></i> Sub-Admin Access
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h6 class="text-info">Welcome to the Sub-Admin Dashboard</h6>
+                        <p class="text-muted mb-3">
+                            As a Sub-Admin, you have limited access to the system. You can view statistics and recent activity, 
+                            but cannot create new admins or access sensitive management features.
+                        </p>
+                        <div class="alert alert-light border-info">
+                            <i class="fas fa-info-circle text-info"></i>
+                            <strong>Your Permissions:</strong>
+                            <ul class="mb-0 mt-2">
+                                <li>View system statistics and dashboard</li>
+                                <li>Monitor recent admin activity</li>
+                                <li>Access read-only information</li>
+                                <li>Contact Super Admin for elevated permissions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <i class="fas fa-user-shield fa-4x text-info mb-3"></i>
+                        <p class="text-muted small">Sub-Admin Role</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Recent Activity -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-history text-secondary"></i> Recent Activity
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if recent_logs %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Admin</th>
+                                    <th>Action</th>
+                                    <th>Target</th>
+                                    <th>IP Address</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for log in recent_logs %}
+                                <tr>
+                                    <td>
+                                        {% if log.admin_user %}
+                                            <span class="badge badge-primary" style="color: white !important; font-weight: 500;">{{ log.admin_user.username }}</span>
+                                        {% else %}
+                                            <span class="badge badge-secondary" style="color: white !important; font-weight: 500;">System</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-{% if log.action == 'login' %}success{% elif log.action == 'logout' %}warning{% elif log.action == 'create_admin' %}info{% elif log.action == 'delete_admin' %}danger{% else %}secondary{% endif %}" style="color: white !important; font-weight: 500;">
+                                            {{ log.get_action_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {% if log.target_admin %}
+                                            {{ log.target_admin.display_name }}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <code>{{ log.ip_address }}</code>
+                                    </td>
+                                    <td>
+                                        <small class="text-muted">{{ log.timestamp|date:"M d, H:i" }}</small>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{% url 'admin_audit_logs' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-eye"></i> View All Activity
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-clipboard-list fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No recent activity found.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Update time every minute
+    setInterval(function() {
+        const now = new Date();
+        const timeElement = document.querySelector('.text-muted i.fa-clock').parentElement;
+        timeElement.innerHTML = '<i class="fas fa-clock"></i> ' + now.toLocaleString();
+    }, 60000);
+</script>
+{% endblock %}

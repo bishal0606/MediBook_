@@ -1,0 +1,741 @@
+<!-- book_appointment.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - MediBook</title>
+    <style>
+        :root {
+            --primary-blue: #2563EB;
+            --primary-blue-light: #3B82F6;
+            --primary-blue-dark: #1E40AF;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+           font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--background);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+           display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary-blue);
+        }
+        
+        .logo-icon {
+            color: var(--primary-blue);
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #5f6368;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .page-subtitle {
+            font-size: 18px;
+            color: #5f6368;
+        }
+        
+        /* Main Booking Layout */
+        .booking-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        /* Doctor Information Card */
+        .doctor-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .doctor-header {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .doctor-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #e8f0fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 36px;
+            font-weight: 500;
+            border: 3px solid var(--primary-blue);
+        }
+        
+        .doctor-info {
+            flex: 1;
+        }
+        
+        .doctor-name {
+            font-size: 24px;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+        
+        .doctor-specialization {
+            font-size: 18px;
+            color: #5f6368;
+            margin-bottom: 10px;
+        }
+        
+        .doctor-qualifications {
+            color: #5f6368;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .doctor-experience {
+            color: #5f6368;
+            font-size: 14px;
+        }
+        
+        .clinic-info {
+            border-top: 1px solid #e8eaed;
+            padding-top: 20px;
+        }
+        
+        .clinic-name {
+            font-size: 18px;
+            color: #202124;
+            margin-bottom: 10px;
+        }
+        
+        .clinic-address {
+            color: #5f6368;
+            margin-bottom: 15px;
+        }
+        
+        .consultation-fee {
+            font-size: 20px;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+        
+        /* Booking Form */
+        .booking-form-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group label {
+            font-size: 14px;
+            color: #5f6368;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group label.required::after {
+            content: " *";
+            color: #d93025;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            padding: 12px 15px;
+            border: 1px solid #e8eaed;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+            color: #202124;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Appointment Type */
+        .appointment-type {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .type-option {
+            border: 2px solid #e8eaed;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        .type-option:hover {
+            border-color: var(--primary-blue);
+        }
+        
+        .type-option.selected {
+            border-color: var(--primary-blue);
+            background-color: #e8f0fe;
+        }
+        
+        .type-name {
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 5px;
+        }
+        
+        .type-duration {
+            font-size: 14px;
+            color: #5f6368;
+        }
+        
+        /* Date and Time Selection */
+        .date-selection {
+            margin-bottom: 20px;
+        }
+        
+        .calendar-input {
+            width: 100%;
+        }
+        
+        /* Time Slots */
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .time-slot {
+            padding: 12px;
+            border: 2px solid #e8eaed;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        .time-slot:hover {
+            border-color:var(--primary-blue);
+        }
+        
+        .time-slot.selected {
+            border-color: var(--primary-blue);
+            background-color: #e8f0fe;
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+        
+        .time-slot.unavailable {
+            background-color: #f8f9fa;
+            color: #9aa0a6;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed #e8eaed;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary-blue);
+        }
+        
+        .upload-icon {
+            color: var(--primary-blue);
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .upload-text {
+            color: #5f6368;
+            margin-bottom: 5px;
+        }
+        
+        .upload-hint {
+            font-size: 14px;
+            color: #9aa0a6;
+        }
+        
+        /* Appointment Summary */
+        .appointment-summary {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e8eaed;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .summary-label {
+            color: #5f6368;
+            font-weight: 500;
+        }
+        
+        .summary-value {
+            color: #202124;
+            font-weight: 500;
+            text-align: right;
+        }
+        
+        .summary-price {
+            font-size: 20px;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+        
+        /* Payment Options */
+        .payment-options {
+            margin-top: 20px;
+        }
+        
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding: 12px;
+            border: 1px solid #e8eaed;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option:hover {
+            border-color: var(--primary-blue);
+        }
+        
+        .payment-option.selected {
+            border-color: var(--primary-blue);
+            background-color: #e8f0fe;
+        }
+        
+        /* Buttons */
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color:var(--primary-blue);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-blue-dark);
+        }
+        
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #5f6368;
+            border: 1px solid #e8eaed;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e8eaed;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .appointment-summary {
+                position: static;
+            }
+            
+            .doctor-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .time-slots {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">
+                    <a href="{% url 'index' %}" class="logo">
+                    <i class="fas fa-stethoscope"></i>
+                    <span>MediBook</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="{% url 'clinic_overview' %}">Home</a></li>
+                        <li><a href="{% url 'doctors' %}">Doctors</a></li>
+                        <li><a href="{% url 'surgery' %}">Surgery</a></li>
+                        <li><a href="{% url 'implant' %}">Implant</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Booking Form Page -->
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Book Your Appointment</h1>
+            <p class="page-subtitle">Schedule your visit with our healthcare professionals</p>
+        </div>
+
+        <div class="booking-container">
+            <!-- Left Column: Doctor Info & Booking Form -->
+            <div>
+                <!-- Doctor Information -->
+                <div class="doctor-card">
+                    <div class="doctor-header">
+                        <div class="doctor-avatar">AS</div>
+                        <div class="doctor-info">
+                            <h2 class="doctor-name">Dr. {{ doctor.name }}</h2>
+                            <p class="doctor-specialization">{{ doctor.specialization }}</p>
+                            <p class="doctor-qualifications">{{ doctor.qualifications }}</p>
+                            <p class="doctor-experience">{{ doctor.experience }}</p>
+                        </div>
+                    </div>
+                    <div class="clinic-info">
+                        <h3 class="clinic-name">{{ clinic.name }}</h3>
+                        <p class="clinic-address">{{ clinic.address }}</p>
+                        <p class="consultation-fee">Consultation Fee: ${{ consultation_fee }}</p>
+                    </div>
+                </div>
+
+                <!-- Booking Form -->
+                <div class="booking-form-section">
+                    <h2 class="section-title">Appointment Details</h2>
+                    <form method="POST" action="{% url 'process_booking' %}">
+                        {% csrf_token %}
+                        
+                        <input type="hidden" name="doctor_id" value="{{ doctor.id }}">
+                        
+                        <!-- Appointment Type -->
+                        <div class="form-group full-width">
+                            <label class="required">Appointment Type</label>
+                            <div class="appointment-type">
+                                {% for type in appointment_types %}
+                                <label class="type-option {% if forloop.first %}selected{% endif %}">
+                                    <input type="radio" name="appointment_type" value="{{ type.value }}" {% if forloop.first %}checked{% endif %} style="display: none;">
+                                    <div class="type-name">{{ type.name }}</div>
+                                    <div class="type-duration">{{ type.duration }}</div>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Date Selection -->
+                        <div class="form-group">
+                            <label for="appointment_date" class="required">Preferred Date</label>
+                            <input type="date" id="appointment_date" name="appointment_date" class="form-input calendar-input" required min="{{ min_date }}">
+                        </div>
+
+                        <!-- Time Selection -->
+                        <div class="form-group">
+                            <label for="appointment_time" class="required">Preferred Time</label>
+                            <select id="appointment_time" name="appointment_time" class="form-select" required>
+                                <option value="">Select Time Slot</option>
+                                {% for slot in time_slots %}
+                                <option value="{{ slot.time }}" {% if not slot.available %}disabled{% endif %}>
+                                    {{ slot.time }} {% if not slot.available %}(Unavailable){% endif %}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Patient Information -->
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="first_name" class="required">First Name</label>
+                                <input type="text" id="first_name" name="first_name" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="last_name" class="required">Last Name</label>
+                                <input type="text" id="last_name" name="last_name" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="required">Email Address</label>
+                                <input type="email" id="email" name="email" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone" class="required">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="date_of_birth" class="required">Date of Birth</label>
+                                <input type="date" id="date_of_birth" name="date_of_birth" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gender" class="required">Gender</label>
+                                <select id="gender" name="gender" class="form-select" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                    <option value="prefer_not_to_say">Prefer not to say</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Medical Information -->
+                        <div class="form-group full-width">
+                            <label for="symptoms">Symptoms / Reason for Visit</label>
+                            <textarea id="symptoms" name="symptoms" class="form-textarea" placeholder="Please describe your symptoms or reason for this appointment..."></textarea>
+                        </div>
+
+                        <!-- File Upload -->
+                        <div class="form-group full-width">
+                            <label>Upload Medical Reports (Optional)</label>
+                            <div class="file-upload">
+                                <input type="file" id="medical_files" name="medical_files" multiple style="display: none;" accept=".pdf,.jpg,.jpeg,.png">
+                                <div class="upload-text">Click to upload files</div>
+                                <div class="upload-hint">Supports PDF, JPG, PNG (Max 10MB)</div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="{% url 'doctors' %}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Appointment Summary -->
+            <div class="appointment-summary">
+                <h2 class="section-title">Appointment Summary</h2>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Doctor</span>
+                    <span class="summary-value">Dr. {{ doctor.name }}</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Specialization</span>
+                    <span class="summary-value">{{ doctor.specialization }}</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Clinic</span>
+                    <span class="summary-value">{{ clinic.name }}</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span class="summary-label">Consultation Fee</span>
+                    <span class="summary-value summary-price">${{ consultation_fee }}</span>
+                </div>
+
+                <!-- Payment Options -->
+                <div class="payment-options">
+                    <h3 class="section-title" style="font-size: 18px; margin-bottom: 15px;">Payment Method</h3>
+                    
+                    {% for payment in payment_methods %}
+                    <label class="payment-option {% if forloop.first %}selected{% endif %}">
+                        <input type="radio" name="payment_method" value="{{ payment.value }}" {% if forloop.first %}checked{% endif %} style="display: none;">
+                        <span>{{ payment.name }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <!-- Coupon Code -->
+                <div class="form-group" style="margin-top: 20px;">
+                    <label for="coupon_code">Coupon Code</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="coupon_code" name="coupon_code" class="form-input" placeholder="Enter code">
+                        <button type="button" class="btn btn-secondary" style="padding: 12px 15px;">Apply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

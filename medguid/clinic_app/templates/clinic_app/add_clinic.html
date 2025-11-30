@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Clinic - MediBook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1976D2;
+            --primary-blue-light: #42A5F5;
+            --primary-blue-dark: #1565C0;
+            --background: #FFFFFF;
+            --light-background: #F8FAFC;
+            --border-color: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-medium: #475569;
+            --text-light: #64748B;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --error-color: #EF4444;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --border-radius: 8px;
+            --border-radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-background);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Page specific styles - navigation is now in separate component */
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-blue-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-blue);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .btn-lg {
+            padding: 10px 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .page-subtitle {
+            color: var(--text-medium);
+            font-size: 1rem;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: var(--background);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--border-color);
+            z-index: 1;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 15px;
+            left: 0;
+            height: 2px;
+            background-color: var(--primary-blue);
+            z-index: 2;
+            transition: width 0.3s ease;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--background);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--text-medium);
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .step.active .step-number {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .step.active .step-label {
+            color: var(--primary-blue);
+        }
+
+        /* Form Sections */
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        .form-control.error {
+            border-color: var(--error-color);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        /* File Upload Styles */
+        .file-upload-container {
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-upload-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border: 2px dashed var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--light-background);
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .file-upload-label:hover {
+            border-color: var(--primary-blue);
+            background: #EFF6FF;
+            color: var(--primary-blue);
+        }
+
+        .file-upload-text {
+            font-size: 0.9rem;
+        }
+
+        .file-preview {
+            position: relative;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        .file-preview img {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            object-fit: cover;
+        }
+
+        .remove-photo {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--error-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .remove-photo:hover {
+            background: #DC2626;
+        }
+
+        .current-photo {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--light-background);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .current-photo-label {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .current-photo-img {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: var(--border-radius);
+            object-fit: cover;
+        }
+
+        .form-help {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        /* Checkbox Groups */
+        .checkbox-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-group-title i {
+            color: var(--primary-blue);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-blue);
+        }
+
+        .checkbox-item label {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            cursor: pointer;
+        }
+
+        /* Department Services */
+        .department-services {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--light-background);
+        }
+
+        .department-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .service-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 200px;
+        }
+
+        .service-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-blue);
+        }
+
+        .service-price {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .price-input {
+            width: 120px;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+        }
+
+        .price-input:disabled {
+            background-color: var(--light-background);
+            color: var(--text-light);
+        }
+
+        .price-input.error {
+            border-color: var(--error-color);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .price-error {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        /* Messages */
+        .messages {
+            margin-bottom: 1rem;
+        }
+        
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .alert-success {
+            background-color: #D1FAE5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+        
+        .alert-error {
+            background-color: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+
+        /* Loading State */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .loading-text {
+            text-align: center;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 0.5rem;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .form-container {
+                padding: 1.5rem;
+            }
+            
+            .progress-steps {
+                margin-bottom: 1.5rem;
+                gap: 0.5rem;
+            }
+            
+            .step-number {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8rem;
+            }
+            
+            .step-label {
+                font-size: 0.7rem;
+            }
+            
+            .form-title {
+                font-size: 1.1rem;
+            }
+            
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+            
+            .service-checkbox {
+                min-width: auto;
+                width: 100%;
+            }
+            
+            .service-price {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .price-input {
+                width: 100px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .form-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-container {
+                padding: 0.5rem;
+            }
+            
+            .logo {
+                font-size: 18px;
+            }
+            
+            .logo i {
+                font-size: 20px;
+            }
+            
+            .container {
+                margin: 1rem auto;
+            }
+            
+            .form-container {
+                padding: 1rem;
+            }
+            
+            .progress-steps {
+                margin-bottom: 1rem;
+            }
+            
+            .step-label {
+                font-size: 0.65rem;
+            }
+            
+            .form-group {
+                margin-bottom: 1rem;
+            }
+            
+            .form-control {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            
+            .checkbox-group-title {
+                font-size: 1rem;
+            }
+            
+            .checkbox-item label {
+                font-size: 0.85rem;
+            }
+            
+            .department-services {
+                padding: 1rem;
+            }
+        }
+    </style>
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_MAPS_API_KEY }}&callback=initClinicMap" async defer></script>
+</head>
+<body>
+    <!-- Clinic Admin Navigation -->
+    {% include 'clinic_app/components/clinic_admin_navigation.html' %}
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">
+                    Add Clinic
+                </h1>
+                <p class="page-subtitle">
+                    Register your clinic with MediBook in a few simple steps
+                </p>
+            </div>
+        </div>
+
+        <!-- Display Messages -->
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Form Container -->
+        <div class="form-container">
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="progress-bar" id="progress-bar"></div>
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Basic Info</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Departments</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Services & Pricing</div>
+                </div>
+            </div>
+
+            <!-- Form Sections -->
+            <form id="add-clinic-form" method="POST" action="{% url 'add_clinic' %}"
+                  enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- Step 1: Basic Information -->
+                <div class="form-section active" id="step-1">
+                    <h2 class="form-title">Clinic Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="clinic-name" class="form-label">Clinic Name *</label>
+                        <input type="text" id="clinic-name" name="clinic_name" class="form-control" 
+                               placeholder="Enter clinic name" 
+                               required>
+                        <div class="error-message" id="name-error">Please enter clinic name</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clinic-phone" class="form-label">Phone Number *</label>
+                        <input type="tel" id="clinic-phone" name="clinic_phone" class="form-control" 
+                               placeholder="Enter phone number" 
+                               required>
+                        <div class="error-message" id="phone-error">Please enter valid phone number</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clinic-email" class="form-label">Email Address *</label>
+                        <input type="email" id="clinic-email" name="clinic_email" class="form-control" 
+                               placeholder="Enter email address" 
+                               required>
+                        <div class="error-message" id="email-error">Please enter valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clinic-location" class="form-label">Location *</label>
+                        <input type="text" id="clinic-location" name="clinic_location" class="form-control" 
+                               placeholder="Enter clinic location" 
+                               required>
+                        <div class="error-message" id="location-error">Please enter clinic location</div>
+                    </div>
+
+                    <!-- Location Fields -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clinic-state" class="form-label">State *</label>
+                            <select id="clinic-state" name="clinic_state" class="form-control" required>
+                                <option value="">Select State</option>
+                            </select>
+                            <div class="error-message" id="state-error">Please select your state</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="clinic-district" class="form-label">District *</label>
+                            <select id="clinic-district" name="clinic_district" class="form-control" disabled>
+                                <option value="">Select District</option>
+                            </select>
+                            <div class="error-message" id="district-error">Please select your district</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clinic-map-location" class="form-label">Exact Location on Map *</label>
+                        <div class="map-controls" style="margin-bottom: 10px;">
+                            <button type="button" id="getClinicLocationBtn" class="btn-location" style="background: #1976D2; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px;">
+                                <i class="fas fa-location-arrow"></i> Get My Location
+                            </button>
+                            <button type="button" id="resetClinicMapBtn" class="btn-reset" style="background: #6c757d; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; margin-left: 10px;">
+                                <i class="fas fa-undo"></i> Reset to District
+                            </button>
+                        </div>
+                        <div class="map-container">
+                            <div id="clinic-map" style="height: 300px; width: 100%; border-radius: 8px; border: 1px solid var(--border-color);"></div>
+                            <input type="hidden" id="clinic-latitude" name="clinic_latitude">
+                            <input type="hidden" id="clinic-longitude" name="clinic_longitude">
+                            <p class="map-instruction">Click on the map to set your exact location, or use "Get My Location" to automatically detect your position</p>
+                        </div>
+                        
+                        <!-- Map Location Sync Checkbox -->
+                        <div class="map-sync-checkbox" style="margin-top: 15px; padding: 12px; background: #f8f9fa; border-radius: 6px; border: 1px solid #e9ecef;">
+                            <label style="display: flex; align-items: center; cursor: pointer; margin: 0; font-weight: 500; color: var(--primary-blue);">
+                                <input type="checkbox" id="useClinicMapLocation" name="useClinicMapLocation" style="margin-right: 10px; transform: scale(1.2);">
+                                <i class="fas fa-sync-alt" style="margin-right: 8px; color: var(--primary-blue);"></i>
+                                Use this map location for the clinic address
+                            </label>
+                            <p style="margin: 8px 0 0 0; font-size: 13px; color: #6c757d; padding-left: 30px;">
+                                If checked, the State and District will be auto-filled from your map selection
+                            </p>
+                        </div>
+                        
+                        <!-- Selected Address Display -->
+                        <div class="selected-address" id="clinicSelectedAddress" style="display: none; margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 6px; border-left: 4px solid #1976D2;">
+                            <div class="address-header" style="font-weight: 600; color: #1976D2; margin-bottom: 5px;">
+                                <i class="fas fa-map-marker-alt"></i> Selected Address:
+                            </div>
+                            <div class="address-text" id="clinicAddressText" style="color: #333; font-size: 14px;"></div>
+                        </div>
+                        
+                        <div class="error-message" id="clinic-location-error">Please select your location on the map</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="clinic-photo" class="form-label">Clinic Photo (Optional)</label>
+                        <div class="file-upload-container">
+                            <input type="file" id="clinic-photo" name="clinic_photo" class="file-input" 
+                                   accept="image/*" onchange="previewImage(this)">
+                            <label for="clinic-photo" class="file-upload-label">
+                                <i class="fas fa-camera"></i>
+                                <span class="file-upload-text">Choose Photo</span>
+                            </label>
+                            <div class="file-preview" id="photo-preview" style="display: none;">
+                                <img id="preview-img" src="" alt="Preview">
+                                <button type="button" class="remove-photo" onclick="removePhoto()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        {% if edit_mode and clinic.photo %}
+                            <div class="current-photo">
+                                <p class="current-photo-label">Current Photo:</p>
+                                <img src="{{ clinic.photo.url }}" alt="Current clinic photo" class="current-photo-img">
+                            </div>
+                        {% endif %}
+                        <div class="form-help">Upload a photo of your clinic (JPG, PNG, or WebP format)</div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <div></div> <!-- Empty div for flex spacing -->
+                        <button type="button" class="btn btn-primary btn-lg" id="next-to-departments">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Departments -->
+                <div class="form-section" id="step-2">
+                    <h2 class="form-title">Select Departments</h2>
+                    <p class="page-subtitle">Choose the departments available at your clinic. Services will be loaded based on your selection.</p>
+                    
+                    <div class="checkbox-group">
+                        <h3 class="checkbox-group-title">
+                            <i class="fas fa-building"></i>
+                            Available Departments
+                        </h3>
+                        <div class="checkbox-grid">
+                            {% for department in departments %}
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="dept-{{ department.id }}" name="departments" value="{{ department.id }}" class="department-checkbox"
+                                       {% if edit_mode and selected_department_ids and department.id in selected_department_ids %}checked{% endif %}>
+                                <label for="dept-{{ department.id }}">{{ department.name }}</label>
+                            </div>
+                            {% empty %}
+                            <p>No departments available.</p>
+                            {% endfor %}
+                        </div>
+                        <div class="error-message" id="department-error">Please select at least one department</div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline btn-lg" id="back-to-basic">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn btn-primary btn-lg" id="next-to-services">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Services & Pricing -->
+                <div class="form-section" id="step-3">
+                    <h2 class="form-title">Services & Pricing</h2>
+                    <p class="page-subtitle">Set prices for surgeries and implants in your selected departments</p>
+                    
+                    <div id="services-container">
+                        <div class="loading-text" id="loading-services">
+                            <i class="fas fa-spinner fa-spin"></i> Loading services for selected departments...
+                        </div>
+                        <!-- Dynamic content will be loaded here -->
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline btn-lg" id="back-to-departments">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-lg" id="submit-button">
+                            {% if edit_mode %}
+                                <i class="fas fa-save"></i> Update Clinic
+                            {% else %}
+                                <i class="fas fa-check"></i> Add Clinic
+                            {% endif %}
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // Multi-step form functionality
+        const progressBar = document.getElementById('progress-bar');
+        const steps = document.querySelectorAll('.step');
+        const formSections = document.querySelectorAll('.form-section');
+        const departmentCheckboxes = document.querySelectorAll('.department-checkbox');
+        if (!progressBar || steps.length === 0 || formSections.length === 0) {
+            return; // Avoid JS runtime errors blocking navigation
+        }
+        
+        // Navigation buttons
+        const nextToDepartmentsBtn = document.getElementById('next-to-departments');
+        const nextToServicesBtn = document.getElementById('next-to-services');
+        const backToBasicBtn = document.getElementById('back-to-basic');
+        const backToDepartmentsBtn = document.getElementById('back-to-departments');
+        if (!nextToDepartmentsBtn || !nextToServicesBtn || !backToBasicBtn || !backToDepartmentsBtn) {
+            return;
+        }
+        
+        // Store existing data for edit mode (read from data-* attributes to keep JS linter happy)
+        const formEl = document.getElementById('add-clinic-form');
+        const editMode = formEl.dataset.editMode === 'true';
+        const existingData = (editMode && formEl.dataset.existing) ? JSON.parse(formEl.dataset.existing) : null;
+        
+        // Data store to preserve selections between steps
+        const formDataStore = {
+            selectedDepartments: [],
+            servicePrices: {},
+            selectedState: '',
+            selectedDistrict: '',
+            
+            // Initialize with existing data if in edit mode
+            init: function() {
+                if (editMode && existingData) {
+                    this.selectedDepartments = existingData.selected_departments || [];
+                    this.servicePrices = existingData.existing_prices || {};
+                }
+                
+                // Update checkboxes based on stored data
+                this.updateDepartmentCheckboxes();
+                
+                // Save initial state and district values
+                this.saveLocationData();
+            },
+            
+            // Save selected departments
+            saveSelectedDepartments: function() {
+                this.selectedDepartments = Array.from(departmentCheckboxes)
+                    .filter(cb => cb.checked)
+                    .map(cb => cb.value);
+            },
+            
+            // Update department checkboxes based on stored data
+            updateDepartmentCheckboxes: function() {
+                departmentCheckboxes.forEach(checkbox => {
+                    checkbox.checked = this.selectedDepartments.includes(checkbox.value);
+                });
+            },
+            
+            // Save service price
+            saveServicePrice: function(serviceType, deptId, serviceId, price) {
+                const key = `${serviceType}_${deptId}_${serviceId}`;
+                if (price) {
+                    this.servicePrices[key] = price;
+                } else {
+                    delete this.servicePrices[key];
+                }
+            },
+            
+            // Get service price
+            getServicePrice: function(serviceType, deptId, serviceId) {
+                const key = `${serviceType}_${deptId}_${serviceId}`;
+                return this.servicePrices[key] || '';
+            },
+            
+            // Check if service is selected
+            isServiceSelected: function(serviceType, deptId, serviceId) {
+                const key = `${serviceType}_${deptId}_${serviceId}`;
+                return this.servicePrices.hasOwnProperty(key);
+            },
+            
+            // Save location data (state and district)
+            saveLocationData: function() {
+                const stateSelect = document.getElementById('clinic-state');
+                const districtSelect = document.getElementById('clinic-district');
+                
+                if (stateSelect) {
+                    this.selectedState = stateSelect.value;
+                }
+                if (districtSelect) {
+                    this.selectedDistrict = districtSelect.value;
+                }
+            },
+            
+            // Restore location data
+            restoreLocationData: function() {
+                const stateSelect = document.getElementById('clinic-state');
+                const districtSelect = document.getElementById('clinic-district');
+                
+                if (stateSelect && this.selectedState) {
+                    stateSelect.value = this.selectedState;
+                    // Trigger change event to load districts
+                    stateSelect.dispatchEvent(new Event('change'));
+                    
+                    // Restore district after districts are loaded
+                    setTimeout(() => {
+                        if (districtSelect && this.selectedDistrict) {
+                            districtSelect.value = this.selectedDistrict;
+                        }
+                    }, 500);
+                }
+            }
+        };
+        
+        // Initialize form data store
+        formDataStore.init();
+        
+        // Make formDataStore globally accessible
+        window.formDataStore = formDataStore;
+        
+        // Update progress bar and steps
+        function updateProgress(currentStep) {
+            // Update progress bar width
+            const progressPercentage = ((currentStep - 1) / (steps.length - 1)) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+            
+            // Update step classes
+            steps.forEach((step, index) => {
+                const stepNumber = parseInt(step.getAttribute('data-step'));
+                
+                if (stepNumber < currentStep) {
+                    step.classList.remove('active');
+                    step.classList.add('completed');
+                } else if (stepNumber === currentStep) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                } else {
+                    step.classList.remove('active', 'completed');
+                }
+            });
+            
+            // Show current form section
+            formSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            
+            // If moving to step 3, load services for selected departments
+            if (currentStep === 3) {
+                loadDepartmentServices();
+            }
+            
+            // Scroll to top of form on step change
+            document.querySelector('.form-container').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        
+        // Validate step 1
+        function validateStep1() {
+            let isValid = true;
+            
+            const clinicName = document.getElementById('clinic-name');
+            const clinicPhone = document.getElementById('clinic-phone');
+            const clinicEmail = document.getElementById('clinic-email');
+            const clinicLocation = document.getElementById('clinic-location');
+            
+            // Reset errors
+            document.querySelectorAll('.error-message').forEach(msg => msg.style.display = 'none');
+            document.querySelectorAll('.form-control').forEach(input => input.classList.remove('error'));
+            
+            // Validate name
+            if (!clinicName.value.trim()) {
+                document.getElementById('name-error').style.display = 'block';
+                clinicName.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate phone
+            if (!clinicPhone.value.trim()) {
+                document.getElementById('phone-error').style.display = 'block';
+                clinicPhone.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!clinicEmail.value.trim() || !emailRegex.test(clinicEmail.value)) {
+                document.getElementById('email-error').style.display = 'block';
+                clinicEmail.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate location
+            if (!clinicLocation.value.trim()) {
+                document.getElementById('location-error').style.display = 'block';
+                clinicLocation.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate state
+            const clinicState = document.getElementById('clinic-state');
+            if (!clinicState.value) {
+                document.getElementById('state-error').style.display = 'block';
+                clinicState.classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate district (only if state is selected and district is enabled)
+            const clinicDistrict = document.getElementById('clinic-district');
+            if (!clinicDistrict.disabled && !clinicDistrict.value) {
+                document.getElementById('district-error').style.display = 'block';
+                clinicDistrict.classList.add('error');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        // Validate step 2
+        function validateStep2() {
+            const selectedDepartments = Array.from(departmentCheckboxes).filter(cb => cb.checked);
+            
+            if (selectedDepartments.length === 0) {
+                document.getElementById('department-error').style.display = 'block';
+                return false;
+            }
+            
+            document.getElementById('department-error').style.display = 'none';
+            return true;
+        }
+        
+        // Load services for selected departments
+        async function loadDepartmentServices() {
+            // Save current department selections before loading services
+            formDataStore.saveSelectedDepartments();
+            
+            const selectedDepartments = formDataStore.selectedDepartments;
+            
+            if (selectedDepartments.length === 0) {
+                document.getElementById('services-container').innerHTML = 
+                    '<div class="alert alert-error">Please select at least one department.</div>';
+                return;
+            }
+            
+            // Show loading state
+            document.getElementById('services-container').innerHTML = 
+                '<div class="loading-text" id="loading-services">' +
+                '<i class="fas fa-spinner fa-spin"></i> Loading services for selected departments...' +
+                '</div>';
+            
+            try {
+                // Load services for each department
+                const servicesPromises = selectedDepartments.map(deptId => 
+                    fetch(`{% url 'get_department_services' 0 %}`.replace('0', deptId))
+                        .then(response => response.json())
+                );
+                
+                const servicesResults = await Promise.all(servicesPromises);
+                
+                // Build services HTML
+                let servicesHTML = '';
+                
+                selectedDepartments.forEach((deptId, index) => {
+                    const deptName = document.querySelector(`#dept-${deptId} + label`).textContent;
+                    const servicesData = servicesResults[index];
+                    
+                    if (servicesData.success) {
+                        servicesHTML += `
+                            <div class="department-services" data-department="${deptId}">
+                                <h3 class="department-title">
+                                    <i class="fas fa-building"></i>
+                                    ${deptName} - Services & Pricing
+                                </h3>
+                        `;
+                        
+                        // Add surgeries section
+                        if (servicesData.surgeries.length > 0) {
+                            servicesHTML += `
+                                <h4 class="checkbox-group-title">
+                                    <i class="fas fa-procedures"></i>
+                                    Surgeries
+                                </h4>
+                            `;
+                            
+                            servicesData.surgeries.forEach(surgery => {
+                                const existingPrice = formDataStore.getServicePrice('surgery', deptId, surgery.id);
+                                const isChecked = formDataStore.isServiceSelected('surgery', deptId, surgery.id);
+                                
+                                servicesHTML += `
+                                    <div class="service-item">
+                                        <div class="service-checkbox">
+                                            <input type="checkbox" 
+                                                   id="surgery-${deptId}-${surgery.id}" 
+                                                   name="surgeries_${deptId}" 
+                                                   value="${surgery.id}"
+                                                   class="service-checkbox-input"
+                                                   ${isChecked ? 'checked' : ''}>
+                                            <label for="surgery-${deptId}-${surgery.id}">${surgery.name}</label>
+                                        </div>
+                                        <div class="service-price">
+                                            <span>Price (₹):</span>
+                                            <input type="number" 
+                                                   name="surgery_prices_${deptId}" 
+                                                   class="price-input surgery-price" 
+                                                   placeholder="0.00" 
+                                                   min="0" 
+                                                   step="0.01"
+                                                   value="${existingPrice}"
+                                                   ${isChecked ? '' : 'disabled'}
+                                                   ${isChecked ? 'required' : ''}>
+                                            <div class="price-error">Price is required for selected service</div>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+                        } else {
+                            servicesHTML += '<p>No surgeries available for this department.</p>';
+                        }
+                        
+                        // Add implants section
+                        if (servicesData.implants.length > 0) {
+                            servicesHTML += `
+                                <h4 class="checkbox-group-title" style="margin-top: 1.5rem;">
+                                    <i class="fas fa-cogs"></i>
+                                    Implants
+                                </h4>
+                            `;
+                            
+                            servicesData.implants.forEach(implant => {
+                                const existingPrice = formDataStore.getServicePrice('implant', deptId, implant.id);
+                                const isChecked = formDataStore.isServiceSelected('implant', deptId, implant.id);
+                                
+                                servicesHTML += `
+                                    <div class="service-item">
+                                        <div class="service-checkbox">
+                                            <input type="checkbox" 
+                                                   id="implant-${deptId}-${implant.id}" 
+                                                   name="implants_${deptId}" 
+                                                   value="${implant.id}"
+                                                   class="service-checkbox-input"
+                                                   ${isChecked ? 'checked' : ''}>
+                                            <label for="implant-${deptId}-${implant.id}">${implant.name}</label>
+                                        </div>
+                                        <div class="service-price">
+                                            <span>Price (₹):</span>
+                                            <input type="number" 
+                                                   name="implant_prices_${deptId}" 
+                                                   class="price-input implant-price" 
+                                                   placeholder="0.00" 
+                                                   min="0" 
+                                                   step="0.01"
+                                                   value="${existingPrice}"
+                                                   ${isChecked ? '' : 'disabled'}
+                                                   ${isChecked ? 'required' : ''}>
+                                            <div class="price-error">Price is required for selected service</div>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+                        } else {
+                            servicesHTML += '<p>No implants available for this department.</p>';
+                        }
+                        
+                        servicesHTML += `</div>`;
+                    }
+                });
+                
+                document.getElementById('services-container').innerHTML = servicesHTML;
+                
+                // Add event listeners for service checkboxes
+                document.querySelectorAll('.service-checkbox-input').forEach(checkbox => {
+                    checkbox.addEventListener('change', function() {
+                        const priceInput = this.closest('.service-item').querySelector('.price-input');
+                        const priceError = this.closest('.service-item').querySelector('.price-error');
+                        
+                        priceInput.disabled = !this.checked;
+                        priceInput.required = this.checked;
+                        
+                        if (!this.checked) {
+                            priceInput.value = '';
+                            priceInput.classList.remove('error');
+                            priceError.style.display = 'none';
+                        } else {
+                            // Validate existing value
+                            validatePriceInput(priceInput);
+                        }
+                        
+                        // Extract service info and save to data store
+                        const idParts = this.id.split('-');
+                        const serviceType = idParts[0]; // 'surgery' or 'implant'
+                        const deptId = idParts[1];
+                        const serviceId = idParts[2];
+                        
+                        if (this.checked && priceInput.value) {
+                            formDataStore.saveServicePrice(serviceType, deptId, serviceId, priceInput.value);
+                        } else {
+                            formDataStore.saveServicePrice(serviceType, deptId, serviceId, '');
+                        }
+                    });
+                });
+
+                // Add input validation for price fields
+                document.querySelectorAll('.price-input').forEach(input => {
+                    input.addEventListener('input', function() {
+                        validatePriceInput(this);
+                        
+                        // Save price to data store when changed
+                        const checkbox = this.closest('.service-item').querySelector('.service-checkbox-input');
+                        if (checkbox.checked) {
+                            const idParts = checkbox.id.split('-');
+                            const serviceType = idParts[0];
+                            const deptId = idParts[1];
+                            const serviceId = idParts[2];
+                            
+                            formDataStore.saveServicePrice(serviceType, deptId, serviceId, this.value);
+                        }
+                    });
+                    
+                    // Validate existing values on load
+                    if (input.value) {
+                        validatePriceInput(input);
+                    }
+                });
+                
+            } catch (error) {
+                console.error('Error loading services:', error);
+                document.getElementById('services-container').innerHTML = 
+                    '<div class="alert alert-error">Error loading services. Please try again.</div>';
+            }
+        }
+        
+        // Validate price input
+        function validatePriceInput(input) {
+            const priceError = input.closest('.service-item').querySelector('.price-error');
+            if (input.value && input.value > 0) {
+                input.classList.remove('error');
+                priceError.style.display = 'none';
+            } else if (input.required) {
+                input.classList.add('error');
+                priceError.style.display = 'block';
+            }
+        }
+        
+        // Validate form submission
+        function validateFormSubmission() {
+            let isValid = true;
+            let errorMessage = '';
+            
+            // Check if any service is selected without price
+            document.querySelectorAll('.service-checkbox-input:checked').forEach(checkbox => {
+                const priceInput = checkbox.closest('.service-item').querySelector('.price-input');
+                const priceError = checkbox.closest('.service-item').querySelector('.price-error');
+                
+                if (!priceInput.value || priceInput.value <= 0) {
+                    isValid = false;
+                    priceInput.classList.add('error');
+                    priceError.style.display = 'block';
+                    
+                    if (!errorMessage) {
+                        errorMessage = 'Please enter prices for all selected services.';
+                    }
+                }
+            });
+            
+            if (!isValid) {
+                alert(errorMessage);
+                // Scroll to first error
+                const firstError = document.querySelector('.price-input.error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstError.focus();
+                }
+            }
+            
+            return isValid;
+        }
+        
+        // Navigation event listeners
+        nextToDepartmentsBtn.addEventListener('click', function() {
+            if (validateStep1()) {
+                // Save location data before moving to next step
+                formDataStore.saveLocationData();
+                updateProgress(2);
+            }
+        });
+        
+        nextToServicesBtn.addEventListener('click', function() {
+            // Save department selections before moving to next step
+            formDataStore.saveSelectedDepartments();
+            
+            if (validateStep2()) {
+                updateProgress(3);
+            }
+        });
+        
+        backToBasicBtn.addEventListener('click', function() {
+            updateProgress(1);
+            // Restore location data when going back to step 1
+            formDataStore.restoreLocationData();
+        });
+        
+        backToDepartmentsBtn.addEventListener('click', function() {
+            updateProgress(2);
+        });
+        
+        // Form submission handler
+        document.getElementById('add-clinic-form').addEventListener('submit', function(e) {
+            if (!validateFormSubmission()) {
+                e.preventDefault();
+            }
+        });
+        
+        // Real-time validation for step 1 fields
+        document.querySelectorAll('#step-1 .form-control').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.classList.remove('error');
+                    const errorId = this.id + '-error';
+                    document.getElementById(errorId).style.display = 'none';
+                }
+            });
+        });
+        
+        // Real-time validation for departments
+        departmentCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                // Save department selections when they change
+                formDataStore.saveSelectedDepartments();
+                
+                if (Array.from(departmentCheckboxes).some(cb => cb.checked)) {
+                    document.getElementById('department-error').style.display = 'none';
+                }
+            });
+        });
+        
+        // Initialize progress
+        updateProgress(1);
+    });
+
+    // Photo preview functions
+    function previewImage(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById('photo-preview');
+                const previewImg = document.getElementById('preview-img');
+                previewImg.src = e.target.result;
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function removePhoto() {
+        const fileInput = document.getElementById('clinic-photo');
+        const preview = document.getElementById('photo-preview');
+        fileInput.value = '';
+        preview.style.display = 'none';
+    }
+
+    // Location functionality for clinic
+    let clinicMap;
+    let clinicMarker;
+    let states = [];
+    let districts = [];
+
+    // Load states on page load
+    async function loadStates() {
+        try {
+            const response = await fetch('/global/api/states/');
+            const data = await response.json();
+            states = data.states;
+            
+            const stateSelect = document.getElementById('clinic-state');
+            stateSelect.innerHTML = '<option value="">Select State</option>';
+            
+            states.forEach(state => {
+                const option = document.createElement('option');
+                option.value = state.name;
+                option.textContent = state.name;
+                stateSelect.appendChild(option);
+            });
+
+            // Set existing state value if in edit mode
+            {% if edit_mode and clinic.state %}
+            stateSelect.value = '{{ clinic.state|escapejs }}';
+            loadDistricts('{{ clinic.state|escapejs }}');
+            {% endif %}
+        } catch (error) {
+            console.error('Error loading states:', error);
+        }
+    }
+
+    // Load districts for selected state
+    async function loadDistricts(stateName) {
+        const state = states.find(s => s.name === stateName);
+        if (!state) return;
+
+        try {
+            const response = await fetch(`/global/api/districts/?state_id=${state.id}`);
+            const data = await response.json();
+            districts = data.districts;
+            
+            const districtSelect = document.getElementById('clinic-district');
+            const currentValue = districtSelect.value; // Preserve current selection
+            districtSelect.innerHTML = '<option value="">Select District</option>';
+            districtSelect.disabled = false;
+            districtSelect.setAttribute('required', 'required'); // Add required when enabled
+            
+            districts.forEach(district => {
+                const option = document.createElement('option');
+                option.value = district.name;
+                option.textContent = district.name;
+                if (district.name === currentValue) {
+                    option.selected = true; // Restore previous selection
+                }
+                districtSelect.appendChild(option);
+            });
+
+            // Set existing district value if in edit mode
+            {% if edit_mode and clinic.district %}
+            districtSelect.value = '{{ clinic.district|escapejs }}';
+            {% endif %}
+        } catch (error) {
+            console.error('Error loading districts:', error);
+        }
+    }
+
+    // Location permission state for clinic
+    let clinicLocationPermissionAsked = false;
+    let clinicLocationPermissionDenied = false;
+    let clinicUserLocation = null;
+
+    // Get clinic's current location
+    function getClinicCurrentLocation() {
+        if (!navigator.geolocation) {
+            alert('Geolocation is not supported by this browser.');
+            return;
+        }
+
+        // Check if permission was already denied
+        if (clinicLocationPermissionDenied) {
+            alert('Location access was denied. Please enable location permission in your browser settings to use this feature.');
+            return;
+        }
+
+        const getClinicLocationBtn = document.getElementById('getClinicLocationBtn');
+        getClinicLocationBtn.disabled = true;
+        getClinicLocationBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Getting Location...';
+        
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                clinicUserLocation = {
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude
+                };
+                
+                // Update map to user's location
+                if (clinicMap && clinicMarker) {
+                    clinicMap.setCenter(clinicUserLocation);
+                    clinicMap.setZoom(15);
+                    clinicMarker.setPosition(clinicUserLocation);
+                    document.getElementById('clinic-latitude').value = clinicUserLocation.lat;
+                    document.getElementById('clinic-longitude').value = clinicUserLocation.lng;
+                    
+                    // Get address from coordinates
+                    getClinicAddressFromCoordinates(clinicUserLocation.lat, clinicUserLocation.lng);
+                }
+                
+                getClinicLocationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Get My Location';
+                getClinicLocationBtn.disabled = false;
+                
+                // Show success message
+                showClinicNotification('Location found! Map updated to your current position.', 'success');
+            },
+            function(error) {
+                console.error('Error getting location:', error);
+                
+                let errorMessage = 'Unable to get your location. ';
+                if (error.code === error.PERMISSION_DENIED) {
+                    errorMessage += 'Location access was denied. Please enable location permission and try again.';
+                    clinicLocationPermissionDenied = true;
+                } else if (error.code === error.POSITION_UNAVAILABLE) {
+                    errorMessage += 'Location information is unavailable.';
+                } else if (error.code === error.TIMEOUT) {
+                    errorMessage += 'Location request timed out.';
+                } else {
+                    errorMessage += 'Please try again.';
+                }
+                
+                alert(errorMessage);
+                getClinicLocationBtn.innerHTML = '<i class="fas fa-location-arrow"></i> Get My Location';
+                getClinicLocationBtn.disabled = false;
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 300000 // 5 minutes
+            }
+        );
+        }
+
+        // Get clinic address from coordinates using reverse geocoding
+        function getClinicAddressFromCoordinates(lat, lng) {
+            if (!window.google || !window.google.maps) {
+                console.error('Google Maps API not loaded');
+                return;
+            }
+
+            const geocoder = new google.maps.Geocoder();
+            const latlng = new google.maps.LatLng(lat, lng);
+
+            geocoder.geocode({ location: latlng }, function(results, status) {
+                if (status === 'OK' && results[0]) {
+                    const address = results[0].formatted_address;
+                    displayClinicSelectedAddress(address);
+                    
+                    // Check if map location sync is enabled
+                    const useClinicMapLocation = document.getElementById('useClinicMapLocation');
+                    if (useClinicMapLocation && useClinicMapLocation.checked) {
+                        // Extract state and district from geocoding results
+                        extractClinicStateDistrictFromResults(results[0]);
+                    }
+                } else {
+                    console.error('Geocoding failed:', status);
+                    displayClinicSelectedAddress(`Latitude: ${lat.toFixed(6)}, Longitude: ${lng.toFixed(6)}`);
+                }
+            });
+        }
+
+        // Extract state and district from clinic geocoding results
+        function extractClinicStateDistrictFromResults(result) {
+            let state = '';
+            let district = '';
+            
+            // Parse address components
+            for (let component of result.address_components) {
+                if (component.types.includes('administrative_area_level_1')) {
+                    state = component.long_name;
+                }
+                if (component.types.includes('administrative_area_level_2')) {
+                    district = component.long_name;
+                }
+            }
+            
+            // Auto-fill state and district dropdowns
+            if (state) {
+                const stateSelect = document.getElementById('clinic-state');
+                const stateOptions = Array.from(stateSelect.options);
+                const matchingState = stateOptions.find(option => 
+                    option.text.toLowerCase().includes(state.toLowerCase()) ||
+                    state.toLowerCase().includes(option.text.toLowerCase())
+                );
+                
+                if (matchingState) {
+                    stateSelect.value = matchingState.value;
+                    stateSelect.dispatchEvent(new Event('change'));
+                    
+                    // Auto-fill district if found and no district is currently selected
+                    if (district) {
+                        setTimeout(() => {
+                            const districtSelect = document.getElementById('clinic-district');
+                            // Only auto-fill if no district is currently selected
+                            if (!districtSelect.value || districtSelect.value === '') {
+                                const districtOptions = Array.from(districtSelect.options);
+                                const matchingDistrict = districtOptions.find(option => 
+                                    option.text.toLowerCase().includes(district.toLowerCase()) ||
+                                    district.toLowerCase().includes(option.text.toLowerCase())
+                                );
+                                
+                                if (matchingDistrict) {
+                                    districtSelect.value = matchingDistrict.value;
+                                    showClinicNotification(`Auto-filled: ${state} - ${district}`, 'success');
+                                }
+                            }
+                        }, 500); // Wait for districts to load
+                    }
+                }
+            }
+        }
+
+        // Display clinic selected address
+        function displayClinicSelectedAddress(address) {
+            const selectedAddressDiv = document.getElementById('clinicSelectedAddress');
+            const addressText = document.getElementById('clinicAddressText');
+            
+            if (selectedAddressDiv && addressText) {
+                addressText.textContent = address;
+                selectedAddressDiv.style.display = 'block';
+            }
+        }
+
+        // Reset clinic map to district center
+    function resetClinicMapToDistrict() {
+        if (clinicMap && clinicMarker) {
+            // Default location from settings
+            const defaultLocation = { lat: {{ DEFAULT_LATITUDE }}, lng: {{ DEFAULT_LONGITUDE }} };
+            
+            clinicMap.setCenter(defaultLocation);
+            clinicMap.setZoom(10);
+            clinicMarker.setPosition(defaultLocation);
+            document.getElementById('clinic-latitude').value = defaultLocation.lat;
+            document.getElementById('clinic-longitude').value = defaultLocation.lng;
+            
+            showClinicNotification('Map reset to default location.', 'info');
+        }
+    }
+
+    // Show clinic notification
+    function showClinicNotification(message, type = 'info') {
+        // Remove existing notifications
+        const existingNotifications = document.querySelectorAll('.clinic-notification');
+        existingNotifications.forEach(notification => notification.remove());
+
+        // Create new notification
+        const notification = document.createElement('div');
+        notification.className = `clinic-notification ${type}`;
+        notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 10001;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            max-width: 300px;
+            background: ${type === 'success' ? '#10B981' : type === 'error' ? '#EF4444' : '#1976D2'};
+        `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        // Show notification
+        setTimeout(() => {
+            notification.style.transform = 'translateX(0)';
+        }, 100);
+
+        // Hide notification after 3 seconds
+        setTimeout(() => {
+            notification.style.transform = 'translateX(400px)';
+            setTimeout(() => {
+                notification.remove();
+            }, 300);
+        }, 3000);
+    }
+
+    // Initialize Google Maps for clinic
+    function initClinicMap() {
+        try {
+            // Default location from settings
+            const defaultLocation = { lat: {{ DEFAULT_LATITUDE }}, lng: {{ DEFAULT_LONGITUDE }} };
+            
+            // Use existing coordinates if in edit mode, otherwise use default
+            let initialLocation;
+            {% if edit_mode and clinic.latitude and clinic.longitude %}
+            initialLocation = { lat: {{ clinic.latitude }}, lng: {{ clinic.longitude }} };
+            {% else %}
+            initialLocation = defaultLocation;
+            {% endif %}
+
+            clinicMap = new google.maps.Map(document.getElementById('clinic-map'), {
+                zoom: 10,
+                center: initialLocation,
+                mapTypeId: 'roadmap'
+            });
+
+            // Create marker
+            clinicMarker = new google.maps.Marker({
+                position: initialLocation,
+                map: clinicMap,
+                draggable: true,
+                title: 'Clinic Location'
+            });
+
+            // Update hidden inputs when marker is moved
+            clinicMarker.addListener('dragend', function() {
+                const position = clinicMarker.getPosition();
+                document.getElementById('clinic-latitude').value = position.lat();
+                document.getElementById('clinic-longitude').value = position.lng();
+            });
+
+            // Update marker when map is clicked
+            clinicMap.addListener('click', function(event) {
+                const position = event.latLng;
+                clinicMarker.setPosition(position);
+                document.getElementById('clinic-latitude').value = position.lat();
+                document.getElementById('clinic-longitude').value = position.lng();
+            });
+
+            // Set initial values
+            document.getElementById('clinic-latitude').value = initialLocation.lat;
+            document.getElementById('clinic-longitude').value = initialLocation.lng;
+
+            // Add event listeners for location buttons
+            document.getElementById('getClinicLocationBtn').addEventListener('click', getClinicCurrentLocation);
+            document.getElementById('resetClinicMapBtn').addEventListener('click', resetClinicMapToDistrict);
+            
+            // Add event listener for clinic map location sync checkbox
+            const useClinicMapLocationCheckbox = document.getElementById('useClinicMapLocation');
+            if (useClinicMapLocationCheckbox) {
+                useClinicMapLocationCheckbox.addEventListener('change', function() {
+                    if (this.checked && document.getElementById('clinic-latitude').value && document.getElementById('clinic-longitude').value) {
+                        // If checkbox is checked and we have coordinates, auto-fill state/district
+                        const lat = parseFloat(document.getElementById('clinic-latitude').value);
+                        const lng = parseFloat(document.getElementById('clinic-longitude').value);
+                        getClinicAddressFromCoordinates(lat, lng);
+                    }
+                });
+            }
+
+        } catch (error) {
+            console.error('Google Maps initialization error:', error);
+            // Show error message to user
+            const mapContainer = document.getElementById('clinic-map');
+            mapContainer.innerHTML = `
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; background: #f8f9fa; border: 2px dashed #dee2e6; border-radius: 8px;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: #dc3545; margin-bottom: 1rem;"></i>
+                    <h4 style="color: #495057; margin-bottom: 0.5rem;">Map Loading Error</h4>
+                    <p style="color: #6c757d; text-align: center; margin: 0;">Please check your internet connection and try refreshing the page.</p>
+                    <button onclick="location.reload()" style="margin-top: 1rem; padding: 0.5rem 1rem; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                        Refresh Page
+                    </button>
+                </div>
+            `;
+        }
+    }
+
+    // Handle Google Maps API errors
+    window.gm_authFailure = function() {
+        console.error('Google Maps API authentication failed');
+        const mapContainer = document.getElementById('clinic-map');
+        mapContainer.innerHTML = `
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; background: #f8f9fa; border: 2px dashed #dee2e6; border-radius: 8px;">
+                <i class="fas fa-key" style="font-size: 2rem; color: #dc3545; margin-bottom: 1rem;"></i>
+                <h4 style="color: #495057; margin-bottom: 0.5rem;">API Key Error</h4>
+                <p style="color: #6c757d; text-align: center; margin: 0;">Google Maps API key is invalid. Please contact support.</p>
+            </div>
+        `;
+    };
+
+    // State change handler
+    document.getElementById('clinic-state').addEventListener('change', function() {
+        const selectedState = this.value;
+        const districtSelect = document.getElementById('clinic-district');
+        
+        if (selectedState) {
+            loadDistricts(selectedState);
+        } else {
+            districtSelect.innerHTML = '<option value="">Select District</option>';
+            districtSelect.disabled = true;
+            districtSelect.removeAttribute('required'); // Remove required when disabled
+        }
+    });
+
+    // District change handler
+    document.getElementById('clinic-district').addEventListener('change', function() {
+        // Save location data when district changes
+        if (window.formDataStore) {
+            window.formDataStore.saveLocationData();
+        }
+    });
+
+    // Initialize everything when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        loadStates();
+    });
+    </script>
+</body>
+</html>

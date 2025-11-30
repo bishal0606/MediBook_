@@ -1,0 +1,431 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Signup - MediBook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <style>
+        :root {
+            --primary-blue: #1976D2;
+            --primary-light: #42A5F5;
+            --primary-dark: #1565C0;
+            --dark-text: #1F2937;
+            --light-text: #6B7280;
+            --lighter-text: #9CA3AF;
+            --background: #FFFFFF;
+            --light-background: #F9FAFB;
+            --border-color: #E5E7EB;
+            --error-color: #EF4444;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --shadow: 0 4px 12px rgba(25, 118, 210, 0.15);
+            --shadow-hover: 0 10px 20px rgba(25, 118, 210, 0.25);
+            --transition: all 0.3s ease-in-out;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            min-height: calc(100vh - 70px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+
+        .form-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: fadeIn 0.6s ease;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .form-header {
+            background: linear-gradient(120deg, var(--primary-blue) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .form-header h2 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+
+        .form-body {
+            padding: 30px;
+        }
+
+        .messages-container {
+            margin-bottom: 25px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            animation: slideIn 0.5s ease;
+            position: relative;
+        }
+
+        .message i {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .message.error {
+            background-color: #fef2f2;
+            color: var(--error-color);
+            border-left: 4px solid var(--error-color);
+        }
+
+        .message.success {
+            background-color: #f0fdf4;
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .message.info {
+            background-color: #eff6ff;
+            color: var(--primary-blue);
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .message.warning {
+            background-color: #fffbeb;
+            color: var(--warning-color);
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .message-done-btn {
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: inherit;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .message-done-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--light-text);
+            z-index: 1;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: var(--light-background);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2);
+            background-color: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--light-text);
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .form-footer a {
+            color: var(--primary-blue);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .form-footer a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                margin: 0 auto;
+            }
+            
+            .form-body {
+                padding: 20px;
+            }
+            
+            .form-header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    {% include 'components/navigation.html' %}
+    
+    <div class="container">
+
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Create Your Patient Account</h2>
+                <p>Join thousands of patients managing their health with MediBook</p>
+            </div>
+
+            <div class="form-body">
+                <!-- Messages Display -->
+                <div class="messages-container">
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}">
+                            {% if message.tags == 'error' %}
+                                <i class="fas fa-exclamation-circle"></i>
+                            {% elif message.tags == 'success' %}
+                                <i class="fas fa-check-circle"></i>
+                            {% elif message.tags == 'warning' %}
+                                <i class="fas fa-exclamation-triangle"></i>
+                            {% else %}
+                                <i class="fas fa-info-circle"></i>
+                            {% endif %}
+                            <span>{{ message }}</span>
+                            <button class="message-done-btn" onclick="this.parentElement.style.display='none'">Done</button>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <form method="post" id="patientSignupForm">
+                    {% csrf_token %}
+                    
+                    <div class="form-group">
+                        <label for="p_username">Username</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="p_username" name="p_username" placeholder="Enter your username" required>
+                        </div>
+                        <div class="error-message" id="username_error">Username is required</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="p_phone">Phone Number</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="p_phone" name="p_phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="error-message" id="phone_error">Valid phone number is required</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="p_email">Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="p_email" name="p_email" placeholder="Enter your email address" required>
+                        </div>
+                        <div class="error-message" id="email_error">Valid email is required</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="p_password">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="p_password" name="p_password" placeholder="Create a secure password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="p_address">Address</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <textarea id="p_address" name="p_address" placeholder="Enter your complete address" required></textarea>
+                        </div>
+                        <div class="error-message" id="address_error">Address is required</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+
+                <div class="form-footer">
+                    <p>Already have an account? <a href="{% url 'login_selection' %}">Login here</a></p>
+                </div>
+                
+                <div class="back-button-container" style="text-align: center; margin-top: 1.5rem;">
+                    <a href="{% url 'signup_selection' %}" class="btn-outline" style="display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; color: var(--primary-blue); border: 1px solid var(--border-color); padding: 0.5rem 1rem; border-radius: var(--border-radius); text-decoration: none; font-weight: 500; transition: var(--transition);">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Signup Selection</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form validation
+        document.getElementById('patientSignupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.style.display = 'none';
+            });
+
+            // Validate fields
+            if (!document.getElementById('p_username').value.trim()) {
+                document.getElementById('username_error').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!document.getElementById('p_phone').value.trim()) {
+                document.getElementById('phone_error').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!document.getElementById('p_email').value.trim() || 
+                !document.getElementById('p_email').value.includes('@')) {
+                document.getElementById('email_error').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!document.getElementById('p_address').value.trim()) {
+                document.getElementById('address_error').style.display = 'block';
+                isValid = false;
+            }
+
+            // If form is valid, submit it
+            if (isValid) {
+                this.submit();
+            }
+        });
+
+        // Auto-hide messages after 5 seconds
+        setTimeout(function() {
+            const messages = document.querySelectorAll('.message');
+            messages.forEach(message => {
+                message.style.display = 'none';
+            });
+        }, 5000);
+    </script>
+</body>
+</html>
